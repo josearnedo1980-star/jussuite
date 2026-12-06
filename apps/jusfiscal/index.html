@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JusFiscal | JUS Suite</title>
+
+  <link rel="icon" href="../../assets/logos/isotipo-jusfiscal.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Sistema de diseño maestro + estilos propios de portada JusFiscal -->
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="../../design-system/jus-ui.css">
+  <link rel="stylesheet" href="./css/jusfiscal-home.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="./index.html" class="brand">
+        <img src="../../assets/logos/isotipo-jusfiscal.svg" alt="JusFiscal" class="brand-logo">
+        <div>
+          <h1 class="brand-title">JUSFISCAL</h1>
+          <span class="brand-subtitle">Liquidaciones Fiscales Judiciales</span>
+        </div>
+      </a>
+
+      <nav class="nav">
+        <a href="./index.html" class="active">Inicio</a>
+        <a href="#liquidadores">Liquidadores</a>
+        <a href="#conocimiento">Conocimiento</a>
+        <a href="#casos">Casos</a>
+      </nav>
+
+      <a href="../../index.html" class="btn-glass">← JUS Suite</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="jf-hero">
+    <div class="jf-hero-glow"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="eyebrow">PLATAFORMA FISCAL JUDICIAL</span>
+
+        <h2>Liquidaciones fiscales judiciales.</h2>
+
+        <p class="hero-lead">
+          Planillas fiscales, decretos SAE, biblioteca normativa
+          y capacitación integradas en una sola plataforma.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./liquidar.html" class="btn btn-primary">Comenzar ahora</a>
+          <a href="./academia.html" class="btn btn-secondary">Ver Academia</a>
+        </div>
+      </div>
+
+      <div class="jf-hero-visual">
+        <div class="flow-card">
+          <span class="flow-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2.5" fill="rgba(56,189,248,0.14)" />
+              <line x1="8" y1="8" x2="16" y2="8" />
+              <line x1="8" y1="12" x2="16" y2="12" />
+              <line x1="8" y1="16" x2="12" y2="16" />
+            </svg>
+          </span>
+          <div>
+            <strong>Planilla Fiscal</strong>
+            <small>Cálculo automático</small>
+          </div>
+        </div>
+      
+        <div class="flow-arrow">↓</div>
+      
+        <div class="flow-card">
+          <span class="flow-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="rgba(96,165,250,0.14)" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="m9 15 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <strong>Informe</strong>
+            <small>Resumen procesal</small>
+          </div>
+        </div>
+      
+        <div class="flow-arrow">↓</div>
+      
+        <div class="flow-card active">
+          <span class="flow-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.9" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 3v18M5 21h14M5 7h14" />
+              <path d="m5 7-2.5 5h5L5 7Zm14 0-2.5 5h5L19 7Z" fill="rgba(34,211,238,0.2)" />
+            </svg>
+          </span>
+          <div>
+            <strong>Decreto SAE</strong>
+            <small>Listo para copiar</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIQUIDADORES -->
+  <section id="liquidadores" class="modules">
+    <div class="container">
+      <div class="section-header">
+        <h3>Liquidadores</h3>
+        <p>Módulos especializados por materia.</p>
+      </div>
+
+      <div class="cards-grid">
+        <a href="./modulos/apremios/index.html" class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="5" y="4" width="22" height="24" rx="4" fill="rgba(37,99,235,0.22)" />
+                <path d="M16 9v14M10 23h12M10 13h12" />
+                <path d="m10 13-2.5 4.5h5L10 13Zm12 0-2.5 4.5h5L22 13Z" fill="rgba(56,189,248,0.28)" />
+              </svg>
+            </div>
+            <h4>Cobros y Apremios</h4>
+            <p>Ejecuciones fiscales, apremios y procesos tributarios.</p>
+          </div>
+          <span class="module-link">Entrar →</span>
+        </a>
+      
+        <a href="./modulos/trabajo/index.html" class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="4" y="10" width="24" height="16" rx="3.5" fill="rgba(37,99,235,0.22)" />
+                <path d="M11 10V7.5A2.5 2.5 0 0 1 13.5 5h5A2.5 2.5 0 0 1 21 7.5V10" />
+                <line x1="4" y1="16" x2="28" y2="16" />
+              </svg>
+            </div>
+            <h4>Trabajo</h4>
+            <p>Laboral, ART, homologaciones y costas procesales.</p>
+          </div>
+          <span class="module-link">Entrar →</span>
+        </a>
+      
+        <a href="./modulos/documentos/index.html" class="module-card">
+          <div>
+            <div class="module-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M9 4h10l6 6v16a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="rgba(34,211,238,0.16)" />
+                <polyline points="19 4 19 10 25 10" />
+                <line x1="11" y1="16" x2="21" y2="16" />
+                <line x1="11" y1="21" x2="17" y2="21" />
+              </svg>
+            </div>
+            <h4>Documentos y Locaciones</h4>
+            <p>Ejecutivos, desalojos y procesos patrimoniales.</p>
+          </div>
+          <span class="module-link">Entrar →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONOCIMIENTO Y SOPORTE -->
+  <section id="conocimiento" class="knowledge">
+    <div class="container">
+      <div class="section-header">
+        <h3>Conocimiento y Soporte</h3>
+        <p>Recursos para consulta, capacitación y práctica profesional.</p>
+      </div>
+
+      <div class="knowledge-grid">
+        <a href="./normativa.html" class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M6 6.5A3.5 3.5 0 0 1 9.5 3H25v22H9.5A3.5 3.5 0 0 0 6 28.5v-22Z" fill="rgba(56,189,248,0.18)" />
+              <path d="M6 25.5A3.5 3.5 0 0 1 9.5 22H25" />
+              <line x1="11" y1="9" x2="20" y2="9" />
+              <line x1="11" y1="14" x2="18" y2="14" />
+            </svg>
+          </div>
+          <h4>Normativa</h4>
+          <p>Biblioteca jurídica integrada con legislación y consulta permanente.</p>
+          <span>Entrar →</span>
+        </a>
+      
+        <a href="./academia.html" class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polygon points="16 5 3 12 16 19 29 12 16 5" fill="rgba(96,165,250,0.22)" />
+              <path d="M7 14.5v7c0 2.5 4 4.5 9 4.5s9-2 9-4.5v-7" />
+              <line x1="29" y1="12" x2="29" y2="21" />
+            </svg>
+          </div>
+          <h4>Academia</h4>
+          <p>Capacitación interactiva, simuladores y auditoría de planillas.</p>
+          <span>Entrar →</span>
+        </a>
+      
+        <a href="./aprender.html" class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="16" cy="14" r="8" fill="rgba(34,211,238,0.18)" />
+              <path d="M12.5 21.5h7M13.5 25.5h5M16 6v2" />
+            </svg>
+          </div>
+          <h4>Aprender</h4>
+          <p>Conceptos fundamentales y material de referencia.</p>
+          <span>Entrar →</span>
+        </a>
+      
+        <a href="./casos.html" class="knowledge-card">
+          <div class="knowledge-icon" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="5" y="5" width="9" height="9" rx="2" fill="rgba(167,139,250,0.22)" />
+              <rect x="18" y="5" width="9" height="9" rx="2" fill="rgba(96,165,250,0.18)" />
+              <rect x="5" y="18" width="9" height="9" rx="2" fill="rgba(96,165,250,0.18)" />
+              <path d="M18 22.5h9M22.5 18v9" />
+            </svg>
+          </div>
+          <h4>Casos Prácticos</h4>
+          <p>Expedientes modelo y situaciones reales completamente resueltas.</p>
+          <span>Entrar →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMIA DESTACADA -->
+  <section class="academy-highlight">
+    <div class="container">
+      <div class="academy-card">
+        <div class="academy-content">
+          <span class="academy-tag">ACADEMIA JUSFISCAL</span>
+          <h3>Aprendé liquidaciones fiscales haciendo.</h3>
+          <p>
+            Simuladores, casos prácticos, auditoría de planillas y
+            entrenamiento interactivo para operadores judiciales.
+          </p>
+
+          <ul class="academy-list">
+            <li>✓ Casos guiados</li>
+            <li>✓ Simuladores SAE</li>
+            <li>✓ Auditoría de liquidaciones</li>
+            <li>✓ Material de consulta permanente</li>
+          </ul>
+
+          <a href="./academia.html" class="btn btn-primary">Explorar Academia</a>
+        </div>
+
+        <div class="academy-preview">
+          <div class="academy-module">
+            <span>Módulo 01</span>
+            <strong>Introducción</strong>
+          </div>
+          <div class="academy-module">
+            <span>Módulo 02</span>
+            <strong>Tasas de Justicia</strong>
+          </div>
+          <div class="academy-module">
+            <span>Módulo 03</span>
+            <strong>Sistema SAE</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASOS TESTIGO -->
+  <section id="casos" class="cases-highlight">
+    <div class="container">
+      <div class="section-header">
+        <h3>Casos Testigo</h3>
+        <p>Expedientes modelo desarrollados paso a paso.</p>
+      </div>
+
+      <div class="cases-grid">
+        <a href="./casos.html" class="case-card">
+          <span class="case-tag">APREMIOS</span>
+          <h4>Cobros y Apremios</h4>
+          <p>Ejecución fiscal completa, liquidación y decreto SAE.</p>
+          <span class="module-link">Ver caso →</span>
+        </a>
+
+        <a href="./casos.html" class="case-card">
+          <span class="case-tag">TRABAJO</span>
+          <h4>Laboral y ART</h4>
+          <p>Honorarios, capital y regulación.</p>
+          <span class="module-link">Ver caso →</span>
+        </a>
+
+        <a href="./casos.html" class="case-card">
+          <span class="case-tag">DOCUMENTOS</span>
+          <h4>Ejecutivos y Locaciones</h4>
+          <p>Procesos patrimoniales completos.</p>
+          <span class="module-link">Ver caso →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="jf-home-footer">
+    <div class="container">
+      <div class="footer-brand">
+        <img src="./assets/logos/logo-jusfiscal.svg" alt="JusFiscal">
+        <h4>JUSFISCAL</h4>
+      </div>
+
+      <p>Plataforma de liquidaciones fiscales judiciales.</p>
+
+      <div class="footer-links">
+        <a href="./liquidar.html">Liquidadores</a>
+        <a href="./normativa.html">Normativa</a>
+        <a href="./academia.html">Academia</a>
+        <a href="./casos.html">Casos</a>
+      </div>
+
+      <small>
+        José Manuel Arnedo · OGA Cobros y Apremios · Poder Judicial de Tucumán
+      </small>
+    </div>
+  </footer>
+
+</body>
+
+</html>

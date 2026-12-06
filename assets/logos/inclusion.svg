@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="inclusion-svg-1x1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-labelledby="svgTitle1x1 svgDesc1x1">
+          <title id="svgTitle1x1">Inclusión Institucional — Emblema Vectorial 1:1</title>
+          <desc id="svgDesc1x1">Ilustración vectorial institucional cuadrada 1:1 que representa la inclusión, la diversidad y la cohesión social mediante un medallón dorado con cintas entrelazadas en oro champagne y plata metálica alrededor de once figuras humanas estilizadas.</desc>
+
+          <defs>
+            <!-- 1. Fondo Azul Marino Institucional Profundo (#142A4C -> #081224) -->
+            <radialGradient id="navyBg1x1" cx="50%" cy="50%" r="70%" fx="50%" fy="50%">
+              <stop offset="0%" stop-color="#142A4C"/>
+              <stop offset="58%" stop-color="#0D1D36"/>
+              <stop offset="100%" stop-color="#081224"/>
+            </radialGradient>
+
+            <!-- 2. Gradientes Oro Champagne (#D4AF37 / #F6E299 / #9E7621) -->
+            <linearGradient id="goldFrame1x1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9E7621"/>
+              <stop offset="32%" stop-color="#D4AF37"/>
+              <stop offset="64%" stop-color="#F6E299"/>
+              <stop offset="100%" stop-color="#9E7621"/>
+            </linearGradient>
+
+            <linearGradient id="goldRibbon1x1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#9E7621"/>
+              <stop offset="28%" stop-color="#D4AF37"/>
+              <stop offset="52%" stop-color="#F6E299"/>
+              <stop offset="78%" stop-color="#D4AF37"/>
+              <stop offset="100%" stop-color="#8C661A"/>
+            </linearGradient>
+
+            <linearGradient id="goldFigure1x1" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#F6E299"/>
+              <stop offset="45%" stop-color="#D4AF37"/>
+              <stop offset="85%" stop-color="#B89028"/>
+              <stop offset="100%" stop-color="#9E7621"/>
+            </linearGradient>
+
+            <!-- 3. Gradientes Plata Cepillada / Pizarra Metálica -->
+            <linearGradient id="silverRibbon1x1" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#475569"/>
+              <stop offset="30%" stop-color="#94A3B8"/>
+              <stop offset="55%" stop-color="#F1F5F9"/>
+              <stop offset="80%" stop-color="#CBD5E1"/>
+              <stop offset="100%" stop-color="#64748B"/>
+            </linearGradient>
+
+            <linearGradient id="silverFigure1x1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8FAFC"/>
+              <stop offset="45%" stop-color="#CBD5E1"/>
+              <stop offset="85%" stop-color="#7D8FA6"/>
+              <stop offset="100%" stop-color="#475569"/>
+            </linearGradient>
+
+            <!-- 4. Auras y Destellos -->
+            <radialGradient id="centerAura1x1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.16"/>
+              <stop offset="62%" stop-color="#38BDF8" stop-opacity="0.05"/>
+              <stop offset="100%" stop-color="#081224" stop-opacity="0"/>
+            </radialGradient>
+
+            <radialGradient id="starGlow1x1" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="38%" stop-color="#F6E299" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+
+            <filter id="ribbonShadow1x1" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#030712" flood-opacity="0.65"/>
+            </filter>
+
+            <filter id="figureShadow1x1" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#030712" flood-opacity="0.7"/>
+            </filter>
+
+            <filter id="sparkleBlur1x1" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+
+            <!-- Estrella de 4 puntas reutilizable -->
+            <g id="star4-1x1">
+              <circle cx="0" cy="0" r="14" fill="url(#starGlow1x1)" opacity="0.65"/>
+              <path d="M 0,-11 Q 0.8,-0.8 11,0 Q 0.8,0.8 0,11 Q -0.8,0.8 -11,0 Q -0.8,-0.8 0,-11 Z" fill="#FFFBEB"/>
+              <line x1="-14" y1="0" x2="14" y2="0" stroke="#F6E299" stroke-width="0.65" stroke-opacity="0.75"/>
+              <line x1="0" y1="-14" x2="0" y2="14" stroke="#F6E299" stroke-width="0.65" stroke-opacity="0.75"/>
+            </g>
+          </defs>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 1: LIENZO CUADRADO Y RETÍCULA ARQUITECTÓNICA DE PRECISIÓN        -->
+          <!-- ===================================================================== -->
+          <g id="layer-backdrop-1x1">
+            <rect id="canvas-bg-rect" x="0" y="0" width="900" height="900" fill="url(#navyBg1x1)"/>
+            <circle cx="450" cy="450" r="390" fill="url(#centerAura1x1)"/>
+
+            <!-- Retícula arquitectónica sutil -->
+            <g stroke="#93C5FD" stroke-width="0.75" stroke-opacity="0.11">
+              <!-- Ejes centrales -->
+              <line x1="0" y1="450" x2="900" y2="450"/>
+              <line x1="450" y1="0" x2="450" y2="900"/>
+
+              <!-- Diagonales a 45 grados -->
+              <line x1="0" y1="0" x2="900" y2="900" stroke-opacity="0.09"/>
+              <line x1="900" y1="0" x2="0" y2="900" stroke-opacity="0.09"/>
+
+              <!-- Cuadrícula interna -->
+              <line x1="165" y1="90" x2="165" y2="810"/>
+              <line x1="735" y1="90" x2="735" y2="810"/>
+              <line x1="90" y1="165" x2="810" y2="165"/>
+              <line x1="90" y1="735" x2="810" y2="735"/>
+
+              <!-- Círculo exterior tangente al marco interno (r=412) y anillos guía -->
+              <circle cx="450" cy="450" r="412" fill="none" stroke-opacity="0.13"/>
+              <circle cx="450" cy="450" r="345" fill="none" stroke-opacity="0.09"/>
+              <circle cx="450" cy="450" r="215" fill="none" stroke-opacity="0.09"/>
+            </g>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 2: MARCO ARQUITECTÓNICO PERIMETRAL CUADRADO EN ORO CHAMPAGNE     -->
+          <!-- ===================================================================== -->
+          <g id="layer-frame-1x1">
+            <!-- Doble borde fino: exterior (28,28, 844x844) e interior (38,38, 824x824) -->
+            <rect x="28" y="28" width="844" height="844" fill="none" stroke="url(#goldFrame1x1)" stroke-width="1.35" stroke-opacity="0.85"/>
+            <rect x="38" y="38" width="824" height="824" fill="none" stroke="url(#goldFrame1x1)" stroke-width="0.8" stroke-opacity="0.58"/>
+
+            <!-- Ornamentos geométricos curvos y diagonales en las 4 esquinas -->
+            <!-- Esquina Superior Izquierda -->
+            <g stroke="url(#goldFrame1x1)" stroke-width="1.2" fill="none">
+              <path d="M 28,74 L 64,74 L 64,28"/>
+              <path d="M 38,60 Q 60,60 60,38" stroke-opacity="0.8"/>
+              <line x1="28" y1="28" x2="64" y2="64" stroke-opacity="0.65"/>
+              <circle cx="48" cy="48" r="5" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <polygon points="28,38 33,43 28,48 23,43" fill="#F6E299" stroke="none"/>
+            </g>
+
+            <!-- Esquina Superior Derecha -->
+            <g stroke="url(#goldFrame1x1)" stroke-width="1.2" fill="none">
+              <path d="M 872,74 L 836,74 L 836,28"/>
+              <path d="M 862,60 Q 840,60 840,38" stroke-opacity="0.8"/>
+              <line x1="872" y1="28" x2="836" y2="64" stroke-opacity="0.65"/>
+              <circle cx="852" cy="48" r="5" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <polygon points="872,38 877,43 872,48 867,43" fill="#F6E299" stroke="none"/>
+            </g>
+
+            <!-- Esquina Inferior Izquierda -->
+            <g stroke="url(#goldFrame1x1)" stroke-width="1.2" fill="none">
+              <path d="M 28,826 L 64,826 L 64,872"/>
+              <path d="M 38,840 Q 60,840 60,862" stroke-opacity="0.8"/>
+              <line x1="28" y1="872" x2="64" y2="836" stroke-opacity="0.65"/>
+              <circle cx="48" cy="852" r="5" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <polygon points="28,852 33,857 28,862 23,857" fill="#F6E299" stroke="none"/>
+            </g>
+
+            <!-- Esquina Inferior Derecha -->
+            <g stroke="url(#goldFrame1x1)" stroke-width="1.2" fill="none">
+              <path d="M 872,826 L 836,826 L 836,872"/>
+              <path d="M 862,840 Q 840,840 840,862" stroke-opacity="0.8"/>
+              <line x1="872" y1="872" x2="836" y2="836" stroke-opacity="0.65"/>
+              <circle cx="852" cy="852" r="5" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <polygon points="872,852 877,857 872,862 867,857" fill="#F6E299" stroke="none"/>
+            </g>
+
+            <!-- Puntos decorativos en bordes superior e inferior -->
+            <g stroke="#F6E299" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="1 7" opacity="0.8">
+              <line x1="120" y1="46" x2="176" y2="46"/>
+              <line x1="724" y1="46" x2="780" y2="46"/>
+              <line x1="120" y1="854" x2="176" y2="854"/>
+              <line x1="724" y1="854" x2="780" y2="854"/>
+            </g>
+
+            <!-- Marcadores cardinales del marco: círculos concéntricos arriba/abajo y rombos izquierda/derecha -->
+            <!-- Superior -->
+            <g transform="translate(450, 28)">
+              <circle cx="0" cy="0" r="8" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="3" fill="#F6E299"/>
+            </g>
+            <!-- Inferior -->
+            <g transform="translate(450, 872)">
+              <circle cx="0" cy="0" r="8" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="3" fill="#F6E299"/>
+            </g>
+            <!-- Izquierda -->
+            <polygon points="28,443 35,450 28,457 21,450" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.3"/>
+            <!-- Derecha -->
+            <polygon points="872,443 879,450 872,457 865,450" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.3"/>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 3: SISTEMA DE 4 ÓRBITAS ELÍPTICAS INCLINADAS (-24 GRADOS)        -->
+          <!-- ===================================================================== -->
+          <g id="layer-orbital-rings-1x1">
+            <g transform="translate(450, 450) rotate(-24)">
+              <ellipse cx="0" cy="0" rx="398" ry="112" fill="none" stroke="url(#goldFrame1x1)" stroke-width="1.2" stroke-opacity="0.78"/>
+              <ellipse cx="0" cy="5" rx="374" ry="96" fill="none" stroke="#F6E299" stroke-width="0.8" stroke-opacity="0.52"/>
+              <ellipse cx="-6" cy="-4" rx="348" ry="82" fill="none" stroke="#CBD5E1" stroke-width="0.7" stroke-opacity="0.38"/>
+              <ellipse cx="6" cy="7" rx="320" ry="68" fill="none" stroke="url(#goldFrame1x1)" stroke-width="0.9" stroke-opacity="0.62"/>
+
+              <!-- Nodos luminosos dorados y blancos sobre las órbitas -->
+              <circle cx="-372" cy="34" r="3.8" fill="#FFFFFF" filter="url(#sparkleBlur1x1)"/>
+              <circle cx="-310" cy="68" r="4.2" fill="#F6E299" filter="url(#sparkleBlur1x1)"/>
+              <circle cx="348" cy="-40" r="4.2" fill="#FFFFFF" filter="url(#sparkleBlur1x1)"/>
+              <circle cx="388" cy="18" r="3" fill="#F6E299"/>
+              <circle cx="-228" cy="-78" r="2.6" fill="#F6E299"/>
+            </g>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 4: MEDALLÓN CENTRAL (r=285), PUNTOS (r=296) Y CUERDAS DORADAS    -->
+          <!-- ===================================================================== -->
+          <g id="layer-medallion-1x1">
+            <!-- Anillo exterior de puntos finos (r=296) -->
+            <circle cx="450" cy="450" r="296" fill="none" stroke="#F6E299" stroke-width="1.5" stroke-dasharray="1.5 6.5" stroke-opacity="0.75"/>
+            <!-- Anillo principal del medallón (r=285) -->
+            <circle cx="450" cy="450" r="285" fill="none" stroke="url(#goldFrame1x1)" stroke-width="1.45" stroke-opacity="0.88"/>
+            <circle cx="450" cy="450" r="275" fill="none" stroke="#CBD5E1" stroke-width="0.65" stroke-opacity="0.32"/>
+
+            <!-- Nodos cardinales del medallón (r=285) -->
+            <!-- Norte -->
+            <g transform="translate(450, 165)">
+              <circle cx="0" cy="0" r="8" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.35"/>
+              <circle cx="0" cy="0" r="2.6" fill="#F6E299"/>
+              <line x1="0" y1="-24" x2="0" y2="-8" stroke="url(#goldFrame1x1)" stroke-width="1.3"/>
+            </g>
+            <!-- Sur -->
+            <g transform="translate(450, 735)">
+              <circle cx="0" cy="0" r="8" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.35"/>
+              <circle cx="0" cy="0" r="2.6" fill="#F6E299"/>
+              <line x1="0" y1="8" x2="0" y2="24" stroke="url(#goldFrame1x1)" stroke-width="1.3"/>
+            </g>
+            <!-- Oeste -->
+            <g transform="translate(165, 450)">
+              <circle cx="0" cy="0" r="7" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.25"/>
+              <circle cx="0" cy="0" r="2.2" fill="#F6E299"/>
+            </g>
+            <!-- Este -->
+            <g transform="translate(735, 450)">
+              <circle cx="0" cy="0" r="7" fill="#081224" stroke="url(#goldFrame1x1)" stroke-width="1.25"/>
+              <circle cx="0" cy="0" r="2.2" fill="#F6E299"/>
+            </g>
+
+            <!-- Finas cuerdas curvas doradas en el centro del medallón -->
+            <g fill="none" stroke="url(#goldFrame1x1)" stroke-width="1" stroke-opacity="0.68">
+              <path d="M 332,508 Q 434,468 540,368"/>
+              <path d="M 338,515 Q 442,477 547,377"/>
+              <path d="M 344,522 Q 449,485 554,386"/>
+              <path d="M 351,529 Q 457,494 560,396"/>
+              <path d="M 359,535 Q 464,502 566,405"/>
+            </g>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 5: CINTAS METÁLICAS ENTRELAZADAS (ORO Y PLATA CON FILETES)        -->
+          <!-- ===================================================================== -->
+          <g id="layer-ribbons-1x1" filter="url(#ribbonShadow1x1)">
+            <!-- Cintas traseras en Plata Cepillada -->
+            <!-- Arco superior izquierdo plata -->
+            <path d="M 226,452 C 215,320 286,236 384,246 C 455,254 508,317 547,380 L 529,392 C 492,332 444,274 381,267 C 298,258 236,334 246,452 Z" fill="url(#silverRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Lazo diagonal descendente plata -->
+            <path d="M 350,528 C 389,431 490,370 590,382 C 667,393 706,468 674,556 C 643,642 547,693 445,680 L 448,660 C 540,672 626,626 654,548 C 683,471 649,412 585,404 C 497,392 406,447 370,537 Z" fill="url(#silverRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Arco inferior izquierdo plata -->
+            <path d="M 205,478 C 202,598 289,697 420,706 L 422,685 C 302,676 223,587 226,478 Z" fill="url(#silverRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Cintas principales en Oro Champagne -->
+            <!-- Corona superior dorada -->
+            <path d="M 342,243 C 402,184 498,184 558,243 C 603,287 607,362 569,426 L 550,414 C 583,358 580,294 542,257 C 490,207 410,207 358,257 C 325,288 319,338 336,383 L 316,391 C 296,337 304,280 342,243 Z" fill="url(#goldRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Onda fluida central tipo nodo de cohesión en oro -->
+            <path d="M 194,454 C 188,355 254,292 339,317 C 405,337 454,405 511,458 C 568,512 638,528 688,471 L 703,486 C 645,551 562,534 497,473 C 442,422 395,356 333,337 C 262,316 209,370 215,454 Z" fill="url(#goldRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Arco envolvente exterior derecho e inferior dorado -->
+            <path d="M 603,275 C 691,331 730,447 695,556 C 659,666 550,725 434,714 C 318,704 226,616 212,503 L 233,500 C 246,602 330,682 436,692 C 543,701 641,648 674,548 C 707,449 671,343 592,293 Z" fill="url(#goldRibbon1x1)" stroke="#081224" stroke-width="1.35"/>
+
+            <!-- Lazo interno inferior de cohesión -->
+            <path d="M 308,574 C 371,619 487,616 564,560 L 576,577 C 492,637 366,640 295,591 Z" fill="url(#goldRibbon1x1)" stroke="#081224" stroke-width="1.25"/>
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 6: LAS 11 SILUETAS HUMANAS ESTILIZADAS                           -->
+          <!-- ===================================================================== -->
+          <g id="layer-silhouettes-1x1" filter="url(#figureShadow1x1)">
+
+            <!-- === ARCO SUPERIOR (5 FIGURAS) === -->
+
+            <!-- 1. Figura central alta en oro en la cúspide -->
+            <g id="fig-top-center-gold" fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="450" cy="247" r="14"/>
+              <path d="M 443,263 L 457,263 L 465,273 L 498,321 L 491,326 L 464,290 L 463,332 L 466,395 L 456,395 L 450,349 L 444,395 L 434,395 L 437,332 L 436,290 L 409,326 L 402,321 L 435,273 Z"/>
+            </g>
+
+            <!-- 2. Mujer con rodete en oro a su izquierda -->
+            <g id="fig-top-left-woman-gold" fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="362" cy="304" r="12.5"/>
+              <circle cx="375" cy="300" r="6.8"/>
+              <path d="M 356,318 L 368,318 L 379,328 L 408,322 L 409,329 L 378,337 L 377,361 L 401,416 L 360,425 L 338,406 L 351,361 L 349,338 L 317,376 L 311,371 L 347,328 Z"/>
+            </g>
+
+            <!-- 3. Figura infantil/juvenil en plata saludando en el extremo izquierdo -->
+            <g id="fig-top-left-youth-silver" fill="url(#silverFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="298" cy="357" r="11"/>
+              <path d="M 293,370 L 303,370 L 312,378 L 316,372 L 321,376 L 311,391 L 309,418 L 287,418 L 285,391 L 270,384 L 264,361 L 270,359 L 277,378 L 285,378 Z"/>
+            </g>
+
+            <!-- 4. Hombre en plata a la derecha del centro -->
+            <g id="fig-top-right-man-silver" fill="url(#silverFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="531" cy="305" r="13"/>
+              <path d="M 525,320 L 537,320 L 551,328 L 579,343 L 589,329 L 596,334 L 581,354 L 550,341 L 548,382 L 514,382 L 512,342 L 498,370 L 498,391 L 491,391 L 491,366 L 511,328 Z"/>
+            </g>
+
+            <!-- 5. Figura juvenil en plata saludando en el extremo derecho -->
+            <g id="fig-top-right-youth-silver" fill="url(#silverFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="604" cy="348" r="11"/>
+              <path d="M 599,361 L 609,361 L 618,370 L 637,382 L 647,372 L 653,376 L 638,392 L 617,381 L 616,414 L 593,414 L 592,381 L 579,397 L 572,392 L 590,370 Z"/>
+            </g>
+
+            <!-- === ZONA MEDIA E INFERIOR (6 FIGURAS) === -->
+
+            <!-- 6. Mujer estilizada en plata a media altura izquierda apoyando su mano en la silla de ruedas -->
+            <g id="fig-mid-left-woman-silver" fill="url(#silverFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="268" cy="427" r="12.5"/>
+              <circle cx="254" cy="423" r="6.2"/>
+              <!-- Brazo derecho extendido hacia la silla de ruedas (312, 512) -->
+              <path d="M 262,442 L 274,442 L 285,452 L 315,509 L 309,514 L 282,468 L 281,507 L 287,575 L 278,575 L 267,522 L 250,573 L 241,570 L 255,505 L 255,468 L 230,510 L 224,506 L 252,452 Z"/>
+            </g>
+
+            <!-- 7. Persona en silla de ruedas en oro (perfil hacia la derecha, rueda de rayos detallada) -->
+            <g id="fig-wheelchair-gold">
+              <!-- Silueta sentada en oro champagne -->
+              <g fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+                <circle cx="337" cy="477" r="12"/>
+                <path d="M 330,491 L 343,491 L 353,503 L 371,530 L 390,530 L 390,538 L 367,538 L 351,517 L 351,539 L 387,539 L 404,583 L 394,586 L 379,549 L 336,549 L 328,541 Z"/>
+              </g>
+
+              <!-- Chasis y rueda de rayos detallada -->
+              <g stroke="#D4AF37" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 314,513 L 323,513 L 329,553 L 380,553 L 395,589 L 408,589" stroke-width="2.8"/>
+                <!-- Rueda delantera -->
+                <circle cx="383" cy="587" r="7" stroke-width="2.1" fill="#081224"/>
+                <!-- Rueda trasera principal con aro y 8 radios -->
+                <circle cx="340" cy="572" r="28.5" stroke-width="3.4" fill="#081224" fill-opacity="0.72"/>
+                <circle cx="340" cy="572" r="22.5" stroke-width="1.35" stroke-opacity="0.88"/>
+                <circle cx="340" cy="572" r="4.2" fill="#F6E299" stroke="none"/>
+                <g stroke-width="1.15" stroke-opacity="0.92">
+                  <line x1="340" y1="543.5" x2="340" y2="600.5"/>
+                  <line x1="311.5" y1="572" x2="368.5" y2="572"/>
+                  <line x1="320" y1="552" x2="360" y2="592"/>
+                  <line x1="360" y1="552" x2="320" y2="592"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- 8. Figura central en oro en la base inferior -->
+            <g id="fig-bottom-center-gold" fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="450" cy="539" r="13"/>
+              <path d="M 444,554 L 456,554 L 466,563 L 484,606 L 478,610 L 463,578 L 462,616 L 465,678 L 455,678 L 450,630 L 445,678 L 435,678 L 438,616 L 437,578 L 422,610 L 416,606 L 434,563 Z"/>
+            </g>
+
+            <!-- 9. Mujer en plata de la pareja inferior derecha -->
+            <g id="fig-bottom-right-woman-silver" fill="url(#silverFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <path d="M 499,539 A 12,12 0 1,1 523,539 L 526,551 L 496,551 Z"/>
+              <path d="M 505,552 L 517,552 L 525,561 L 540,587 L 535,591 L 523,572 L 526,615 L 518,615 L 517,644 L 511,644 L 510,615 L 509,644 L 503,644 L 502,615 L 494,615 L 498,572 L 490,595 L 484,592 L 496,561 Z"/>
+            </g>
+
+            <!-- 10. Persona en oro con bastón de la pareja inferior derecha -->
+            <g id="fig-bottom-right-elder-gold">
+              <g fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+                <circle cx="558" cy="539" r="12"/>
+                <path d="M 552,552 L 564,552 L 574,562 L 591,596 L 585,599 L 571,575 L 571,606 L 569,644 L 560,644 L 558,610 L 556,644 L 547,644 L 545,606 L 545,575 L 535,591 L 529,587 L 542,562 Z"/>
+              </g>
+              <!-- Bastón dorado -->
+              <path d="M 589,596 L 589,644 M 585,596 Q 589,592 593,596" fill="none" stroke="#F6E299" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- 11. Figura alta expresiva en oro en el flanco derecho extendiendo su brazo hacia el centro -->
+            <g id="fig-right-tall-gold" fill="url(#goldFigure1x1)" stroke="#081224" stroke-width="1.1">
+              <circle cx="636" cy="416" r="12.5"/>
+              <path d="M 630,430 L 642,430 L 653,440 L 678,454 L 674,461 L 650,449 L 648,492 L 644,564 L 634,564 L 634,509 L 622,564 L 613,562 L 623,490 L 623,456 L 571,447 L 572,440 L 624,444 Z"/>
+            </g>
+
+          </g>
+
+          <!-- ===================================================================== -->
+          <!-- CAPA 7: DESTELLOS DE ESTRELLAS DE 4 PUNTAS Y PUNTOS LUMINOSOS         -->
+          <!-- ===================================================================== -->
+          <g id="layer-sparkles-1x1">
+            <!-- Destellos de 4 puntas equilibrados -->
+            <use href="#star4-1x1" transform="translate(403, 234) scale(0.95)"/>
+            <use href="#star4-1x1" transform="translate(501, 247) scale(0.75)"/>
+            <use href="#star4-1x1" transform="translate(319, 437) scale(0.92)"/>
+            <use href="#star4-1x1" transform="translate(414, 528) scale(0.82)"/>
+            <use href="#star4-1x1" transform="translate(655, 254) scale(1.12)"/>
+
+            <!-- Puntos luminosos suaves -->
+            <g fill="#FFFBEB">
+              <circle cx="372" cy="268" r="1.9"/>
+              <circle cx="473" cy="226" r="1.6"/>
+              <circle cx="543" cy="274" r="2.1"/>
+              <circle cx="277" cy="394" r="1.7"/>
+              <circle cx="452" cy="448" r="2.3" fill="#F6E299"/>
+              <circle cx="422" cy="649" r="1.9"/>
+              <circle cx="494" cy="657" r="1.6"/>
+              <circle cx="603" cy="521" r="1.9"/>
+            </g>
+          </g>
+        </svg>

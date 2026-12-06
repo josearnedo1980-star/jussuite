@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Logo Poder Judicial</title>
+  <desc id="desc">Monograma geométrico institucional formado por las iniciales P y J entrelazadas en gris y azul.</desc>
+  <!-- Letra P (Gris institucional) con calado interior transparente (fill-rule="evenodd") -->
+  <path fill="#8E9092" fill-rule="evenodd" d="M 171.20 81.88 L 267.62 248.88 L 200.00 366.00 L 132.38 248.87 L 63.60 368.00 L 6.00 368.00 Z M 189.46 150.00 L 165.21 192.00 L 198.70 250.00 L 222.95 208.00 Z"/>
+  <!-- Letra J (Azul institucional) -->
+  <path fill="#799FD2" d="M 200.00 32.00 L 394.00 368.00 L 215.01 368.00 L 151.50 258.00 L 209.10 258.00 L 243.81 318.12 L 307.59 318.12 L 171.20 81.88 Z"/>
+</svg>

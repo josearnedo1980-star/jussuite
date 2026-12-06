@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casos Prácticos · JUSFISCAL</title>
+  <link rel="icon" href="./assets/logos/logo-jusfiscal.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../design-system/tokens.css" />
+  <link rel="stylesheet" href="./css/jusfiscal.css" />
+  <link rel="stylesheet" href="./css/jusfiscal-premium.css" />
+  <link rel="stylesheet" href="./css/jusfiscal-pages.css" />
+</head>
+
+<body>
+  <div class="jf-module-wrap">
+
+    <!-- CABECERA INSTITUCIONAL -->
+    <header class="jf-header">
+      <div class="jf-brand">
+        <img src="./assets/logos/logo-jusfiscal.svg" alt="JUSFISCAL" class="jf-logo" />
+        <div class="jf-title-group">
+          <span class="jf-app">JUSFISCAL · Poder Judicial de Tucumán</span>
+          <h1 class="jf-module">Casos Prácticos</h1>
+          <span class="jf-subtitle">Supuestos Testigo Resueltos por Fuero y Criterios de Liquidación</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./liquidar.html" class="btn-jf">Ir a Liquidar</a>
+        <a href="./index.html" class="btn-jf">← Inicio JusFiscal</a>
+        <a href="../../index.html" class="btn-jf">JUS Suite</a>
+      </div>
+    </header>
+
+    <!-- FILTROS POR FUERO -->
+    <section class="cases-intro">
+      <h2>Jurisprudencia Práctica y Modelos de Planilla Fiscal</h2>
+      <p>
+        Seleccioná un fuero para visualizar supuestos testigo resueltos con el motor de cálculo de
+        <strong>JUSFISCAL</strong>, el encuadre tributario aplicado y el proveído SAE resultante:
+      </p>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" onclick="filtrarCasos('todos', this)">Todos los Fueros
+          (6)</button>
+        <button type="button" class="filter-btn" onclick="filtrarCasos('apremios', this)">Cobros y Apremios (2)</button>
+        <button type="button" class="filter-btn" onclick="filtrarCasos('documentos', this)">Documentos y Locaciones
+          (2)</button>
+        <button type="button" class="filter-btn" onclick="filtrarCasos('trabajo', this)">Fuero del Trabajo (2)</button>
+      </div>
+    </section>
+
+    <!-- LISTADO DE CASOS -->
+    <section class="cases-list" id="listaCasos">
+
+      <!-- CASO 1: APREMIOS -->
+      <article class="case-card fuero-apremios" data-fuero="apremios">
+        <div class="case-top">
+          <span class="fuero-badge">OGA COBROS Y APREMIOS</span>
+          <span class="case-total-pill">Total Planilla: $ 12.100,00</span>
+        </div>
+        <h3>Caso 1: Ejecución Fiscal con Oficial Ad Hoc y Sentencia de Trance y Remate</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Demanda de apremio por <strong>$320.000</strong> promovida por apoderado fiscal (abogado). La intimación de
+            pago fue diligenciada mediante <strong>Oficial Ad Hoc</strong>. La demandada no compareció y se dictó
+            sentencia ordenando llevar adelante la ejecución con costas a la vencida (2 escritos y 7 fojas de
+            actuación).
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Tasa Proporcional (1%):</strong> $3.200 es inferior al piso legal, por lo que aplica
+            automáticamente el <strong>mínimo de $4.200</strong>.<br>
+            • <strong>Intimación de Pago:</strong> $0,00 por intervención de Oficial Ad Hoc.<br>
+            • <strong>Exención Actora:</strong> El Fisco está exento al inicio, pero el demandado condenado repone la
+            totalidad ($12.100).
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva de la
+              Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 43 PTO. 3: APERSONAMIENTO X 1 = $ 1.000,00.- • ART. 41 PTO. 1: ESCR. DE
+            PROF. X 2 = $ 2.000,00.- • ART. 42 PTO. 2: HOJA DE ACT. 1° INST. X 7 = $ 4.900,00.- <strong>TOTAL ACTORA: $
+              7.900,00.-</strong> (Exenta — Arts. 41 inc. 3 y 43 inc. 3 Ley 8467)<br>
+            <strong>El DEMANDADO:</strong> • ART. 44: TASA PROPORCIONAL DE JUSTICIA (1% - Mínimo legal) = $ 4.200,00.-
+            <strong>TOTAL DEMANDADO: $ 4.200,00.-</strong><br>
+            <strong>TOTAL GENERAL PLANILLA FISCAL: $ 12.100,00.-</strong><br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal practicada por Secretaría por
+            la suma total de <strong>$ 12.100,00</strong>. Atento a lo resuelto en autos (<strong>condenada en costas la
+              parte demandada</strong>), <strong>intímese a la parte demandada</strong> para que en el perentorio
+            término de <strong>72 horas</strong> abone la suma total de <strong>$ 12.100,00</strong> en concepto de
+            reposición de planilla fiscal, bajo apercibimiento de pasar los antecedentes a la Dirección General de
+            Rentas de la Provincia a sus efectos.-
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 2: APREMIOS COMPLEMENTARIA -->
+      <article class="case-card fuero-apremios" data-fuero="apremios">
+        <div class="case-top">
+          <span class="fuero-badge">OGA COBROS Y APREMIOS</span>
+          <span class="case-total-pill">Total Planilla: $ 5.900,00</span>
+        </div>
+        <h3>Caso 2: Planilla Fiscal Complementaria con Traba de Embargo en Justicia de Paz</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Ya existía planilla fiscal aprobada en autos. Con posterioridad, la actora solicitó traba de embargo sobre
+            bienes muebles en el interior provincial mediante <strong>Juzgado de Paz Lega</strong>, generándose 1
+            escrito de abogado y 6 fojas de actuación posteriores.
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Modo Complementaria:</strong> Desactiva automáticamente la tasa proporcional, el apersonamiento y
+            la intimación inicial para evitar doble imposición.<br>
+            • <strong>Embargo vía Justicia de Paz:</strong> Se computa al 50% (<strong>$700,00</strong> en lugar de
+            $1.400,00).
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            complementaria conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva
+              de la Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 41 PTO. 1: ESCR. DE PROF. X 1 = $ 1.000,00.- • ART. 42 PTO. 2: HOJA DE
+            ACT. 1° INST. X 6 = $ 4.200,00.- • ART. 43 PTO. 2: EMBARGO (Justicia de Paz 50%) X 1 = $ 700,00.-
+            <strong>TOTAL ACTORA: $ 5.900,00.-</strong><br>
+            <strong>El DEMANDADO:</strong> El DEMANDADO no generó gastos originados de presentaciones.-<br>
+            <strong>TOTAL GENERAL PLANILLA FISCAL: $ 5.900,00.-</strong><br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal complementaria practicada por
+            Secretaría por la suma total de <strong>$ 5.900,00</strong>. Se deja constancia de que la tasa proporcional
+            de justicia, apersonamiento e intimación de pago fueron oportunamente liquidados en la planilla fiscal
+            anterior. Atento a lo resuelto en autos (<strong>condenada en costas la parte demandada</strong>),
+            <strong>intímese a la parte demandada</strong> para que en el perentorio término de <strong>72
+              horas</strong> abone la suma total de <strong>$ 5.900,00</strong>, bajo apercibimiento de pasar los
+            antecedentes a la Dirección General de Rentas de la Provincia a sus efectos.-
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 3: DOCUMENTOS Y LOCACIONES -->
+      <article class="case-card fuero-documentos" data-fuero="documentos">
+        <div class="case-top">
+          <span class="fuero-badge doc">DOCUMENTOS Y LOCACIONES</span>
+          <span class="case-total-pill">Total Planilla: $ 10.000,00</span>
+        </div>
+        <h3>Caso 3: Cobro Ejecutivo con Recaudos Iniciales Abonados y Embargo Posterior</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Juicio ejecutivo en el que la actora abonó al inicio la tasa proporcional (1%), el apersonamiento y el
+            mandamiento de intimación. Durante el trámite se trabó embargo ejecutivo (1) y se acumularon 3 escritos de
+            abogado y 8 fojas de actuación, con sentencia firme y costas a la demandada.
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Recaudos Iniciales en Gris ($0):</strong> Al estar cumplidos al inicio, no se vuelven a liquidar
+            tasa proporcional, apersonamiento ni intimación.<br>
+            • <strong>Rubros Posteriores:</strong> Se liquidan únicamente el embargo ($1.400), los 3 escritos ($3.000) y
+            las 8 fojas ($5.600).
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva de la
+              Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 43 INC. 2: EMBARGO / SECUESTRO X 1 = $ 1.400,00.- • ART. 41 INC. 1: ESCR.
+            DE PROF. X 3 = $ 3.000,00.- • ART. 42 INC. 2: HOJA DE ACT. 1° INST. X 8 = $ 5.600,00.- <strong>• SUBTOTAL
+              ACTORA: $ 10.000,00.-</strong><br>
+            <strong>El DEMANDADO:</strong> El DEMANDADO no generó gastos originados de presentaciones.-<br>
+            <strong>• TOTAL PLANILLA FISCAL: $ 10.000,00.-</strong><br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal practicada por Secretaría.
+            Encontrándose <strong>condenada en costas la parte demandada</strong>, notifíquesela a fin que —dentro del
+            término de <strong>72 horas</strong>— reponga la planilla practicada en autos a su cargo, la que asciende a
+            la suma de <strong>$ 10.000,00</strong>, bajo apercibimiento de pasar los antecedentes a la Dirección
+            General de Rentas de la Provincia a los fines que hubiere lugar.-
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 4: DOCUMENTOS DESALOJO -->
+      <article class="case-card fuero-documentos" data-fuero="documentos">
+        <div class="case-top">
+          <span class="fuero-badge doc">DOCUMENTOS Y LOCACIONES</span>
+          <span class="case-total-pill">Total Planilla: $ 18.300,00</span>
+        </div>
+        <h3>Caso 4: Desalojo con Canon Locativo e Inspección Ocular (Saldo Adeudado)</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Desalojo por falta de pago con alquiler mensual pactado de <strong>$250.000</strong>. Al iniciar el juicio
+            la actora solo abonó el mínimo de $4.200 en concepto de tasa proporcional. Se realizó inspección ocular
+            ($2.000), 2 escritos y 5 fojas.
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Base Imponible (Art. 323 inc. 1 CTP):</strong> $250.000 × 3 meses = $750.000 × 2% =
+            <strong>$15.000</strong>.<br>
+            • <strong>Deducción de Pago Parcial:</strong> $15.000 − $4.200 ya abonados = <strong>$10.800</strong> de
+            diferencia adeudada + $2.000 inspección + $2.000 escritos + $3.500 fojas.
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva de la
+              Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 44: TASA DE JUSTICIA (2% s/ 3 meses de alquiler ($ 750.000,00) [deducido
+            $ 4.200,00 abonado]) = $ 10.800,00.- • ART. 43 INC. 6: INSPECCIÓN OCULAR X 1 = $ 2.000,00.- • ART. 41 INC.
+            1: ESCR. DE PROF. X 2 = $ 2.000,00.- • ART. 42 INC. 2: HOJA DE ACT. 1° INST. X 5 = $ 3.500,00.- <strong>•
+              SUBTOTAL ACTORA: $ 18.300,00.-</strong><br>
+            <strong>El DEMANDADO:</strong> El DEMANDADO no generó gastos originados de presentaciones.-<br>
+            <strong>• TOTAL PLANILLA FISCAL: $ 18.300,00.-</strong><br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal practicada por Secretaría.
+            Encontrándose <strong>condenada en costas la parte demandada</strong>, notifíquesela a fin que —dentro del
+            término de <strong>72 horas</strong>— reponga la planilla practicada en autos a su cargo, la que asciende a
+            la suma de <strong>$ 18.300,00</strong>, bajo apercibimiento de pasar los antecedentes a la Dirección
+            General de Rentas de la Provincia a los fines que hubiere lugar.-
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 5: TRABAJO -->
+      <article class="case-card fuero-trabajo" data-fuero="trabajo">
+        <div class="case-top">
+          <span class="fuero-badge trab">FUERO DEL TRABAJO</span>
+          <span class="case-total-pill">A Intimar Demandada: $ 45.480,00</span>
+        </div>
+        <h3>Caso 5: Cobro de Pesos Laboral con Costas Prorrateadas (40% Actora / 60% Demandada)</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Sentencia definitiva con condena de <strong>$3.000.000</strong> e imposición de costas en un <strong>40% a
+              la parte actora (trabajador)</strong> y <strong>60% a la empleadora</strong>. Hubo aceptación de cargo
+            pericial ($2.000), informe pericial ($2.100), 4 escritos y 11 fojas de actuación.
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Total Planilla:</strong> $60.000 (2%) + $2.000 + $2.100 + $4.000 + $7.700 =
+            <strong>$75.800</strong>.<br>
+            • <strong>Gratuidad Art. 331 inc. 1 CTP:</strong> El 40% del trabajador ($30.320) se liquida contablemente
+            pero queda <strong>exento de intimación</strong>; solo se intima el 60% ($45.480) a la demandada.
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva de la
+              Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 44 INC. 1: IMPUESTO DE JUSTICIA (2% s/ $ 3.000.000,00) = $ 60.000,00.- •
+            ART. 41 INC. 2: ACEPTACIÓN DE CARGO PERICIAL X 1 = $ 2.000,00.- • ART. 43 INC. 8: INFORME PERICIAL X 1 = $
+            2.100,00.- • ART. 41 INC. 1: ESCRITOS PROFESIONALES X 2 = $ 2.000,00.- • ART. 42 INC. 2: HOJAS DE ACTUACIÓN
+            1° INST. X 6 = $ 4.200,00.- <strong>• SUBTOTAL ACTORA: $ 70.300,00.-</strong><br>
+            <strong>La DEMANDADA:</strong> • ART. 41 INC. 1: ESCRITOS PROFESIONALES X 2 = $ 2.000,00.- • ART. 42 INC. 2:
+            HOJAS DE ACTUACIÓN 1° INST. X 5 = $ 3.500,00.- <strong>• SUBTOTAL DEMANDADA: $ 5.500,00.-</strong><br>
+            <strong>• TOTAL PLANILLA FISCAL: $ 75.800,00.-</strong><br>
+            <strong>Distribución según imposición de costas (40% Actora / 60% Demandada):</strong> Parte Actora: $
+            30.320,00 · Parte Demandada: $ 45.480,00.-<br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal practicada por Secretaría. En
+            atención a lo dispuesto por el art. 331 inc. 1 del Código Tributario Provincial (Ley N° 5121), art. 20 de la
+            LCT y art. 13 del CPL, declárase a la <b>parte actora EXENTA del pago</b> de la proporción de planilla
+            fiscal a su cargo ($ 30.320,00). Atento a la condena en costas dispuesta en autos, notifíquese a la parte
+            <b>demandada</b> a fin que —dentro del término de <b>CINCO (5) DÍAS</b>— reponga la planilla fiscal a su
+            cargo, la que asciende a la suma de <b>$ 45.480,00</b>, bajo apercibimiento de formularse el correspondiente
+            cargo tributario y remitirse los antecedentes a la Dirección General de Rentas de la Provincia.-
+          </div>
+        </div>
+      </article>
+
+      <!-- CASO 6: TRABAJO HOMOLOGACIÓN -->
+      <article class="case-card fuero-trabajo" data-fuero="trabajo">
+        <div class="case-top">
+          <span class="fuero-badge trab">FUERO DEL TRABAJO</span>
+          <span class="case-total-pill">A Intimar Empleadora: $ 34.800,00</span>
+        </div>
+        <h3>Caso 6: Homologación de Convenio Conciliatorio (Art. 15 LCT) con Costas Convenidas</h3>
+        <div class="case-cols">
+          <div class="case-box">
+            <strong class="box-lbl">Planteo del Expediente</strong>
+            Acuerdo conciliatorio homologado judicialmente por la suma de <strong>$1.500.000</strong>, pactándose que la
+            totalidad de las costas y gastos fiscales serán soportados por la parte empleadora (2 escritos y 4 fojas de
+            actuación).
+          </div>
+          <div class="case-box">
+            <strong class="box-lbl">Criterio Aplicado en JUSFISCAL</strong>
+            • <strong>Alícuota (2%):</strong> $1.500.000 × 2% = <strong>$30.000</strong> + $2.000 escritos + $2.800
+            fojas = <strong>$34.800</strong>.<br>
+            • <strong>Redacción Adaptada:</strong> Sustituye "condena en costas" por <em>"conforme lo convenido en el
+              acuerdo homologado en autos"</em>.
+          </div>
+        </div>
+        <div class="modelo-sae-wrap">
+          <div class="modelo-sae-header">
+            <span>Vista previa Informe + Decreto SAE</span>
+            <button type="button" class="btn-copy-case" onclick="copiarModelo(this)">📋 Copiar modelo</button>
+          </div>
+          <div class="modelo-sae-text">
+            <strong>San Miguel de Tucumán.-</strong> En el día de la fecha se procede a practicar planilla fiscal
+            conforme lo ordenado en autos. <strong>Determinación fiscal (Ley 5121 - 8467 Ley Impositiva de la
+              Provincia):</strong><br>
+            <strong>La ACTORA:</strong> • ART. 44 INC. 1: IMPUESTO DE JUSTICIA (2% s/ $ 1.500.000,00) = $ 30.000,00.- •
+            ART. 41 INC. 1: ESCRITOS PROFESIONALES X 1 = $ 1.000,00.- • ART. 42 INC. 2: HOJAS DE ACTUACIÓN 1° INST. X 2
+            = $ 1.400,00.- <strong>• SUBTOTAL ACTORA: $ 32.400,00.-</strong><br>
+            <strong>La DEMANDADA:</strong> • ART. 41 INC. 1: ESCRITOS PROFESIONALES X 1 = $ 1.000,00.- • ART. 42 INC. 2:
+            HOJAS DE ACTUACIÓN 1° INST. X 2 = $ 1.400,00.- <strong>• SUBTOTAL DEMANDADA: $ 2.400,00.-</strong><br>
+            <strong>• TOTAL PLANILLA FISCAL: $ 34.800,00.-</strong><br>
+            <strong>San Miguel de Tucumán.-</strong> Téngase presente la planilla fiscal practicada por Secretaría.
+            Conforme lo convenido en el acuerdo homologado en autos, notifíquese a la parte <b>demandada</b> a fin que
+            —dentro del término de <b>CINCO (5) DÍAS</b>— reponga la planilla fiscal a su cargo, la que asciende a la
+            suma de <b>$ 34.800,00</b>, bajo apercibimiento de formularse el correspondiente cargo tributario y
+            remitirse los antecedentes a la Dirección General de Rentas de la Provincia.-
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <div class="pages-bottom-actions centered">
+      <a href="./liquidar.html" class="btn-primary-jf" style="text-decoration:none;">Practicar en los Liquidadores →</a>
+      <a href="./index.html" class="btn-secondary-jf" style="text-decoration:none;">Volver al Inicio</a>
+    </div>
+
+    <footer class="jf-footer">
+      <div id="autorFirma" class="jf-footer-author">Desarrollado por José Manuel Arnedo</div>
+      <div>OGA de Cobros y Apremios — Poder Judicial de Tucumán</div>
+      <div class="jf-footer-meta">JUSFISCAL · Versión 1.1 · Registro DNDA RL-2026-112495759-APN-DNDA#MJ</div>
+    </footer>
+  </div>
+
+  <script>
+    function filtrarCasos(fuero, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      document.querySelectorAll('.case-card').forEach(card => {
+        if (fuero === 'todos' || card.dataset.fuero === fuero) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function copiarModelo(btn) {
+      const box = btn.closest('.modelo-sae-wrap').querySelector('.modelo-sae-text');
+      const texto = box.innerText;
+      navigator.clipboard.writeText(texto).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+
+</html>

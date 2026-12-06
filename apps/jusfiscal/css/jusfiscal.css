@@ -1,0 +1,1120 @@
+/* ==========================================================================
+   JUSFISCAL — ESTRUCTURA BASE DE LIQUIDADORES Y SELECTOR DE MÓDULOS
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--jus-font, 'Inter', sans-serif);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   CONTENEDOR Y ENCABEZADO DE MÓDULOS (apremios, trabajo, documentos)
+   -------------------------------------------------------------------------- */
+.jf-module-wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 28px 32px;
+}
+
+.jf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 28px;
+  border-radius: 24px;
+  margin-bottom: 28px;
+}
+
+.jf-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.jf-logo {
+  width: 56px !important;
+  height: 56px !important;
+  max-width: 56px !important;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 16px rgba(59, 130, 246, 0.25));
+}
+
+.jf-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.jf-app {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jus-accent, #22d3ee);
+}
+
+.jf-module {
+  font-size: vmp(1.75rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.jf-subtitle {
+  font-size: 0.95rem;
+  color: var(--jus-text-secondary, #cbd5e1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-jf {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-jf:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(96, 165, 250, 0.40);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   GRILLAS Y FORMULARIOS INTERNOS
+   -------------------------------------------------------------------------- */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: rgba(96, 165, 250, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   ACORDEONES DE LIQUIDACIÓN
+   -------------------------------------------------------------------------- */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.accordion-item {
+  border-radius: 24px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.accordion-header {
+  width: 100%;
+  border: none;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.accordion-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.accordion-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: rgba(37, 99, 235, 0.24);
+  color: #93c5fd;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.accordion-chevron {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.accordion-item.open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  display: none;
+  padding: 24px;
+}
+
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES DE ACCIÓN EN PLANILLA
+   -------------------------------------------------------------------------- */
+.btn-primary-jf,
+.btn-secondary-jf {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-primary-jf {
+  border: none;
+  background: linear-gradient(135deg, var(--jus-primary, #2563eb), #3b82f6);
+  color: #ffffff;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.30);
+}
+
+.btn-primary-jf:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.42);
+}
+
+.btn-secondary-jf {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.btn-secondary-jf:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Ajustes oscuros para tablas y botones auxiliares de módulos */
+.tasas-table tr.row-disabled {
+  background: rgba(255, 255, 255, 0.02) !important;
+  opacity: 0.45;
+}
+
+.tag-regla {
+  background: rgba(37, 99, 235, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+.btn-auxiliar {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+
+.btn-auxiliar:hover {
+  background: rgba(37, 99, 235, 0.35) !important;
+}
+
+/* --------------------------------------------------------------------------
+   SELECTOR DE MÓDULOS (liquidar.html)
+   -------------------------------------------------------------------------- */
+header.hero {
+  text-align: center;
+  padding: 56px 20px 36px;
+}
+
+.brand-link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-link .logo {
+  width: 82px;
+  height: 82px;
+  margin-bottom: 4px;
+  object-fit: contain;
+}
+
+.brand-link h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-link .subtitle {
+  font-size: 1rem;
+  color: var(--jus-text-secondary, #cbd5e1);
+}
+
+main.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto 48px;
+}
+
+.card-panel {
+  padding: 36px;
+  border-radius: 28px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.modules-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.modules-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.upcoming-title {
+  margin-top: 24px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.module-card {
+  padding: 26px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.card-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.module-card.coming-soon {
+  opacity: 0.65;
+  cursor: default;
+  pointer-events: none;
+}
+
+.badge-soon {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(34, 211, 238, 0.14);
+  color: #22d3ee;
+}
+
+/* --------------------------------------------------------------------------
+   MODAL DE BITÁCORA CRONOLÓGICA (Apremios, Documentos y Trabajo)
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open,
+.modal-backdrop.active,
+.modal-backdrop.show {
+  display: flex;
+}
+
+.modal-card {
+  width: min(880px, 100%) !important;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-header,
+.modal-footer,
+.bitacora-form,
+.bitacora-ubicacion,
+.bitacora-lista {
+  flex-shrink: 0;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -24px -24px 2px -24px !important;
+  padding: 18px 24px !important;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+
+.modal-total-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.28);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Formulario superior en una sola fila alineada */
+.bitacora-form {
+  display: grid;
+  grid-template-columns: auto minmax(185px, 1fr) 84px auto;
+  align-items: end;
+  gap: 12px 22px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  margin-bottom: 0;
+}
+
+.bitacora-form>div,
+.bitacora-form .field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bitacora-form label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bitacora-form input,
+.bitacora-form select {
+  width: 100%;
+  height: 38px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.bitacora-form input:focus,
+.bitacora-form select:focus {
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.20) !important;
+}
+
+.bitacora-form input[type="date"] {
+  width: 168px !important;
+  min-width: 168px !important;
+  padding: 6px 8px 6px 10px !important;
+  color-scheme: dark;
+}
+.bitacora-form input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: 2px;
+  cursor: pointer;
+}
+
+.bitacora-form input[type="number"] {
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Botones - / + de fecha y botón + Agregar */
+.bitacora-form button {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px !important;
+  border: 1px solid rgba(96, 165, 250, 0.35) !important;
+  background: rgba(37, 99, 235, 0.25) !important;
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.bitacora-form button:hover {
+  background: linear-gradient(135deg, var(--jus-primary, #2563eb), #3b82f6) !important;
+  transform: translateY(-1px);
+}
+
+/* Barra de última posición revisada */
+.bitacora-ubicacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-radius: 14px;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Tabla de movimientos con altura mínima garantizada */
+.bitacora-lista {
+  min-height: 170px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 0;
+  border-radius: 16px;
+  margin-bottom: 0;
+}
+
+.bitacora-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.bitacora-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #1a2742 !important;
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.bitacora-table td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bitacora-table button {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  background: rgba(239, 68, 68, 0.16);
+  color: #fca5a5;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.bitacora-table button:hover {
+  background: rgba(239, 68, 68, 0.35);
+  color: #ffffff;
+}
+
+/* Pie del modal */
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  margin-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+@media (max-width: 760px) {
+  .bitacora-form {
+    grid-template-columns: 1fr;
+  }
+
+  .bitacora-form input[type="date"] {
+    width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .jf-module-wrap {
+    padding: 20px 16px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .accordion-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* --------------------------------------------------------------------------
+   COMPONENTES INTERNOS DE LIQUIDADORES (Documentos, Trabajo, Apremios)
+   -------------------------------------------------------------------------- */
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--jus-text-muted, #94a3b8);
+}
+
+/* Sub-paneles condicionales (Desalojo, Amparo, etc.) */
+.sub-panel {
+  display: none;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.22);
+}
+
+.sub-panel.visible {
+  display: block;
+}
+
+/* Tarjetas de checkbox (BPLSG, Movilidad) */
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.check-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.check-card input[type="checkbox"] {
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: 2px;
+  accent-color: var(--jus-primary, #2563eb);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.check-card strong {
+  display: block;
+  font-size: 0.9rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.check-card span {
+  font-size: 0.78rem;
+  color: var(--jus-text-muted, #94a3b8);
+  line-height: 1.45;
+}
+
+/* Tabla de Tasas de Justicia */
+.tasas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tasas-table th {
+  text-align: left;
+  padding: 11px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #93c5fd;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.tasas-table td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: middle;
+  color: #e2e8f0;
+}
+
+.tasas-table tr:last-child td {
+  border-bottom: none;
+}
+
+.tasas-table tr.row-disabled,
+.tasas-table tr.row-cumplido {
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.tasas-table tr.row-disabled {
+  opacity: 0.45;
+}
+
+.tasa-title {
+  font-weight: 600;
+  color: #ffffff;
+  display: block;
+}
+
+.tasa-sub {
+  font-size: 0.78rem;
+  color: var(--jus-text-muted, #94a3b8);
+  display: block;
+  margin-top: 2px;
+}
+
+.tasa-monto {
+  font-weight: 700;
+  color: #60a5fa;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.input-mini {
+  width: 74px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.input-mini:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tag-regla {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.25);
+  color: #93c5fd;
+  margin-left: 6px;
+}
+
+.tag-cumplido {
+  background: rgba(20, 184, 166, 0.18);
+  color: #5eead4;
+}
+
+.pill-adeuda {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+/* Grilla de Partes, Escritos y Actuaciones */
+.partes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.part-box {
+  border-radius: 16px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.part-box h4 {
+  font-size: 0.98rem;
+  margin: 0 0 14px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.act-row-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-auxiliar {
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-add-codem {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-add-codem:hover {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.6);
+}
+
+.btn-del-codem {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* Resumen y salida editable SAE */
+.resumen-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.resumen-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.resumen-card.total {
+  background: linear-gradient(135deg, var(--jus-primary, #2563eb), #3b82f6);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.resumen-card span {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.85;
+  margin-bottom: 4px;
+}
+
+.resumen-card strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.sae-output-box {
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 22px 26px;
+  font-family: Arial, sans-serif;
+  font-size: 12pt;
+  line-height: 1.55;
+  color: #000000;
+  text-align: justify;
+}
+
+.sae-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.copy-feedback {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Modal auxiliar de conteo en Documentos y Trabajo */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.open,
+.modal-backdrop.active,
+.modal-backdrop.show {
+  display: flex;
+}
+
+.conteo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.conteo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.conteo-row input {
+  width: 68px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+@media (max-width: 768px) {
+
+  .partes-grid,
+  .resumen-strip,
+  .conteo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* --------------------------------------------------------------------------
+   COMPONENTES ESPECÍFICOS DE TRABAJO (Prorrateo, Instancias y Resumen 4 cols)
+   -------------------------------------------------------------------------- */
+.prorrateo-box {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.24);
+}
+
+.prorrateo-box.visible {
+  display: flex;
+}
+
+.prorrateo-box strong {
+  color: #93c5fd !important;
+}
+
+.instancias-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.inst-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.inst-item span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--jus-text-secondary, #cbd5e1);
+}
+
+.inst-item .input-mini {
+  width: 100%;
+  max-width: 76px;
+  font-weight: 700;
+}
+
+.resumen-strip.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.resumen-card.exento {
+  background: rgba(20, 184, 166, 0.10);
+  border-color: rgba(20, 184, 166, 0.28);
+}
+
+.resumen-card.exento span {
+  color: #5eead4;
+}
+
+@media (max-width: 960px) {
+  .resumen-strip.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+
+  .instancias-grid,
+  .resumen-strip.cols-4 {
+    grid-template-columns: 1fr;
+  }
+}

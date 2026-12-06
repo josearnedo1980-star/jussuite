@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAE | JusTutor</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/logos/isotipo-justutor.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../design-system/tokens.css">
+    <link rel="stylesheet" href="./css/justutor-pages.css">
+</head>
+
+<body>
+
+    <header class="jt-topbar">
+        <div class="jt-topbar-inner">
+            <a href="./index.html" class="jt-brand">
+                <img src="../../assets/logos/isotipo-justutor.svg" alt="JusTutor" class="jt-brand-logo">
+                <div class="jt-brand-text">
+                    <span class="jt-brand-title">JUSTUTOR</span>
+                    <span class="jt-brand-sub">Capacitación y Asistencia Judicial</span>
+                </div>
+            </a>
+
+            <nav class="jt-nav" aria-label="Navegación JusTutor">
+                <a href="./index.html">Inicio</a>
+                <a href="./sae.html" class="active">SAE</a>
+                <a href="./productividad.html">Productividad</a>
+                <a href="./poder-judicial.html">Poder Judicial</a>
+                <a href="./inclusion.html">Inclusión</a>
+            </nav>
+
+            <a href="../../index.html" class="jt-suite-btn">← JUS Suite</a>
+        </div>
+    </header>
+
+    <main class="sae-container">
+        <a href="./index.html" class="back-link">← Volver a Inicio</a>
+
+        <section class="sae-hero">
+            <div class="sae-logo-wrap">
+                <img src="./img/logo_sae.ico" alt="SAE" class="sae-logo">
+            </div>
+
+            <div>
+                <span class="badge-category">Sistema SAE</span>
+            </div>
+
+            <h1>Sistema de Administración de Expedientes</h1>
+
+            <p>
+                Aprendé los procedimientos más frecuentes mediante tutoriales breves y prácticos.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <strong id="stat-tutoriales">0</strong>
+                    <span>Tutoriales</span>
+                </div>
+
+                <div class="stat">
+                    <strong id="stat-minutos">0</strong>
+                    <span>Minutos</span>
+                </div>
+
+                <div class="stat">
+                    <strong>Inicial</strong>
+                    <span>Nivel</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Tutoriales disponibles</h2>
+            <div class="tutorial-grid" id="sae-tutorial-grid"></div>
+        </section>
+
+        <section class="coming-soon">
+            <h2>Próximamente</h2>
+            <ul>
+                <li>Consulta de expedientes</li>
+                <li>Gestión de movimientos</li>
+                <li>Notificaciones</li>
+                <li>Mesa de entradas</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="jt-footer">
+        JusTutor · JUS Suite · Poder Judicial de Tucumán
+    </footer>
+    <script src="./js/thumb-generator.js"></script>
+    <script src="./js/tutoriales-data.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("sae-tutorial-grid");
+            const statTutoriales = document.getElementById("stat-tutoriales");
+            const statMinutos = document.getElementById("stat-minutos");
+
+            // Filtra los tutoriales del área SAE o etiquetados con "sae"
+            const tutorialesSae = Object.entries(TUTORIALES).filter(([, item]) => {
+                const esAreaSae = (item.area || "").toLowerCase() === "sae";
+                const tieneTagSae = Array.isArray(item.tags) && item.tags.includes("sae");
+                return esAreaSae || tieneTagSae;
+            });
+
+            // Actualiza contadores superiores
+            statTutoriales.textContent = tutorialesSae.length;
+            const totalMinutos = tutorialesSae.reduce((acum, [, item]) => {
+                const num = parseInt(item.duracion, 10);
+                return acum + (isNaN(num) ? 0 : num);
+            }, 0);
+            statMinutos.textContent = totalMinutos;
+
+            // Genera las tarjetas automáticamente
+            grid.innerHTML = tutorialesSae.map(([id, item]) => `
+        <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
+          <div class="thumb">
+  ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+</div>
+          <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
+          <div class="thumb">
+            ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+          </div>
+          <div class="tutorial-content">
+            <p>${item.descripcion}</p>
+          </div>
+        </a>
+        </a>
+      `).join("");
+
+            // Si el archivo .mp4 local existe, ajusta la duración exacta desde sus metadatos
+            document.querySelectorAll(".duration[data-video]").forEach((badge) => {
+                const videoPath = badge.dataset.video;
+                if (!videoPath || videoPath.includes("drive.google.com")) return;
+
+                const video = document.createElement("video");
+                video.preload = "metadata";
+                video.src = videoPath;
+
+                video.addEventListener("loadedmetadata", () => {
+                    const minutes = Math.floor(video.duration / 60);
+                    const seconds = Math.round(video.duration % 60);
+                    badge.textContent = minutes > 0 ? `${minutes} min` : `${seconds} seg`;
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

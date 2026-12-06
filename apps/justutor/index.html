@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JusTutor | JUS Suite</title>
+
+  <link rel="icon" href="../../assets/logos/isotipo-justutor.svg?v=2" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Sistema de diseño maestro + UI unificada de JusTutor -->
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="./css/justutor-ui.css">
+</head>
+
+<body class="jt-home-body">
+
+  <div class="jt-app-shell">
+    <!-- BARRA LATERAL IZQUIERDA RETRÁCTIL -->
+    <aside class="jt-sidebar" aria-label="Navegación principal">
+      <a href="./index.html" class="jt-sidebar-top" title="JusTutor">
+        <img src="../../assets/logos/isotipo-justutor.svg" alt="Logo JusTutor" class="jt-sidebar-logo-img">
+        <span class="jt-nav-text jt-sidebar-brand">Jus<span>Tutor</span></span>
+      </a>
+
+      <nav class="jt-sidebar-menu">
+        <a href="./index.html" class="active" title="Inicio">
+          <span class="jt-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V20h14V9.5" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+          </span>
+          <span class="jt-nav-text">Inicio</span>
+        </a>
+        <a href="./sae.html" title="SAE">
+          <span class="jt-nav-icon" aria-hidden="true">
+            <img src="../../assets/logos/sae.svg" alt="">
+          </span>
+          <span class="jt-nav-text">SAE</span>
+        </a>
+        <a href="./productividad.html" title="Productividad">
+          <span class="jt-nav-icon" aria-hidden="true">
+            <img src="../../assets/icons/productividad.svg" alt="">
+          </span>
+          <span class="jt-nav-text">Productividad</span>
+        </a>
+        <a href="./poder-judicial.html" title="Poder Judicial">
+          <span class="jt-nav-icon" aria-hidden="true">
+            <img src="../../assets/logos/poder-judicial.svg" alt="">
+          </span>
+          <span class="jt-nav-text">Poder Judicial</span>
+        </a>
+        <a href="./inclusion.html" title="Inclusión">
+          <span class="jt-nav-icon" aria-hidden="true">
+            <img src="../../assets/icons/inclusion.svg" alt="">
+          </span>
+          <span class="jt-nav-text">Inclusión</span>
+        </a>
+      </nav>
+
+      <div class="jt-sidebar-footer">
+        <a href="../../index.html" class="jt-hub-link" title="Volver a JUS Suite">
+          <span class="jt-nav-icon" aria-hidden="true">←</span>
+          <span class="jt-nav-text">JUS Suite</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- COLUMNA PRINCIPAL -->
+    <div class="jt-main-wrapper">
+      <!-- BUSCADOR FIJO ARRIBA -->
+      <div class="jt-top-search" role="search">
+        <div class="jt-top-search-inner">
+          <div class="jt-search-box">
+            <span class="jt-search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+              </svg>
+            </span>
+            <input id="buscador-justutor" class="jt-search-input" type="text"
+              placeholder="¿Qué querés aprender hoy? (ej. cédulas, oficios, atajos, licencias...)" autocomplete="off">
+            <button type="button" id="btn-limpiar-input" class="jt-clear-icon hidden"
+              aria-label="Limpiar búsqueda">✕</button>
+          </div>
+        </div>
+
+        <!-- RESULTADOS DEL BUSCADOR EN VIVO -->
+        <div id="search-results" class="jt-search-dropdown hidden"></div>
+      </div>
+
+      <!-- CONTENIDO SCROLEABLE -->
+      <main class="jt-home-content">
+        <!-- BIENVENIDA -->
+        <section class="jt-welcome-card">
+          <img src="./img/justutor.svg" alt="JusTutor" class="jt-center-logo">
+          <h1>Aprendé hoy lo que necesitás para trabajar mejor mañana.</h1>
+          <p>
+            Aquí vas a encontrar las herramientas y tutoriales breves que siempre buscaste para trabajar mejor en el
+            Poder Judicial.
+          </p>
+        </section>
+
+        <!-- DESCUBRIMIENTO DEL DÍA -->
+        <section class="jt-discovery-card">
+          <div class="jt-discovery-tag" style="display:inline-flex; align-items:center; gap:7px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z" />
+            </svg>
+            <span>TODOS LOS DÍAS SE APRENDE ALGO NUEVO</span>
+          </div>
+
+          <h2>¿Seguro que sabés esto?</h2>
+          <p>
+            Aunque uses SAE todos los días, es posible que esta función te ahorre tiempo y todavía no la conozcas.
+          </p>
+
+          <div class="jt-discovery-video">
+            <div class="jt-discovery-info">
+              <span class="jt-discovery-area">SAE</span>
+              <h3>Mandamientos Electrónicos</h3>
+            <span class="jt-discovery-duration" style="display:inline-flex; align-items:center; gap:6px;">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <polyline points="12 7 12 12 15 14"/>
+  </svg>
+  <span>3 minutos</span>
+</span>
+            </div>
+
+            <a href="./tutoriales/tutorial.html?id=mandamientos" class="jt-discovery-btn">
+              ▶ Descubrir
+            </a>
+          </div>
+        </section>
+
+        <!-- ACCESOS RÁPIDOS -->
+        <section class="jt-actions-panel">
+          <div class="jt-actions-header">
+            <h2>¿Qué querés hacer hoy?</h2>
+            <p>Accedé rápidamente a los contenidos más utilizados.</p>
+          </div>
+
+          <div class="jt-actions-grid">
+            <a href="./sae.html" class="jt-action-card">
+              <div class="jt-action-icon">
+                <img src="../../assets/logos/sae.svg" alt="SAE" class="jt-action-svg">
+              </div>
+              <h3>Usar SAE</h3>
+              <p>Aprendé tareas frecuentes y resolvé dudas.</p>
+            </a>
+
+            <a href="./productividad.html" class="jt-action-card">
+              <div class="jt-action-icon">
+                <img src="../../assets/icons/productividad.svg" alt="Productividad" class="jt-action-svg">
+              </div>
+              <h3>Mejorar productividad</h3>
+              <p>Atajos, Word, Excel y herramientas.</p>
+            </a>
+
+            <a href="./poder-judicial.html" class="jt-action-card">
+              <div class="jt-action-icon">
+                <img src="../../assets/logos/poder-judicial.svg" alt="Poder Judicial" class="jt-action-svg">
+              </div>
+              <h3>Poder Judicial</h3>
+              <p>Conocé fueros, estructura y normativa.</p>
+            </a>
+
+            <a href="./inclusion.html" class="jt-action-card">
+              <div class="jt-action-icon">
+                <img src="../../assets/icons/inclusion.svg" alt="Inclusión" class="jt-action-svg">
+              </div>
+              <h3>Inclusión</h3>
+              <p>Capacitación accesible y atención integral.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- ÁREAS CON CARRUSELES DE VIDEOS -->
+        <section class="jt-areas-section" aria-label="Áreas de aprendizaje">
+          <div id="areas-carousels"></div>
+        </section>
+
+        <!-- RECORRIDO INGRESANTES -->
+        <section class="highlight jt-ingresantes">
+          <h2>¿Recién ingresás al Poder Judicial?</h2>
+          <p>
+            Tenemos un recorrido guiado para ayudarte a comprender la estructura del Poder Judicial,
+            los fueros, la Ley Orgánica, las licencias, derechos y obligaciones, y el uso básico del SAE.
+          </p>
+          <a href="./poder-judicial.html#ingresantes" class="btn-primary btn-link">
+            Comenzar recorrido
+          </a>
+        </section>
+
+        <footer class="jt-footer">
+          <div class="footer-content">
+            JusTutor · JUS Suite · Poder Judicial de Tucumán
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="./js/thumb-generator.js"></script>
+  <script src="./js/tutoriales-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const catalogo = typeof TUTORIALES !== "undefined" ? TUTORIALES : {};
+      const entradas = Object.entries(catalogo);
+
+      // ==================================================
+      // 1. ÁREAS CON CARRUSEL Y FLECHAS LATERALES
+      // ==================================================
+      const ICONO_CAPSULA_SOON = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="3.5"/>
+          <polygon points="10 8.8 15.5 12 10 15.2 10 8.8" fill="currentColor" stroke="none"/>
+        </svg>
+      `;
+
+      const AREAS_CONFIG = [
+        {
+          id: "SAE",
+          icono: `<img src="../../assets/logos/sae.svg" alt="" class="jt-area-title-icon">`,
+          titulo: "SAE",
+          subtitulo: "Operatoria diaria y gestión de expedientes",
+          url: "./sae.html",
+          proximos: [
+            { titulo: "Mandamientos en SAE", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Modelos y plantillas", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Búsqueda en expedientes", icono: ICONO_CAPSULA_SOON }
+          ]
+        },
+        {
+          id: "Productividad",
+          icono: `<img src="../../assets/icons/productividad.svg" alt="" class="jt-area-title-icon">`,
+          titulo: "Productividad",
+          subtitulo: "Atajos de teclado y herramientas de oficina",
+          url: "./productividad.html",
+          proximos: [
+            { titulo: "Mecanografía para oficina", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Word aplicado a resoluciones", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Excel práctico para juzgados", icono: ICONO_CAPSULA_SOON }
+          ]
+        },
+        {
+          id: "Poder Judicial",
+          icono: `<img src="../../assets/logos/poder-judicial.svg" alt="" class="jt-area-title-icon">`,
+          titulo: "Poder Judicial",
+          subtitulo: "Estructura orgánica, fueros y régimen interno",
+          url: "./poder-judicial.html",
+          proximos: [
+            { titulo: "Ley Orgánica y Fueros", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Régimen de Licencias", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Centros Judiciales", icono: ICONO_CAPSULA_SOON }
+          ]
+        },
+        {
+          id: "Inclusión",
+          icono: `<img src="../../assets/icons/inclusion.svg" alt="" class="jt-area-title-icon">`,
+          titulo: "Inclusión",
+          subtitulo: "Accesibilidad y atención integral al público",
+          url: "./inclusion.html",
+          proximos: [
+            { titulo: "Lengua de Señas Argentina", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Accesibilidad en escritos", icono: ICONO_CAPSULA_SOON },
+            { titulo: "Atención al Público", icono: ICONO_CAPSULA_SOON }
+          ]
+        }
+      ];
+
+      const contenedorAreas = document.getElementById("areas-carousels");
+
+      contenedorAreas.innerHTML = AREAS_CONFIG.map((area, idx) => {
+        const videosArea = entradas.filter(([, item]) => {
+          return (item.area || "").toLowerCase() === area.id.toLowerCase();
+        });
+
+        const tarjetasReales = videosArea.map(([id, item]) => `
+  <a href="./tutoriales/tutorial.html?id=${id}" class="jt-video-slide" title="${item.titulo}">
+    <div class="jt-slide-thumb">
+      ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+    </div>
+  </a>
+`).join("");
+
+        const faltantes = Math.max(0, 4 - videosArea.length);
+        const tarjetasProximas = area.proximos.slice(0, faltantes).map((prox) => `
+          <article class="jt-video-slide is-soon">
+            <div class="jt-slide-thumb jt-slide-placeholder">
+              <span class="jt-slide-duration is-soon-badge">Próximamente</span>
+              <span class="jt-soon-icon">${prox.icono}</span>
+              <span class="jt-soon-title">${prox.titulo}</span>
+            </div>
+          </article>
+        `).join("");
+
+        return `
+          <section class="jt-area-row">
+            <div class="jt-area-header">
+              <div class="jt-area-title-group">
+                <h2>${area.icono} ${area.titulo}</h2>
+                <span class="jt-area-subtitle">${area.subtitulo}</span>
+              </div>
+              <a href="${area.url}" class="jt-area-all-link">Ver sección →</a>
+            </div>
+
+            <div class="jt-carousel-wrapper">
+              <button
+                type="button"
+                class="jt-carousel-arrow prev"
+                data-dir="-1"
+                data-target="track-${idx}"
+                aria-label="Desplazar videos hacia la izquierda">‹</button>
+
+              <div class="jt-carousel-track" id="track-${idx}">
+                ${tarjetasReales}
+                ${tarjetasProximas}
+              </div>
+
+              <button
+                type="button"
+                class="jt-carousel-arrow next"
+                data-dir="1"
+                data-target="track-${idx}"
+                aria-label="Desplazar videos hacia la derecha">›</button>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      function actualizarEstadoFlechas(track) {
+        const wrapper = track.closest(".jt-carousel-wrapper");
+        if (!wrapper) return;
+        const btnPrev = wrapper.querySelector(".jt-carousel-arrow.prev");
+        const btnNext = wrapper.querySelector(".jt-carousel-arrow.next");
+
+        const alInicio = track.scrollLeft <= 4;
+        const alFinal = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+
+        if (btnPrev) btnPrev.classList.toggle("is-disabled", alInicio);
+        if (btnNext) btnNext.classList.toggle("is-disabled", alFinal);
+      }
+
+      document.querySelectorAll(".jt-carousel-track").forEach((track) => {
+        actualizarEstadoFlechas(track);
+        track.addEventListener("scroll", () => actualizarEstadoFlechas(track), { passive: true });
+      });
+
+      window.addEventListener("resize", () => {
+        document.querySelectorAll(".jt-carousel-track").forEach(actualizarEstadoFlechas);
+      });
+
+      document.querySelectorAll(".jt-carousel-arrow").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const track = document.getElementById(btn.dataset.target);
+          if (!track) return;
+          const dir = Number(btn.dataset.dir) || 1;
+          track.scrollBy({ left: dir * 320, behavior: "smooth" });
+        });
+      });
+
+      // ==================================================
+      // 2. BUSCADOR FIJO EN VIVO
+      // ==================================================
+      const searchWrapper = document.querySelector(".jt-top-search");
+      const input = document.getElementById("buscador-justutor");
+      const resultsBox = document.getElementById("search-results");
+      const btnLimpiarInput = document.getElementById("btn-limpiar-input");
+
+      const normalizar = (texto) =>
+        (texto || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .trim();
+
+      function cerrarBusqueda(limpiarTexto = true) {
+        if (limpiarTexto) {
+          input.value = "";
+          btnLimpiarInput.classList.add("hidden");
+        }
+        resultsBox.classList.add("hidden");
+        resultsBox.innerHTML = "";
+      }
+
+      function ejecutarBusqueda(consulta) {
+        const q = normalizar(consulta);
+
+        if (!q) {
+          cerrarBusqueda(true);
+          return;
+        }
+
+        btnLimpiarInput.classList.remove("hidden");
+        resultsBox.classList.remove("hidden");
+
+        if (typeof TUTORIALES === "undefined") {
+          resultsBox.innerHTML = `
+            <div class="jt-search-dropdown-inner">
+              <div class="search-empty">
+                No se pudo cargar <strong>js/tutoriales-data.js</strong>. Revisá que no haya quedado una coma o llave mal cerrada en ese archivo.
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const coincidencias = entradas.filter(([, item]) => {
+          const pasosTexto = Array.isArray(item.pasos)
+            ? item.pasos.map((p) => (typeof p === "string" ? p : p.texto || "")).join(" ")
+            : "";
+
+          const textoCompleto = [
+            item.titulo,
+            item.descripcion,
+            item.area,
+            ...(Array.isArray(item.tags) ? item.tags : []),
+            pasosTexto
+          ].join(" ");
+
+          return normalizar(textoCompleto).includes(q);
+        });
+
+        if (coincidencias.length === 0) {
+          resultsBox.innerHTML = `
+            <div class="jt-search-dropdown-inner">
+              <div class="search-results-header">
+                <span>Resultados para "${consulta}"</span>
+                <button type="button" class="clear-search-btn" id="close-dropdown-btn">Cerrar ✕</button>
+              </div>
+              <div class="search-empty">
+                No encontramos tutoriales para "<strong>${consulta}</strong>". Probá con otro término como <em>cédula</em>, <em>oficio</em> o <em>atajos</em>.
+              </div>
+            </div>
+          `;
+        } else {
+          const cardsHtml = coincidencias.map(([id, item]) => `
+            <a href="./tutoriales/tutorial.html?id=${id}" class="search-result-card">
+              <div class="search-result-meta">
+                <span class="badge">${item.area}</span>
+                <span class="search-duration">${item.duracion}</span>
+              </div>
+              <h4>${item.titulo}</h4>
+              <p>${item.descripcion}</p>
+            </a>
+          `).join("");
+
+          resultsBox.innerHTML = `
+            <div class="jt-search-dropdown-inner">
+              <div class="search-results-header">
+                <span>${coincidencias.length} tutorial${coincidencias.length === 1 ? "" : "es"} encontrado${coincidencias.length === 1 ? "" : "s"}</span>
+                <button type="button" class="clear-search-btn" id="close-dropdown-btn">Cerrar ✕</button>
+              </div>
+              <div class="search-results-grid">${cardsHtml}</div>
+            </div>
+          `;
+        }
+
+        const closeBtn = document.getElementById("close-dropdown-btn");
+        if (closeBtn) closeBtn.addEventListener("click", () => cerrarBusqueda(true));
+      }
+
+      input.addEventListener("input", (e) => ejecutarBusqueda(e.target.value));
+      input.addEventListener("focus", () => {
+        if (normalizar(input.value)) ejecutarBusqueda(input.value);
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          ejecutarBusqueda(input.value);
+        }
+      });
+
+      btnLimpiarInput.addEventListener("click", () => {
+        cerrarBusqueda(true);
+        input.focus();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (searchWrapper && !searchWrapper.contains(e.target) && !resultsBox.classList.contains("hidden")) {
+          cerrarBusqueda(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !resultsBox.classList.contains("hidden")) {
+          cerrarBusqueda(true);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

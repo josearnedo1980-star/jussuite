@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JusProcesal · Inteligencia jurídica para el trabajo diario | JUS Suite</title>
+
+  <link rel="icon" type="image/svg+xml" href="../../assets/logos/isotipo-jusprocesal.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Sistema de diseño maestro + UI de JusProcesal -->
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="./css/jusprocesal-ui.css">
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR DE ECOSISTEMA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./index.html" class="brand-badge" aria-label="Inicio JusProcesal">
+        <img src="../../assets/logos/isotipo-jusprocesal.svg" alt="" class="brand-badge-icon">
+        <span class="brand-badge-text">Jus<strong>Procesal</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación interna">
+        <a href="#enfoque">Enfoque</a>
+        <a href="#flujo">Cómo trabaja</a>
+        <a href="#simulador">Simulador SAE</a>
+        <a href="#integracion">Integración</a>
+        <a href="#relevamiento">Relevamiento</a>
+        <a href="../../index.html" class="nav-suite-pill">← JUS Suite</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- APERTURA PRINCIPAL (HERO) -->
+  <section class="hero">
+    <div class="hero-kicker">Ecosistema JUS Suite · Copiloto Operativo de Despacho</div>
+
+    <div class="logo-container">
+      <img src="../../assets/logos/isotipo-jusprocesal.svg" alt="JusProcesal">
+    </div>
+
+    <h1>Jus<span>Procesal</span></h1>
+
+    <p class="hero-text">
+      La inteligencia jurídica para el trabajo diario judicial.
+    </p>
+
+    <p class="hero-subtitle">
+      Piensa sobre el expediente. Propone el siguiente paso.
+    </p>
+
+    <div class="human-loop-pill">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span>
+        Supervisión humana obligatoria: propone borradores editables que el operador revisa antes de pasar a
+        la&nbsp;firma.
+      </span>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#simulador" class="btn-primary">Probar simulación en despacho ↓</a>
+      <a href="#relevamiento" class="btn-glass">Aportar necesidad de mi oficina</a>
+    </div>
+  </section>
+
+  <main class="page-content">
+
+    <!-- 1. CONTRASTE: IA MACRO VS IA DE ESCRITORIO -->
+    <section id="enfoque" class="section-block">
+      <div class="section-head">
+        <span class="section-kicker">Por qué hace falta</span>
+        <h2>Del análisis masivo al escritorio de todos los días</h2>
+        <p>
+          Mientras las herramientas institucionales generales resuelven el procesamiento a gran escala, JusProcesal
+          apunta a reducir la carga operativa repetitiva de cada puesto de trabajo en el SAE.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="glass-card compare-macro">
+          <span class="badge-muted">IA Institucional Macro</span>
+          <h3>Gestión general y análisis de volumen</h3>
+          <ul>
+            <li>Resúmenes automáticos de expedientes extensos.</li>
+            <li>Transcripción de audiencias orales.</li>
+            <li>Procesamiento y clasificación estadística de miles de sentencias.</li>
+          </ul>
+        </article>
+
+        <article class="glass-card compare-desk">
+          <span class="badge-cyan">JusProcesal · IA de Escritorio</span>
+          <h3>Asistencia en la tarea cotidiana del expediente</h3>
+          <ul>
+            <li>Lectura rápida de presentaciones y extracción de datos clave.</li>
+            <li>Borrador inmediato de proveído o decreto según lo peticionado.</li>
+            <li>Pre-armado automático de cédulas y oficios derivados.</li>
+            <li>Control preventivo de requisitos formales antes de firmar.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. FLUJO Y CAPAS DE ANÁLISIS -->
+    <section id="flujo" class="section-block">
+      <div class="section-head">
+        <span class="section-kicker">Arquitectura funcional</span>
+        <h2>Cómo trabaja sobre cada actuación</h2>
+        <p>
+          Un circuito asistido en tres tiempos que ordena la lectura del escrito y deja listos los proyectos para
+          validar y volcar al SAE.
+        </p>
+      </div>
+
+      <div class="flow">
+        <div class="step">
+          <div class="step-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+          </div>
+          <h3>1. Escrito</h3>
+          <p>Identifica quién pide, qué solicita y qué adjunta.</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <div class="step">
+          <div class="step-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 22 12 12 22 2 12 12 2" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <h3>2. Análisis</h3>
+          <p>Cruza antecedentes, plazos y recaudos formales.</p>
+        </div>
+
+        <div class="arrow" aria-hidden="true">→</div>
+
+        <div class="step">
+          <div class="step-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h3>3. Acto procesal</h3>
+          <p>Propone decreto y comunicación lista para revisar.</p>
+        </div>
+      </div>
+
+      <div class="layers-grid">
+        <article class="glass-card layer-item">
+          <h3>Escritos</h3>
+          <p>Presentaciones digitales, peticiones y documental acompañada en el trámite.</p>
+        </article>
+
+        <article class="glass-card layer-item">
+          <h3>Expediente</h3>
+          <p>Estado procesal, actuaciones previas, plazos corridos y domicilios constituidos.</p>
+        </article>
+
+        <article class="glass-card layer-item">
+          <h3>Normativa</h3>
+          <p>Códigos procesales de Tucumán, acordadas y recaudos fiscales aplicables.</p>
+        </article>
+
+        <article class="glass-card layer-item">
+          <h3>Criterios de despacho</h3>
+          <p>Modelos habituales del juzgado u oficina para mantener coherencia de redacción.</p>
+        </article>
+      </div>
+
+      <!-- Capacidades conectadas directo al simulador -->
+      <div class="tools-strip">
+        <button type="button" class="tool-chip" data-jump-case="oficio">
+          <strong>Decretos de mero trámite</strong>
+          <span>Ver ejemplo →</span>
+        </button>
+        <button type="button" class="tool-chip" data-jump-case="oficio">
+          <strong>Oficios y reiteratorios</strong>
+          <span>Ver ejemplo →</span>
+        </button>
+        <button type="button" class="tool-chip" data-jump-case="cedula">
+          <strong>Cédulas digitales</strong>
+          <span>Ver ejemplo →</span>
+        </button>
+        <button type="button" class="tool-chip" data-jump-case="previo">
+          <strong>Control de recaudos previos</strong>
+          <span>Ver ejemplo →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. SIMULADOR INTERACTIVO DE CASOS DEL SAE -->
+    <section id="simulador" class="section-block">
+      <div class="section-head">
+        <span class="section-kicker">Demostración interactiva</span>
+        <h2>Casos de uso reales en el despacho</h2>
+        <p>
+          Seleccioná una situación cotidiana para ver cómo JusProcesal extrae los datos del escrito, proyecta el decreto
+          y prepara la comunicación derivada.
+        </p>
+      </div>
+
+      <div class="sim-tabs" role="tablist">
+        <button type="button" class="sim-tab active" data-case="oficio">1. Pedido de oficio reiteratorio</button>
+        <button type="button" class="sim-tab" data-case="cedula">2. Solicita traslado con cédula</button>
+        <button type="button" class="sim-tab" data-case="previo">3. Omisión de tasa / bono</button>
+      </div>
+
+      <div class="sim-workspace">
+        <!-- Panel izquierdo: Escrito ingresado -->
+        <div class="glass-card sim-panel">
+          <div class="sim-panel-head">
+            <strong>Escrito recibido en el SAE</strong>
+            <span class="tag-sae">Entrada</span>
+          </div>
+
+          <div class="escrito-box" id="sim-escrito"></div>
+          <div class="extract-pills" id="sim-extract"></div>
+        </div>
+
+        <!-- Panel derecho: Salida propuesta -->
+        <div class="glass-card sim-panel">
+          <div class="sim-panel-head">
+            <strong>Propuesta generada por JusProcesal</strong>
+            <span class="tag-ai">Borrador editable</span>
+          </div>
+
+          <div class="output-block">
+            <div class="output-block-top">
+              <span>Borrador de decreto</span>
+              <button type="button" class="btn-copy-mini" data-copy="sim-decreto">Copiar decreto</button>
+            </div>
+            <div class="output-text" id="sim-decreto"></div>
+          </div>
+
+          <div class="output-block">
+            <div class="output-block-top">
+              <span id="sim-doc-label">Oficio derivado pre-armado</span>
+              <button type="button" class="btn-copy-mini" data-copy="sim-doc">Copiar texto</button>
+            </div>
+            <div class="output-text" id="sim-doc"></div>
+          </div>
+
+          <div class="check-alert" id="sim-check"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HOJA DE RUTA DE INTEGRACIÓN CON EL SAE -->
+    <section id="integracion" class="section-block">
+      <div class="section-head">
+        <span class="section-kicker">Viabilidad técnica</span>
+        <h2>Dos etapas de incorporación al trabajo diario</h2>
+        <p>
+          Diseñado para aportar utilidad inmediata sin requerir modificaciones iniciales en la infraestructura central
+          del SAE.
+        </p>
+      </div>
+
+      <div class="roadmap-grid">
+        <article class="glass-card road-step">
+          <span class="road-tag">Etapa 1 · Despliegue inmediato</span>
+          <h3>Aplicación compañera dentro de JUS Suite</h3>
+          <p>
+            Opera como herramienta web independiente junto a JusTutor y JusFiscal. El operador pega el texto del escrito
+            o selecciona el trámite y obtiene el borrador estructurado para llevar al SAE.
+          </p>
+        </article>
+
+        <article class="glass-card road-step stage-2">
+          <span class="road-tag">Etapa 2 · Integración nativa</span>
+          <h3>Botón contextual dentro del SAE</h3>
+          <p>
+            Incorporación como acción directa en la vista del expediente («Asistir con JusProcesal»), leyendo carátula,
+            partes y actuación seleccionada para pre-cargar el proveído o la notificación.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. FORMULARIO ESTRUCTURADO DE RELEVAMIENTO -->
+    <section id="relevamiento" class="section-block">
+      <div class="section-head">
+        <span class="section-kicker">Construcción colaborativa</span>
+        <h2>Relevamiento estructurado de necesidades</h2>
+        <p>
+          Registrá mediante opciones guiadas qué tareas repetitivas de tu oficina debería priorizar JusProcesal. El
+          formato cerrado permite sistematizar la demanda real por fuero y rol.
+        </p>
+      </div>
+
+      <div class="form-layout">
+        <form class="glass-card structured-form" id="needs-form">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="f-fuero">1. Fuero o dependencia</label>
+              <select id="f-fuero" required>
+                <option value="Civil y Comercial Común">Civil y Comercial Común</option>
+                <option value="Documentos y Locaciones">Documentos y Locaciones</option>
+                <option value="Cobros y Apremios">Cobros y Apremios</option>
+                <option value="Familia y Sucesiones">Familia y Sucesiones</option>
+                <option value="Trabajo">Trabajo</option>
+                <option value="Contencioso Administrativo">Contencioso Administrativo</option>
+                <option value="Penal / OGA">Penal / OGA</option>
+                <option value="Área Administrativa / Otra">Área Administrativa / Otra</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="f-rol">2. Rol en la oficina</label>
+              <select id="f-rol" required>
+                <option value="Despacho / Proveyente">Despacho / Proveyente</option>
+                <option value="Mesa de Entradas">Mesa de Entradas</option>
+                <option value="Relatoría">Relatoría</option>
+                <option value="Secretaría / Prosecretaría">Secretaría / Prosecretaría</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>3. Tareas repetitivas que más tiempo consumen</label>
+            <div class="checkbox-grid">
+              <label class="chk-pill"><input type="checkbox" name="tareas" value="Decretar mero trámite" checked>
+                Decretar mero trámite</label>
+              <label class="chk-pill"><input type="checkbox" name="tareas" value="Confeccionar oficios" checked>
+                Confeccionar oficios</label>
+              <label class="chk-pill"><input type="checkbox" name="tareas" value="Armar cédulas y mandamientos"> Armar
+                cédulas / mandamientos</label>
+              <label class="chk-pill"><input type="checkbox" name="tareas" value="Controlar requisitos previos">
+                Controlar requisitos previos</label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="f-freq">4. Frecuencia diaria estimada</label>
+            <select id="f-freq">
+              <option value="Entre 10 y 30 veces por día">Entre 10 y 30 veces por día</option>
+              <option value="Más de 30 veces por día">Más de 30 veces por día</option>
+              <option value="Menos de 10 veces por día">Menos de 10 veces por día</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="f-entrada">5a. ¿Qué ingresa al expediente? (máx. 120 car.)</label>
+              <input type="text" id="f-entrada" maxlength="120" required
+                placeholder="Ej.: Escrito pidiendo oficio reiteratorio al Banco Macro">
+            </div>
+
+            <div class="field-group">
+              <label for="f-salida">5b. ¿Qué necesitás que resuelva? (máx. 120 car.)</label>
+              <input type="text" id="f-salida" maxlength="120" required
+                placeholder="Ej.: Que verifique el plazo anterior y arme el nuevo oficio">
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Generar ficha estructurada</button>
+        </form>
+
+        <aside class="glass-card ficha-preview">
+          <h3>Ficha sistematizada (<span id="saved-count">0</span> registradas)</h3>
+          <p>Vista previa lista para copiar o descargar como respaldo del relevamiento.</p>
+          <div class="ficha-output" id="ficha-output">Completá los campos de la izquierda y presioná «Generar ficha
+            estructurada».</div>
+          <div class="ficha-actions">
+            <button type="button" class="btn-copy-mini" id="btn-copy-ficha">Copiar ficha</button>
+            <button type="button" class="btn-copy-mini" id="btn-dl-fichas">Descargar registro (.txt)</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      JUS Suite · JusProcesal · Poder Judicial de Tucumán ·
+      <a href="../../index.html">Volver al inicio de JUS Suite</a>
+    </p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      /* 1. SIMULADOR DE CASOS REALES DEL SAE */
+      const CASOS = {
+        oficio: {
+          escrito: "«Sr. Juez: Juan Pérez, por la parte actora, en autos 'PÉREZ C/ GÓMEZ S/ COBRO', atento el tiempo transcurrido sin que el Banco Macro haya contestado el oficio librado el 14/10/2026, solicito se libre oficio reiteratorio bajo apercibimiento de ley.»",
+          extract: [
+            "<strong>Presentante:</strong> Parte actora (Juan Pérez)",
+            "<strong>Petición:</strong> Reiteratorio de oficio a Banco Macro",
+            "<strong>Antecedente citado:</strong> Oficio librado el 14/10/2026"
+          ],
+          decreto: "San Miguel de Tucumán, noviembre de 2026.\nAtento lo solicitado y constancias de autos, líbrese oficio reiteratorio al Banco Macro S.A. en idénticos términos que el anterior, haciéndose constar que deberá ser evacuado en el plazo de diez (10) días hábiles bajo apercibimiento de ley.",
+          docLabel: "Oficio reiteratorio derivado (listo para SAE)",
+          doc: "OFICIO JUDICIAL REITERATORIO\nSan Miguel de Tucumán, noviembre de 2026.\nAl Sr. Gerente del Banco Macro S.A.:\nTengo el agrado de dirigirme a Ud. en los autos caratulados «PÉREZ C/ GÓMEZ S/ COBRO» (Expte. N.° .../26), a fin de reiterar el pedido de informes ordenado oportunamente, transcribiendo el decreto pertinente: [Transcripción automática]. Plazo: 10 días hábiles.",
+          warn: false,
+          check: "✓ Control preventivo: Plazo del oficio anterior vencido (más de 10 días hábiles transcurridos). Apto para pasar a firma."
+        },
+        cedula: {
+          escrito: "«Dra. María López, apoderada de la demandada, acompaña documental y solicita se corra traslado a la contraria por el término de ley al domicilio digital constituido.»",
+          extract: [
+            "<strong>Presentante:</strong> Apoderada demandada (Dra. María López)",
+            "<strong>Petición:</strong> Traslado de documental",
+            "<strong>Vía de notificación:</strong> Casillero digital constituido"
+          ],
+          decreto: "San Miguel de Tucumán, noviembre de 2026.\nAgréguese la documentación digitalizada. De la misma, córrase traslado a la parte actora por el término de cinco (5) días. Notifíquese digitalmente.",
+          docLabel: "Cédula digital derivada (pre-armada)",
+          doc: "CÉDULA DE NOTIFICACIÓN DIGITAL\nDestinatario: Letrado apoderado parte actora (Casillero Digital).\nAutos: «PÉREZ C/ GÓMEZ S/ COBRO».\nNotifico a Ud. el proveído que dispone: «Agréguese la documentación digitalizada. De la misma, córrase traslado a la parte actora por el término de cinco (5) días...». Se adjunta copia digital del escrito y documental.",
+          warn: false,
+          check: "✓ Control preventivo: Archivo PDF adjunto verificado y casillero digital de la contraparte activo."
+        },
+        previo: {
+          escrito: "«Dr. Carlos Ruiz, por derecho propio, inicia ejecución de honorarios y solicita se intime de pago y cite de remate al obligado.»",
+          extract: [
+            "<strong>Presentante:</strong> Dr. Carlos Ruiz (por derecho propio)",
+            "<strong>Petición:</strong> Inicio de ejecución de honorarios",
+            "<strong>Alerta detectada:</strong> Sin constancia de tasa de justicia ni bonos"
+          ],
+          decreto: "San Miguel de Tucumán, noviembre de 2026.\nPrevio a todo trámite, acredite el peticionante el pago de la tasa de justicia correspondiente y el aporte de bonos profesionales de ley en el plazo de cinco (5) días, bajo apercibimiento.",
+          docLabel: "Comunicación derivada",
+          doc: "No requiere libramiento de oficio ni cédula externa hasta tanto se cumpla el recaudo fiscal previo.",
+          warn: true,
+          check: "⚠ Alerta preventiva: No se detectaron comprobantes de tasa proporcional ni bonos adjuntos en la presentación."
+        }
+      };
+
+      const simEscrito = document.getElementById("sim-escrito");
+      const simExtract = document.getElementById("sim-extract");
+      const simDecreto = document.getElementById("sim-decreto");
+      const simDocLabel = document.getElementById("sim-doc-label");
+      const simDoc = document.getElementById("sim-doc");
+      const simCheck = document.getElementById("sim-check");
+
+      function loadCase(key) {
+        const c = CASOS[key];
+        if (!c) return;
+        simEscrito.textContent = c.escrito;
+        simExtract.innerHTML = c.extract.map((item) => `<div>${item}</div>`).join("");
+        simDecreto.textContent = c.decreto;
+        simDocLabel.textContent = c.docLabel;
+        simDoc.textContent = c.doc;
+        simCheck.textContent = c.check;
+        simCheck.classList.toggle("is-warn", c.warn);
+
+        document.querySelectorAll(".sim-tab").forEach((t) => {
+          t.classList.toggle("active", t.dataset.case === key);
+        });
+      }
+
+      document.querySelectorAll(".sim-tab").forEach((tab) => {
+        tab.addEventListener("click", () => loadCase(tab.dataset.case));
+      });
+
+      document.querySelectorAll("[data-jump-case]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadCase(btn.dataset.jumpCase);
+          document.getElementById("simulador").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          navigator.clipboard.writeText(target.textContent).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = "✓ Copiado";
+            setTimeout(() => { btn.textContent = orig; }, 1400);
+          });
+        });
+      });
+
+      loadCase("oficio");
+
+      /* 2. FORMULARIO ESTRUCTURADO DE NECESIDADES */
+      const STORAGE_KEY = "jusprocesal_relevamiento_v1";
+      const form = document.getElementById("needs-form");
+      const outputEl = document.getElementById("ficha-output");
+      const countEl = document.getElementById("saved-count");
+
+      function getSaved() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        } catch {
+          return [];
+        }
+      }
+
+      function updateCount() {
+        countEl.textContent = String(getSaved().length);
+      }
+
+      updateCount();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fuero = document.getElementById("f-fuero").value;
+        const rol = document.getElementById("f-rol").value;
+        const freq = document.getElementById("f-freq").value;
+        const entrada = document.getElementById("f-entrada").value.trim();
+        const salida = document.getElementById("f-salida").value.trim();
+        const tareas = Array.from(form.querySelectorAll('input[name="tareas"]:checked')).map((i) => i.value);
+
+        const fichaTexto = [
+          `FICHA DE REQUERIMIENTO · JUSPROCESAL`,
+          `Fecha: ${new Date().toLocaleDateString("es-AR")}`,
+          `Fuero: ${fuero} | Rol: ${rol}`,
+          `Tareas prioritarias: ${tareas.length ? tareas.join(", ") : "No especificadas"}`,
+          `Frecuencia estimada: ${freq}`,
+          `Entrada en SAE: ${entrada}`,
+          `Asistencia esperada: ${salida}`
+        ].join("\n");
+
+        outputEl.textContent = fichaTexto;
+
+        const list = getSaved();
+        list.push({ fecha: new Date().toISOString(), fuero, rol, tareas, freq, entrada, salida, fichaTexto });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        updateCount();
+      });
+
+      document.getElementById("btn-copy-ficha").addEventListener("click", () => {
+        navigator.clipboard.writeText(outputEl.textContent).then(() => {
+          const btn = document.getElementById("btn-copy-ficha");
+          btn.textContent = "✓ Ficha copiada";
+          setTimeout(() => { btn.textContent = "Copiar ficha"; }, 1400);
+        });
+      });
+
+      document.getElementById("btn-dl-fichas").addEventListener("click", () => {
+        const list = getSaved();
+        const content = list.length
+          ? list.map((item, i) => `--- REGISTRO #${i + 1} ---\n${item.fichaTexto}`).join("\n\n")
+          : outputEl.textContent;
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "relevamiento-jusprocesal.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    });
+  </script>
+</body>
+
+</html>

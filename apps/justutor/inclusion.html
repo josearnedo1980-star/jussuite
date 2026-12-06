@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inclusión | JusTutor</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logos/isotipo-justutor.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="./css/justutor-pages.css">
+</head>
+
+<body>
+
+  <header class="jt-topbar">
+    <div class="jt-topbar-inner">
+      <a href="./index.html" class="jt-brand">
+        <img src="../../assets/logos/isotipo-justutor.svg" alt="JusTutor" class="jt-brand-logo">
+        <div class="jt-brand-text">
+          <span class="jt-brand-title">JUSTUTOR</span>
+          <span class="jt-brand-sub">Capacitación y Asistencia Judicial</span>
+        </div>
+      </a>
+
+      <nav class="jt-nav" aria-label="Navegación JusTutor">
+        <a href="./index.html">Inicio</a>
+        <a href="./sae.html">SAE</a>
+        <a href="./productividad.html">Productividad</a>
+        <a href="./poder-judicial.html">Poder Judicial</a>
+        <a href="./inclusion.html" class="active">Inclusión</a>
+      </nav>
+
+      <a href="../../index.html" class="jt-suite-btn">← JUS Suite</a>
+    </div>
+  </header>
+
+  <main class="sae-container">
+    <a href="./index.html" class="back-link">← Volver a Inicio</a>
+
+    <section class="inc-hero">
+      <div>
+        <span class="badge-category">Justicia Accesible · Tucumán</span>
+        <h1>Atención digna y sin barreras en el servicio de justicia</h1>
+        <p>
+          Recursos prácticos para mesa de entradas y oficinas de atención al público: frases básicas en Lengua de Señas
+          Argentina (LSA), carteles visuales de apoyo inmediato y pautas de trato accesible.
+        </p>
+      </div>
+
+      <aside class="inc-note-box">
+        <strong>Enfoque con rigor lingüístico</strong>
+        <span>
+          Las cápsulas de Lengua de Señas Argentina (LSA) se estructuran por situaciones concretas de mostrador, siempre
+          acompañadas de subtítulos y validación con intérpretes oficiales.
+        </span>
+      </aside>
+    </section>
+
+    <!-- CARTELES DE COMUNICACIÓN RÁPIDA EN MOSTRADOR -->
+    <section class="counter-cards-section">
+      <div class="section-head-row">
+        <div>
+          <h2>Tarjetas visuales para mostrar en pantalla</h2>
+          <p class="section-sub">Hacé clic en una frase para ampliarla a pantalla completa y mostrarla al ciudadano en
+            el mostrador.</p>
+        </div>
+      </div>
+
+      <div class="quick-signs-grid">
+        <button type="button" class="sign-prompt-btn" data-phrase="Hola, buenos días. ¿En qué podemos ayudarlo?"
+          data-helper="Bienvenido al Poder Judicial de Tucumán.">
+          <strong>«Hola, buenos días. ¿En qué podemos ayudarlo?»</strong>
+          <span>Ampliar en pantalla ↗</span>
+        </button>
+
+        <button type="button" class="sign-prompt-btn" data-phrase="¿Tiene su DNI o el número de expediente?"
+          data-helper="Puede escribirlo o mostrarlo en papel o en su celular.">
+          <strong>«¿Tiene su DNI o el número de expediente?»</strong>
+          <span>Ampliar en pantalla ↗</span>
+        </button>
+
+        <button type="button" class="sign-prompt-btn" data-phrase="Por favor, aguarde un momento. Ya lo atendemos."
+          data-helper="Estamos verificando su consulta en el sistema.">
+          <strong>«Por favor, aguarde un momento. Ya lo atendemos.»</strong>
+          <span>Ampliar en pantalla ↗</span>
+        </button>
+
+        <button type="button" class="sign-prompt-btn"
+          data-phrase="¿Viene con abogado o necesita asistencia de Defensoría?"
+          data-helper="Podemos indicarle dónde funciona la Defensoría Oficial.">
+          <strong>«¿Viene con abogado o necesita asistencia de Defensoría?»</strong>
+          <span>Ampliar en pantalla ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE MICRO-CÁPSULAS LSA -->
+    <section class="lsa-section">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 4px;">Micro-cápsulas de Lengua de Señas Argentina (LSA)</h2>
+          <p class="section-sub">Señas breves de cortesía y orientación inicial para personal de recepción.</p>
+        </div>
+      </div>
+
+      <div class="lsa-filters" id="lsa-filters">
+        <button type="button" class="lsa-pill active" data-cat="todos">Todas</button>
+        <button type="button" class="lsa-pill" data-cat="saludo">Saludo y bienvenida</button>
+        <button type="button" class="lsa-pill" data-cat="orientacion">Orientación en edificio</button>
+        <button type="button" class="lsa-pill" data-cat="tramite">Consultas frecuentes</button>
+      </div>
+
+      <div class="lsa-grid" id="lsa-grid">
+        <article class="lsa-card" data-cat="saludo">
+          <div class="lsa-stage">
+            <span class="lsa-stage-badge">LSA · Saludo</span>
+            <div class="lsa-stage-icon">👋</div>
+            <span class="lsa-stage-status">Espacio preparado para clip LSA validado con intérprete</span>
+          </div>
+          <div class="lsa-body">
+            <h3>Saludo inicial y presentación</h3>
+            <p>«Hola / Buen día / ¿Cómo está?». Primer contacto visual amable para iniciar la comunicación sin barreras.
+            </p>
+            <div class="lsa-gloss"><strong>Clave visual:</strong> mantener contacto visual directo y expresión facial
+              clara.</div>
+          </div>
+        </article>
+
+        <article class="lsa-card" data-cat="saludo">
+          <div class="lsa-stage">
+            <span class="lsa-stage-badge">LSA · Cortesía</span>
+            <div class="lsa-stage-icon">🤝</div>
+            <span class="lsa-stage-status">Espacio preparado para clip LSA validado con intérprete</span>
+          </div>
+          <div class="lsa-body">
+            <h3>«Por favor / Gracias / Espere un momento»</h3>
+            <p>Señas esenciales para pedir una breve espera mientras se consulta el expediente o se convoca a un
+              referente.</p>
+            <div class="lsa-gloss"><strong>Apoyo:</strong> acompañar con la tarjeta visual en pantalla si el trámite
+              demora.</div>
+          </div>
+        </article>
+
+        <article class="lsa-card" data-cat="orientacion">
+          <div class="lsa-stage">
+            <span class="lsa-stage-badge">LSA · Orientación</span>
+            <div class="lsa-stage-icon">🏛</div>
+            <span class="lsa-stage-status">Espacio preparado para clip LSA validado con intérprete</span>
+          </div>
+          <div class="lsa-body">
+            <h3>Ubicación: Mesa de Entradas, Ascensor y Piso</h3>
+            <p>Indicaciones espaciales básicas para guiar hacia el juzgado, oficina de gestión o mesa de informes.</p>
+            <div class="lsa-gloss"><strong>Clave visual:</strong> señalar dirección con claridad y confirmar el número
+              de piso con los dedos.</div>
+          </div>
+        </article>
+
+        <article class="lsa-card" data-cat="tramite">
+          <div class="lsa-stage">
+            <span class="lsa-stage-badge">LSA · Trámite</span>
+            <div class="lsa-stage-icon">📄</div>
+            <span class="lsa-stage-status">Espacio preparado para clip LSA validado con intérprete</span>
+          </div>
+          <div class="lsa-body">
+            <h3>Solicitar DNI, Expediente o Abogado</h3>
+            <p>Señas puntuales para identificar la causa en el sistema SAE o derivar a patrocinio gratuito.</p>
+            <div class="lsa-gloss"><strong>Apoyo:</strong> tener a mano papel y lapicera o el bloque de tarjetas
+              superiores.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PAUTAS DE TRATO DIGNO Y ACCESIBILIDAD -->
+    <section class="guidelines-card">
+      <h2>Pautas prácticas de atención accesible en oficina</h2>
+      <p class="section-sub">Criterios cotidianos para garantizar un trato respetuoso y autónomo a todas las personas.
+      </p>
+
+      <div class="guidelines-grid">
+        <article class="guide-box">
+          <h3>Personas sordas o hipoacúsicas</h3>
+          <ul>
+            <li>Dirigirse siempre a la persona, no al acompañante o intérprete.</li>
+            <li>Hablar de frente, con buena iluminación y sin taparse la boca.</li>
+            <li>No gritar ni exagerar la gesticulación; usar texto breve si hace falta.</li>
+          </ul>
+        </article>
+
+        <article class="guide-box">
+          <h3>Personas ciegas o con baja visión</h3>
+          <ul>
+            <li>Identificarse verbalmente al iniciar la conversación («Buen día, lo atiende...»).</li>
+            <li>Describir con precisión dónde firmar o qué documento se entrega.</li>
+            <li>Si requiere guía física, ofrecer el brazo sin tirar de la persona ni del bastón.</li>
+          </ul>
+        </article>
+
+        <article class="guide-box">
+          <h3>Movilidad reducida y personas mayores</h3>
+          <ul>
+            <li>Priorizar la atención sin esperas prolongadas de pie.</li>
+            <li>Mantener despejados los accesos y mostradores bajos.</li>
+            <li>Explicar los pasos del trámite en lenguaje claro, evitando tecnicismos innecesarios.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- CÁPSULAS DINÁMICAS SI EXISTEN EN tutoriales-data.js -->
+    <section id="inc-videos-section">
+      <h2 class="section-title">Cápsulas audiovisuales de inclusión</h2>
+      <div class="tutorial-grid" id="inc-tutorial-grid"></div>
+    </section>
+  </main>
+
+  <!-- MODAL PANTALLA COMPLETA PARA MOSTRADOR -->
+  <div id="display-modal" class="display-modal hidden" role="dialog" aria-modal="true" aria-labelledby="display-phrase">
+    <div class="display-sheet">
+      <span class="display-kicker">Poder Judicial de Tucumán · Atención al Público</span>
+      <div class="display-phrase" id="display-phrase"></div>
+      <p class="display-helper" id="display-helper"></p>
+      <button type="button" id="btn-close-display" class="btn-close-display">Cerrar cartel (Esc)</button>
+    </div>
+  </div>
+
+  <footer class="jt-footer">
+    JusTutor · JUS Suite · Poder Judicial de Tucumán
+  </footer>
+  <script src="./js/thumb-generator.js"></script>
+  <script src="./js/tutoriales-data.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Carteles ampliables para mostrar en mostrador
+      const modal = document.getElementById("display-modal");
+      const phraseEl = document.getElementById("display-phrase");
+      const helperEl = document.getElementById("display-helper");
+      const closeBtn = document.getElementById("btn-close-display");
+
+      document.querySelectorAll(".sign-prompt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          phraseEl.textContent = btn.dataset.phrase;
+          helperEl.textContent = btn.dataset.helper;
+          modal.classList.remove("hidden");
+          closeBtn.focus();
+        });
+      });
+
+      function cerrarModal() {
+        modal.classList.add("hidden");
+      }
+
+      closeBtn.addEventListener("click", cerrarModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) cerrarModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+          cerrarModal();
+        }
+      });
+
+      // 2. Filtros de micro-cápsulas LSA
+      const pills = document.querySelectorAll("#lsa-filters .lsa-pill");
+      const cards = document.querySelectorAll("#lsa-grid .lsa-card");
+
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const cat = pill.dataset.cat;
+          pills.forEach((p) => p.classList.toggle("active", p === pill));
+          cards.forEach((card) => {
+            const show = cat === "todos" || card.dataset.cat === cat;
+            card.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      // 3. Cápsulas dinámicas desde tutoriales-data.js
+      const incSection = document.getElementById("inc-videos-section");
+      const incGrid = document.getElementById("inc-tutorial-grid");
+      const tutorialesInc = Object.entries(TUTORIALES).filter(([, item]) => {
+        const esArea = (item.area || "").toLowerCase() === "inclusión" || (item.area || "").toLowerCase() === "inclusion";
+        const tieneTag = Array.isArray(item.tags) && (item.tags.includes("inclusion") || item.tags.includes("lsa"));
+        return esArea || tieneTag;
+      });
+
+      if (tutorialesInc.length === 0) {
+        incSection.style.display = "none";
+      } else {
+        incGrid.innerHTML = tutorialesInc.map(([id, item]) => `
+          <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
+            <div class="thumb">
+  ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+</div>
+            <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
+          <div class="thumb">
+            ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+          </div>
+          <div class="tutorial-content">
+            <p>${item.descripcion}</p>
+          </div>
+        </a>
+          </a>
+        `).join("");
+      }
+    });
+  </script>
+</body>
+
+</html>

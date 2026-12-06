@@ -1,0 +1,46 @@
+/* ==========================================================================
+   JUS SUITE — DESIGN TOKENS (Control maestro de estética)
+   Modificar este archivo actualiza colores, bordes y brillos en toda la suite.
+   ========================================================================== */
+
+:root {
+  /* Fondos principales */
+  --jus-bg: #031328;
+  --jus-bg-2: #071d3a;
+
+  /* Colores de marca */
+  --jus-primary: #2563eb;
+  --jus-primary-light: #60a5fa;
+  --jus-accent: #22d3ee;
+
+  /* Colores por módulo */
+  --jus-fiscal: #2563eb;
+  --jus-procesal: #14b8a6;
+  --jus-tutor: #8b5cf6;
+
+  /* Textos */
+  --jus-text: #ffffff;
+  --jus-text-secondary: #cbd5e1;
+  --jus-text-muted: #94a3b8;
+
+  /* Superficies Glassmorphism y bordes */
+  --jus-glass: rgba(255, 255, 255, 0.06);
+  --jus-glass-strong: rgba(255, 255, 255, 0.10);
+  --jus-border: rgba(255, 255, 255, 0.12);
+  --jus-border-strong: rgba(255, 255, 255, 0.22);
+
+  /* Tipografía */
+  --jus-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radios y layout */
+  --jus-radius-sm: 14px;
+  --jus-radius-md: 18px;
+  --jus-radius-lg: 24px;
+  --jus-radius-xl: 32px;
+  --jus-container-max: 1400px;
+  --jus-header-height: 78px;
+
+  /* Sombras */
+  --jus-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --jus-shadow-lg: 0 30px 80px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tutorial | JusTutor</title>
+
+  <link rel="icon" href="../../../assets/logos/isotipo-justutor.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tokens globales + UI unificada del reproductor -->
+  <link rel="stylesheet" href="../../../design-system/tokens.css">
+  <link rel="stylesheet" href="../css/tutorial-ui.css">
+</head>
+
+<body>
+
+  <header class="jt-topbar">
+    <div class="jt-topbar-inner">
+      <a href="../index.html" class="jt-brand">
+        <img src="../../../assets/logos/isotipo-justutor.svg" alt="JusTutor" class="jt-brand-logo">
+        <div class="jt-brand-text">
+          <span class="jt-brand-title">JUSTUTOR</span>
+          <span class="jt-brand-sub">Capacitación y Asistencia Judicial</span>
+        </div>
+      </a>
+
+      <nav class="jt-nav" aria-label="Navegación JusTutor">
+        <a href="../index.html" data-area="inicio">Inicio</a>
+        <a href="../sae.html" data-area="sae">SAE</a>
+        <a href="../productividad.html" data-area="productividad">Productividad</a>
+        <a href="../poder-judicial.html" data-area="poder-judicial">Poder Judicial</a>
+        <a href="../inclusion.html" data-area="inclusion">Inclusión</a>
+      </nav>
+
+      <a href="../../../index.html" class="jt-suite-btn">← JUS Suite</a>
+    </div>
+  </header>
+
+  <main class="tutorial-container">
+    <a class="back-link" id="tut-back-link" href="../sae.html">← Volver a SAE</a>
+
+    <div class="watch-layout">
+      <!-- COLUMNA IZQUIERDA: VIDEO E INFORMACIÓN -->
+      <div class="watch-primary">
+        <article class="video-card">
+          <div class="jt-player">
+            <div id="jt-start-screen" class="jt-start-screen"></div>
+            <div id="jt-intro-container" class="jt-video hidden intro-stage"></div>
+            <div id="jt-video-container" class="jt-video hidden"></div>
+          </div>
+
+          <div class="video-info">
+            <div class="video-header-row">
+              <h1 id="tut-titulo"></h1>
+              <div id="seccion-pdf">
+                <a id="tut-pdf" href="#" target="_blank" rel="noopener" class="pdf-button">⬇ Guía en PDF</a>
+              </div>
+            </div>
+
+            <div class="meta">
+              <span class="badge" id="tut-area"></span>
+              <span class="badge" id="tut-nivel"></span>
+              <span class="badge" id="tut-duracion"></span>
+            </div>
+
+            <p class="description" id="tut-descripcion"></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- COLUMNA DERECHA: PASOS Y RELACIONADOS -->
+      <aside class="watch-sidebar">
+        <section class="section-card sidebar-card">
+          <h2>Pasos principales</h2>
+          <ol id="tut-pasos" class="steps-list"></ol>
+        </section>
+
+        <section class="section-card sidebar-card">
+          <h2>Siguiente en JusTutor</h2>
+          <div class="related-list" id="tut-relacionados"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="jt-footer">
+    JusTutor · JUS Suite · Poder Judicial de Tucumán
+  </footer>
+
+  <script src="../js/thumb-generator.js"></script>
+  <script src="../js/tutoriales-data.js"></script>
+  <script>
+    const JT_INTRO_HTML = `
+      <div class="logo-stage">
+        <svg class="justutor-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1353.04 456.31" aria-label="JusTutor">
+          <g id="Texto">
+            <g id="Tutor">
+              <path class="cls-4" d="m932.5,182.39h-43.34v124.08h-34.33v-124.08h-43.12v-27.87h120.79v27.87Z"/>
+              <path class="cls-4" d="m1037.82,306.47h-33.38v-16.53h-.53c-8.26,12.79-19.32,19.18-33.17,19.18-25.15,0-37.72-15.22-37.72-45.67v-65.48h33.38v62.51c0,15.33,6.07,22.99,18.22,22.99,6,0,10.81-2.1,14.41-6.3,3.6-4.2,5.4-9.91,5.4-17.11v-62.09h33.38v108.5Z"/>
+              <path class="cls-4" d="m1131.6,305.19c-4.95,2.61-12.4,3.92-22.36,3.92-23.59,0-35.39-12.25-35.39-36.77v-49.69h-17.59v-24.69h17.59v-23.42l33.38-9.54v32.95h24.37v24.69h-24.37v43.87c0,11.3,4.49,16.95,13.46,16.95,3.53,0,7.17-1.02,10.91-3.07v24.79Z"/>
+              <path class="cls-4" d="m1201.31,309.12c-18.08,0-32.3-5.07-42.65-15.2-10.35-10.14-15.52-23.89-15.52-41.27s5.37-31.98,16.11-42.12c10.74-10.14,25.25-15.2,43.55-15.2s32.14,5.07,42.38,15.2c10.24,10.14,15.36,23.54,15.36,40.21,0,18.01-5.28,32.25-15.84,42.7-10.56,10.46-25.02,15.68-43.39,15.68Zm.85-88.16c-7.91,0-14.06,2.72-18.44,8.16-4.38,5.44-6.57,13.14-6.57,23.1,0,20.84,8.41,31.26,25.22,31.26s24.05-10.7,24.05-32.1c0-20.27-8.09-30.41-24.26-30.41Z"/>
+              <path class="cls-4" d="m1353.04,228.16c-4.03-2.19-8.72-3.28-14.09-3.28-7.28,0-12.96,2.67-17.06,8-4.1,5.33-6.15,12.59-6.15,21.77v51.81h-33.48v-108.5h33.48v20.13h.42c5.3-14.69,14.83-22.04,28.61-22.04,3.53,0,6.29.42,8.26,1.27v30.83Z"/>
+            </g>
+            <g id="Jus">
+              <path class="cls-5" d="m565.78,246.18c0,20.34-4.71,35.92-14.15,46.73-9.43,10.81-23.08,16.21-40.95,16.21-7.98,0-15.36-1.38-22.15-4.13v-32.1c5.86,4.45,12.43,6.68,19.71,6.68,15.61,0,23.42-11.58,23.42-34.75v-90.28h34.12v91.65Z"/>
+              <path class="cls-5" d="m698.87,306.47h-33.38v-16.53h-.53c-8.26,12.79-19.32,19.18-33.16,19.18-25.15,0-37.72-15.22-37.72-45.67v-65.48h33.38v62.51c0,15.33,6.07,22.99,18.22,22.99,6,0,10.81-2.1,14.41-6.3,3.6-4.2,5.4-9.91,5.4-17.11v-62.09h33.38v108.5Z"/>
+              <path class="cls-5" d="m719.95,303.61v-27.12c5.51,3.32,11,5.79,16.48,7.42,5.47,1.63,10.65,2.44,15.52,2.44,5.93,0,10.61-.81,14.04-2.44,3.43-1.62,5.14-4.1,5.14-7.42,0-2.12-.78-3.88-2.33-5.3-1.55-1.41-3.55-2.65-5.99-3.71-2.44-1.06-5.1-2.01-8-2.86-2.9-.85-5.69-1.8-8.37-2.86-4.31-1.62-8.11-3.37-11.39-5.25-3.28-1.87-6.04-4.04-8.26-6.52-2.22-2.47-3.92-5.33-5.09-8.58-1.17-3.25-1.75-7.1-1.75-11.55,0-6.07,1.32-11.3,3.97-15.68,2.65-4.38,6.18-7.96,10.6-10.75,4.41-2.79,9.46-4.84,15.15-6.15,5.69-1.31,11.6-1.96,17.75-1.96,4.8,0,9.68.37,14.62,1.11,4.94.74,9.82,1.82,14.62,3.23v25.85c-4.24-2.47-8.78-4.33-13.62-5.56-4.84-1.24-9.59-1.85-14.25-1.85-2.19,0-4.26.2-6.2.58-1.94.39-3.66.95-5.14,1.7-1.48.74-2.65,1.7-3.5,2.86-.85,1.17-1.27,2.49-1.27,3.97,0,1.98.63,3.67,1.91,5.09,1.27,1.41,2.93,2.63,4.98,3.66,2.05,1.02,4.33,1.94,6.83,2.75,2.51.81,5,1.64,7.47,2.49,4.45,1.55,8.48,3.25,12.08,5.09,3.6,1.84,6.69,3.99,9.27,6.46,2.58,2.47,4.56,5.37,5.93,8.69,1.38,3.32,2.07,7.28,2.07,11.87,0,6.43-1.4,11.92-4.19,16.48-2.79,4.56-6.5,8.26-11.12,11.13-4.63,2.86-9.96,4.94-16,6.25-6.04,1.31-12.31,1.96-18.81,1.96-11.94,0-22.99-1.84-33.17-5.51Z"/>
+            </g>
+          </g>
+          <g id="emblema-completo">
+            <g id="círculo">
+              <path class="cls-1" d="m81.2,56.84S164.2-31.16,294.2,11.84c0,0-83.45,26.51-106.38,51.31-.38.41-.93.45-1.49.4-9.13-.72-58.78-17.84-105.13-6.72Z"/>
+              <path class="cls-3" d="m187.2,63.84s44-45,107-52c0,0,207,60,151,283,0,0,30-148-258-231Z"/>
+              <path class="cls-2" d="m18.2,259.84l32-36s20-63,135-160c0,0-50-19-104-7,0,0-120,101-63,203Z"/>
+              <path class="cls-7" d="m49.2,306.84l1-83-32,36s9,22,31,47Z"/>
+              <path class="cls-4" d="m2.2,214.84s-22.91,116.11,79,199.04c70,56.96,87,11.96,141-14.04,0,0-205-31-220-185Z"/>
+              <path class="cls-5" d="m177.2,432.84s234.9-88.22,228.45-248.11c0,0,40.55,46.11,39.55,110.11,0,0-74,235-268,138Z"/>
+            </g>
+            <g id="Play">
+              <circle id="Círculo_azul" class="cls-5" cx="222.45" cy="241.34" r="105"/>
+              <path id="Play_blanco" class="cls-6" d="m261.62,237.31l-66.56-42.22c-3.18-2.01-7.33.27-7.33,4.03v84.43c0,3.76,4.15,6.04,7.33,4.03l66.56-42.22c2.95-1.87,2.95-6.18,0-8.06Z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="intro-bar-track">
+        <div class="intro-bar-fill"></div>
+      </div>
+    `;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const catalogo = typeof TUTORIALES !== "undefined" ? TUTORIALES : {};
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "crear-cedula";
+      const primeraClave = Object.keys(catalogo)[0];
+      const data = catalogo[id] || catalogo["crear-cedula"] || (primeraClave ? catalogo[primeraClave] : null);
+
+      if (!data) return;
+
+      document.title = `${data.titulo} | JusTutor`;
+      document.getElementById("tut-titulo").textContent = data.titulo;
+      document.getElementById("tut-area").textContent = data.area;
+      document.getElementById("tut-nivel").textContent = data.nivel;
+      document.getElementById("tut-duracion").textContent = data.duracion;
+      document.getElementById("tut-descripcion").textContent = data.descripcion;
+
+      // Enlace de retorno y pestaña activa dinámicos según el área del tutorial
+      const AREA_MAP = {
+        "sae": { label: "SAE", href: "../sae.html", navKey: "sae" },
+        "productividad": { label: "Productividad", href: "../productividad.html", navKey: "productividad" },
+        "poder judicial": { label: "Poder Judicial", href: "../poder-judicial.html", navKey: "poder-judicial" },
+        "inclusión": { label: "Inclusión", href: "../inclusion.html", navKey: "inclusion" },
+        "inclusion": { label: "Inclusión", href: "../inclusion.html", navKey: "inclusion" }
+      };
+      const areaKey = (data.area || "SAE").toLowerCase().trim();
+      const areaInfo = AREA_MAP[areaKey] || AREA_MAP["sae"];
+
+      const backLink = document.getElementById("tut-back-link");
+      if (backLink) {
+        backLink.href = areaInfo.href;
+        backLink.textContent = `← Volver a ${areaInfo.label}`;
+      }
+
+      document.querySelectorAll(".jt-nav a[data-area]").forEach((link) => {
+        link.classList.toggle("active", link.dataset.area === areaInfo.navKey);
+      });
+
+      // Portada inicial automática + botón Play
+      const startScreen = document.getElementById("jt-start-screen");
+      startScreen.innerHTML = `
+        ${window.renderTutorialThumb(data, { basePath: "../", showPlay: false, showDuration: true, heroPoster: true })}
+        <button type="button" id="jt-play-btn" class="jt-play-btn" aria-label="Reproducir tutorial">▶</button>
+      `;
+
+      // Pasos
+      const listaPasos = document.getElementById("tut-pasos");
+      listaPasos.innerHTML = "";
+      (data.pasos || []).forEach((paso) => {
+        const li = document.createElement("li");
+        li.textContent = typeof paso === "string" ? paso : (paso.texto || "");
+        listaPasos.appendChild(li);
+      });
+
+      // PDF opcional
+      const seccionPdf = document.getElementById("seccion-pdf");
+      const linkPdf = document.getElementById("tut-pdf");
+      if (data.pdf) {
+        linkPdf.href = `../${data.pdf}`;
+      } else {
+        seccionPdf.classList.add("hidden");
+      }
+
+      // Tutoriales relacionados
+      const gridRelacionados = document.getElementById("tut-relacionados");
+      gridRelacionados.innerHTML = "";
+      (data.relacionados || []).forEach((relId) => {
+        const rel = catalogo[relId];
+        if (!rel) return;
+
+        const card = document.createElement("a");
+        card.href = `tutorial.html?id=${relId}`;
+        card.className = "related-item";
+        card.innerHTML = `
+          <div class="related-thumb">
+  ${window.renderTutorialThumb(rel, { basePath: "../", showPlay: false, showDuration: true, compact: true })}
+</div>
+          <div class="related-meta">
+            <h3>${rel.titulo}</h3>
+            <span class="related-area">${rel.area}</span>
+          </div>
+        `;
+        gridRelacionados.appendChild(card);
+      });
+
+      // Reproductor con intro animada y transición al video
+      const introContainer = document.getElementById("jt-intro-container");
+      const videoContainer = document.getElementById("jt-video-container");
+      const playButton = document.getElementById("jt-play-btn");
+
+      playButton.addEventListener("click", () => {
+        startScreen.classList.add("hidden");
+        introContainer.innerHTML = JT_INTRO_HTML;
+        introContainer.classList.remove("hidden");
+
+        const rutaVideo = (data.video || "").trim();
+        const esDrive = rutaVideo.includes("drive.google.com");
+
+        if (!rutaVideo) {
+          videoContainer.innerHTML = `
+            <div class="jt-video-empty">
+              <strong style="font-size:1.1rem;">Video en preparación</strong>
+              <p style="max-width:420px; font-size:0.9rem; color:#cbd5e1;">
+                Podés seguir el procedimiento paso a paso en el panel lateral derecho o descargar la guía en PDF si está disponible.
+              </p>
+            </div>
+          `;
+        } else if (esDrive) {
+          videoContainer.innerHTML = `
+            <iframe src="${rutaVideo}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          `;
+        } else {
+          videoContainer.innerHTML = `
+            <video id="jt-native-video" controls preload="auto" playsinline>
+              <source src="../${rutaVideo}" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          `;
+          const videoEl = document.getElementById("jt-native-video");
+          videoEl.load();
+        }
+
+        setTimeout(() => {
+          introContainer.classList.add("hidden");
+          introContainer.innerHTML = "";
+          videoContainer.classList.remove("hidden");
+
+          const videoEl = document.getElementById("jt-native-video");
+          if (videoEl) {
+            videoEl.play().catch(() => {
+              videoEl.muted = true;
+              videoEl.play();
+            });
+          }
+        }, 2350);
+      });
+    });
+  </script>
+</body>
+
+</html>

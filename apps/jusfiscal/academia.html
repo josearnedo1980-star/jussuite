@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia · JUSFISCAL</title>
+  <link rel="icon" href="./assets/logos/logo-jusfiscal.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../design-system/tokens.css" />
+  <link rel="stylesheet" href="./css/jusfiscal.css" />
+  <link rel="stylesheet" href="./css/jusfiscal-premium.css" />
+  <link rel="stylesheet" href="./css/jusfiscal-pages.css" />
+</head>
+
+<body>
+  <div class="jf-module-wrap">
+
+    <!-- CABECERA INSTITUCIONAL -->
+    <header class="jf-header">
+      <div class="jf-brand">
+        <img src="./assets/logos/logo-jusfiscal.svg" alt="JUSFISCAL" class="jf-logo" />
+        <div class="jf-title-group">
+          <span class="jf-app">JUSFISCAL · Poder Judicial de Tucumán</span>
+          <h1 class="jf-module">Academia</h1>
+          <span class="jf-subtitle">Entrenamiento Operativo, Cápsulas de Uso y Auditoría de Planillas</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./liquidar.html" class="btn-jf">Ir a Liquidar</a>
+        <a href="./index.html" class="btn-jf">← Inicio JusFiscal</a>
+        <a href="../../index.html" class="btn-jf">JUS Suite</a>
+      </div>
+    </header>
+
+    <!-- SELECTOR DE CÁPSULAS OPERATIVAS -->
+    <section class="acad-selector-bar">
+      <h2>Entrenamiento Práctico en el Uso de JUSFISCAL</h2>
+      <p>Elegí un módulo operativo para recorrer las fichas interactivas paso a paso y vincular los tutoriales de
+        pantalla:</p>
+      <div class="capsula-tabs">
+        <button type="button" class="cap-tab active" onclick="seleccionarCapsula(0, this)">
+          <span class="cap-num">01</span>
+          <div class="cap-tab-info">
+            <strong>Revisión Contable y Conteo SAE</strong>
+            <span>Control de recaudos iniciales, escritos vs. fojas y pegado SAE</span>
+          </div>
+        </button>
+        <button type="button" class="cap-tab" onclick="seleccionarCapsula(1, this)">
+          <span class="cap-num">02</span>
+          <div class="cap-tab-info">
+            <strong>Planillas Complementarias y Pagos Parciales</strong>
+            <span>Cómo evitar doble imposición en ejecuciones y desalojos</span>
+          </div>
+        </button>
+        <button type="button" class="cap-tab" onclick="seleccionarCapsula(2, this)">
+          <span class="cap-num">03</span>
+          <div class="cap-tab-info">
+            <strong>Exenciones, BPLSG y Prorrateo de Costas</strong>
+            <span>Reglas especiales en Apremios, Laboral y Segunda Instancia</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ESCENARIO INTERACTIVO: VIDEO + TARJETAS DESLIZANTES -->
+    <section class="acad-workspace" id="acadWorkspace">
+      <div class="video-card">
+        <div>
+          <span class="flash-badge" id="capBadge">MÓDULO 01 · PRÁCTICA EN EL SAE</span>
+          <h3 id="capTitulo"></h3>
+          <p style="color:#cbd5e1; font-size:0.9rem; margin:6px 0 0 0; line-height:1.5;" id="capSubtitulo"></p>
+        </div>
+
+        <div class="video-stage" id="videoStage"></div>
+
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; font-size:0.8rem; color:#94a3b8;">
+          <span>💡 Tip: Recorré las fichas deslizantes de la derecha en PCs sin parlantes.</span>
+          <a href="#" target="_blank" rel="noopener" id="btnExtDrive"
+            style="display:none; color:#93c5fd; font-weight:700; text-decoration:none;">
+            ↗ Abrir en Drive
+          </a>
+        </div>
+      </div>
+
+      <div class="slides-card">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:#f8fafc; font-size:0.96rem;">Pasos Operativos del Módulo</strong>
+            <span style="font-size:0.8rem; color:#94a3b8; font-weight:700;" id="fichaContador">Paso 1 de 4</span>
+          </div>
+          <div class="mini-progress-bar">
+            <div class="mini-progress-fill" id="fichaProgreso"></div>
+          </div>
+
+          <div class="flash-slide" id="flashSlide" onclick="siguienteFicha()">
+            <span class="flash-badge" id="fichaTag">PASO 1 DE 4</span>
+            <h4 id="fichaTitulo"></h4>
+            <p id="fichaTexto"></p>
+            <div style="margin-top:14px; font-size:0.76rem; color:#94a3b8; text-align:right; font-style:italic;">
+              Hacé clic en la tarjeta para pasar al siguiente paso →
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-nav-row">
+          <button type="button" class="btn-slide" id="btnFichaPrev" onclick="anteriorFicha()" disabled>←
+            Anterior</button>
+          <button type="button" class="btn-slide primary" id="btnFichaNext" onclick="siguienteFicha()">Siguiente paso
+            →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE AUDITORÍA DE PLANILLA (DETECTOR DE ERRORES) -->
+    <section class="audit-box">
+      <div class="audit-header">
+        <h3>Simulador de Auditoría: Detectá el Error en la Planilla</h3>
+        <div class="audit-case-switch">
+          <button type="button" class="audit-pill active" onclick="cargarAuditoria(0, this)">Caso A: Apremio Ad
+            Hoc</button>
+          <button type="button" class="audit-pill" onclick="cargarAuditoria(1, this)">Caso B: Justicia de Paz</button>
+          <button type="button" class="audit-pill" onclick="cargarAuditoria(2, this)">Caso C: Desalojo sin
+            Contrato</button>
+        </div>
+      </div>
+      <p style="color:#cbd5e1; font-size:0.9rem; margin:0 0 12px 0;">
+        Leé el planteo del expediente y <strong>hacé clic sobre el renglón que está mal liquidado</strong>:
+      </p>
+
+      <div class="audit-context" id="auditContext"></div>
+      <div class="audit-items" id="auditItems"></div>
+      <div class="audit-feedback" id="auditFeedback"></div>
+    </section>
+
+    <div class="pages-bottom-actions centered">
+      <a href="./liquidar.html" class="btn-primary-jf" style="text-decoration:none;">Ir a los Liquidadores →</a>
+      <a href="./aprender.html" class="btn-secondary-jf" style="text-decoration:none;">← Repasar Conceptos en
+        Aprender</a>
+    </div>
+
+    <footer class="jf-footer">
+      <div id="autorFirma" class="jf-footer-author">Desarrollado por José Manuel Arnedo</div>
+      <div>OGA de Cobros y Apremios — Poder Judicial de Tucumán</div>
+      <div class="jf-footer-meta">JUSFISCAL · Versión 1.1 · Registro DNDA RL-2026-112495759-APN-DNDA#MJ</div>
+    </footer>
+  </div>
+
+  <script>
+    const CAPSULAS = [
+      {
+        badge: 'MÓDULO 01 · PRÁCTICA EN EL SAE',
+        titulo: 'Revisión Contable y Conteo de Actuaciones en el SAE',
+        subtitulo: 'Cómo auditar el historial del expediente digital y usar la Bitácora Cronológica sin duplicar rubros.',
+        driveId: '',
+        fichas: [
+          {
+            titulo: '1. Revisar recaudos iniciales abonados',
+            texto: 'Antes de cargar números, verificá en el expediente si la parte ya pagó al inicio la tasa proporcional, el apersonamiento y la intimación. En Documentos y Locaciones vienen desactivados por defecto para evitar cobrarlos dos veces.'
+          },
+          {
+            titulo: '2. Contar Escritos Profesionales ($1.000 / $500)',
+            texto: 'Se cuentan por presentación de abogado ($1.000) o procurador ($500) conforme Art. 41 inc. 1. No importa si la demanda tiene 3 o 25 páginas: cuenta como 1 solo escrito.'
+          },
+          {
+            titulo: '3. Usar la Bitácora Cronológica para Fojas ($700)',
+            texto: 'Abrí el botón "🧮 Contar" para cargar fecha, instancia (1°, Cámara o Casación) y fojas de decretos, notas actuariales, informes, sentencias, cédulas, mandamientos y oficios.'
+          },
+          {
+            titulo: '4. Copiar y pegar directo al SAE (Arial 12pt)',
+            texto: 'Con el botón "Copiar para SAE", el sistema entrega la planilla y el decreto justificados en Arial 12pt con negritas listas para pegar con Ctrl + V en el editor.'
+          }
+        ]
+      },
+      {
+        badge: 'MÓDULO 02 · ETAPAS POSTERIORES',
+        titulo: 'Planillas Complementarias y Diferencias Impagas',
+        subtitulo: 'Criterios para liquidar etapas de ejecución de sentencia o saldos de tasa proporcional sin duplicaciones.',
+        driveId: '',
+        fichas: [
+          {
+            titulo: '1. ¿Cuándo usar "Planilla Complementaria"?',
+            texto: 'Siempre que ya exista una planilla fiscal anterior aprobada o con cargo tributario emitido, y se deban liquidar únicamente las actuaciones y medidas generadas con posterioridad.'
+          },
+          {
+            titulo: '2. Bloqueo automático de rubros iniciales',
+            texto: 'Al seleccionar "Planilla Complementaria" en Apremios, JUSFISCAL pone en $0 y atenúa la tasa proporcional, el apersonamiento y la intimación inicial, aclarando ese extremo en el proveído.'
+          },
+          {
+            titulo: '3. Diferencia de tasa proporcional en Documentos',
+            texto: 'Si al iniciar un juicio ordinario o desalojo el actor solo pagó el mínimo de $4.200 y la sentencia condena por un monto mayor, activá "Adeuda / Faltante" e ingresá lo ya abonado para liquidar solo el saldo.'
+          },
+          {
+            titulo: '4. Nuevos embargos y pericias posteriores',
+            texto: 'Aunque la planilla sea complementaria, cualquier traba de embargo ($1.400 / $700 Paz), aceptación de cargo ($2.000) o informe pericial ($2.100) posterior debe liquidarse normalmente.'
+          }
+        ]
+      },
+      {
+        badge: 'MÓDULO 03 · EXENCIONES Y COSTAS',
+        titulo: 'Exenciones Legales, BPLSG y Prorrateo de Costas',
+        subtitulo: 'Cómo impactan las exenciones subjetivas y las sentencias con costas divididas en la intimación final.',
+        driveId: '',
+        fichas: [
+          {
+            titulo: '1. Fisco Provincial / Municipal (Cobros y Apremios)',
+            texto: 'El Estado está exento de pago anticipado, pero sus actuaciones se cuantifican en la planilla. Si el demandado pierde con costas, debe reponer la totalidad al Fisco.'
+          },
+          {
+            titulo: '2. Gratuidad del Trabajador (Art. 331 inc. 1 CTP)',
+            texto: 'En el Fuero del Trabajo, aunque la sentencia imponga un porcentaje de costas al trabajador, el decreto lo declara exento de pago e intima solo a la empleadora por su proporción.'
+          },
+          {
+            titulo: '3. Beneficio para Litigar sin Gastos (Art. 82 CPCCT)',
+            texto: 'Al tildar "BPLSG", la liquidación contable se realiza igual, pero el proveído suspende la intimación de pago mientras subsista el beneficio.'
+          },
+          {
+            titulo: '4. Costas prorrateadas (ej. 60% / 40%)',
+            texto: 'En Trabajo, al cargar los porcentajes fijados en sentencia o Cámara, JUSFISCAL distribuye automáticamente el total general y calcula el monto exacto a intimar a cada parte.'
+          }
+        ]
+      }
+    ];
+
+    const AUDITORIAS = [
+      {
+        contexto: '<strong>Expediente de Apremio (Capital: $250.000):</strong> Promovido por apoderado fiscal (abogado). La intimación de pago se diligenció mediante <strong>Oficial Ad Hoc</strong> y luego se trabó 1 embargo por Oficial de Justicia. Costas a la demandada.',
+        items: [
+          { texto: 'ART. 44: Tasa Proporcional de Justicia (1% — Mínimo legal) = $ 4.200,00', esError: false },
+          { texto: 'ART. 43 INC. 1: Mandamiento de Intimación de Pago x 1 = $ 1.200,00', esError: true },
+          { texto: 'ART. 43 INC. 2: Traba de Embargo x 1 = $ 1.400,00', esError: false },
+          { texto: 'ART. 43 INC. 3: Apersonamiento Profesional x 1 = $ 1.000,00', esError: false }
+        ],
+        explicacion: '<strong>¡Bien detectado!</strong> Cuando la intimación de pago es diligenciada por un <strong>Oficial Ad Hoc</strong>, la tasa fija de intimación es <strong>$ 0,00</strong> (mientras que el embargo posterior por Oficial de Justicia sí se cobra a $ 1.400,00).'
+      },
+      {
+        contexto: '<strong>Ejecución en el Interior Provincial:</strong> El mandamiento de intimación de pago y el embargo fueron diligenciados a través del <strong>Juzgado de Paz Lega</strong> de la jurisdicción del demandado.',
+        items: [
+          { texto: 'ART. 41 INC. 1: Escrito de Abogado x 2 = $ 2.000,00', esError: false },
+          { texto: 'ART. 42 INC. 2: Hoja de Actuación Judicial x 5 = $ 3.500,00', esError: false },
+          { texto: 'ART. 43 INC. 2: Traba de Embargo (Juzgado de Paz) x 1 = $ 1.400,00', esError: true },
+          { texto: 'ART. 43 INC. 1: Intimación de Pago (Juzgado de Paz 50%) x 1 = $ 600,00', esError: false }
+        ],
+        explicacion: '<strong>¡Exacto!</strong> Cuando el embargo se diligencia mediante intervención de un <strong>Juzgado de Paz Lega</strong>, la Ley Impositiva reduce la tasa al <strong>50% ($ 700,00</strong> en lugar de $ 1.400,00).'
+      },
+      {
+        contexto: '<strong>Juicio de Desalojo (Documentos y Locaciones):</strong> Demanda de desalojo por intrusión / tenencia precaria <strong>sin contrato de locación ni canon mensual pactado</strong>, tramitado en Capital.',
+        items: [
+          { texto: 'ART. 44: Tasa Proporcional (2% sobre 3 meses de alquiler estimado) = $ 4.200,00', esError: true },
+          { texto: 'ART. 43 INC. 6: Inspección Ocular x 1 = $ 2.000,00', esError: false },
+          { texto: 'ART. 41 INC. 1: Escrito de Abogado x 1 = $ 1.000,00', esError: false },
+          { texto: 'ART. 42 INC. 2: Hoja de Actuación Judicial x 4 = $ 2.800,00', esError: false }
+        ],
+        explicacion: '<strong>¡Correcto!</strong> Conforme el Art. 323 inc. 1 del Código Tributario Provincial, solo se toman 3 meses de alquiler cuando existe contrato de locación. Si no hay canon pactado, tributa como <strong>monto indeterminado ($ 6.300,00)</strong>.'
+      }
+    ];
+
+    let capActual = 0;
+    let fichaActual = 0;
+
+    function seleccionarCapsula(idx, btn) {
+      capActual = idx;
+      fichaActual = 0;
+      document.querySelectorAll('.cap-tab').forEach(t => t.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const ws = document.getElementById('acadWorkspace');
+      ws.style.animation = 'none';
+      ws.offsetHeight;
+      ws.style.animation = 'jfFadeSlide 0.32s ease';
+
+      renderCapsula();
+    }
+
+    function renderCapsula() {
+      const cap = CAPSULAS[capActual];
+      document.getElementById('capBadge').textContent = cap.badge;
+      document.getElementById('capTitulo').textContent = cap.titulo;
+      document.getElementById('capSubtitulo').textContent = cap.subtitulo;
+
+      const stage = document.getElementById('videoStage');
+      const extBtn = document.getElementById('btnExtDrive');
+      if (cap.driveId && cap.driveId.trim() !== '') {
+        stage.innerHTML = `<iframe src="https://drive.google.com/file/d/${cap.driveId}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+        extBtn.href = `https://drive.google.com/file/d/${cap.driveId}/view`;
+        extBtn.style.display = 'inline';
+      } else {
+        stage.innerHTML = `
+          <div class="video-placeholder">
+            <span class="play-circle">▶</span>
+            <strong style="font-size:15.5px; margin-bottom:5px;">${cap.titulo}</strong>
+            <small style="font-size:12.5px; opacity:0.88; max-width:340px;">
+              Espacio listo para vincular tu video desde Google Drive. Recorré las fichas deslizantes de la derecha para ver los pasos operativos.
+            </small>
+          </div>
+        `;
+        extBtn.style.display = 'none';
+      }
+
+      renderFicha();
+    }
+
+    function renderFicha() {
+      const fichas = CAPSULAS[capActual].fichas;
+      const f = fichas[fichaActual];
+      const total = fichas.length;
+
+      document.getElementById('fichaContador').textContent = `Paso ${fichaActual + 1} de ${total}`;
+      document.getElementById('fichaProgreso').style.width = ((fichaActual + 1) / total * 100) + '%';
+      document.getElementById('fichaTag').textContent = `PASO ${fichaActual + 1} DE ${total}`;
+      document.getElementById('fichaTitulo').textContent = f.titulo;
+      document.getElementById('fichaTexto').textContent = f.texto;
+
+      const card = document.getElementById('flashSlide');
+      card.style.animation = 'none';
+      card.offsetHeight;
+      card.style.animation = 'jfFadeSlide 0.28s ease';
+
+      document.getElementById('btnFichaPrev').disabled = fichaActual === 0;
+      document.getElementById('btnFichaNext').textContent =
+        fichaActual === total - 1 ? 'Volver al Paso 1 ↺' : 'Siguiente paso →';
+    }
+
+    function siguienteFicha() {
+      const total = CAPSULAS[capActual].fichas.length;
+      fichaActual = (fichaActual + 1) % total;
+      renderFicha();
+    }
+
+    function anteriorFicha() {
+      if (fichaActual > 0) {
+        fichaActual--;
+        renderFicha();
+      }
+    }
+
+    function cargarAuditoria(idx, btn) {
+      document.querySelectorAll('.audit-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const data = AUDITORIAS[idx];
+      document.getElementById('auditContext').innerHTML = data.contexto;
+      const cont = document.getElementById('auditItems');
+      const fb = document.getElementById('auditFeedback');
+      fb.style.display = 'none';
+      cont.innerHTML = '';
+
+      data.items.forEach(item => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'audit-row';
+        row.innerHTML = `<span>${item.texto}</span><span style="font-size:12px; color:#93c5fd; font-weight:700;">Auditar →</span>`;
+        row.onclick = () => {
+          document.querySelectorAll('.audit-row').forEach(r => r.classList.remove('found-error', 'valid-ok'));
+          if (item.esError) {
+            row.classList.add('found-error');
+            fb.innerHTML = data.explicacion;
+          } else {
+            row.classList.add('valid-ok');
+            fb.innerHTML = 'Este rubro está correctamente liquidado según la Ley Impositiva N° 8467. Seguí revisando los demás renglones para encontrar el error.';
+          }
+          fb.style.display = 'block';
+        };
+        cont.appendChild(row);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCapsula();
+      cargarAuditoria(0, document.querySelector('.audit-pill'));
+    });
+  </script>
+</body>
+
+</html>
