@@ -7,7 +7,7 @@ const TUTORIALES = {
     descripcion: "Procedimiento completo paso a paso para generar y emitir una cédula desde el expediente en el sistema SAE.",
     tags: ["cedula", "cedulas", "notificacion", "notificaciones", "sae", "expediente"],
     imagen: "img/crear-cedula.jpg",
-    video: "videos/sae_confeccion_cedula_oficiales.mp4",
+    video: "https://drive.google.com/file/d/1t0dCYY9B1xgsh_gwzdiCuiq1YqTA-olY/preview",
     pdf: "assets/pdf/guia-crear-cedula.pdf",
     pasos: [
       { tiempo: 0, texto: "Ingresar al expediente correspondiente." },
