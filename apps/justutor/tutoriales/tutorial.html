@@ -3,13 +3,14 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial | JusTutor</title>
 
   <link rel="icon" href="../../../assets/logos/isotipo-justutor.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- Tokens globales + UI unificada del reproductor -->
@@ -30,7 +31,7 @@
       </a>
 
       <nav class="jt-nav" aria-label="Navegación JusTutor">
-        <a href="../index.html" data-area="inicio">Inicio</a>
+        <a href="../index.html">Inicio</a>
         <a href="../sae.html" data-area="sae">SAE</a>
         <a href="../productividad.html" data-area="productividad">Productividad</a>
         <a href="../poder-judicial.html" data-area="poder-judicial">Poder Judicial</a>
@@ -58,7 +59,15 @@
             <div class="video-header-row">
               <h1 id="tut-titulo"></h1>
               <div id="seccion-pdf">
-                <a id="tut-pdf" href="#" target="_blank" rel="noopener" class="pdf-button">⬇ Guía en PDF</a>
+                <a id="tut-pdf" href="#" target="_blank" rel="noopener" class="pdf-button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Guía en PDF
+                </a>
               </div>
             </div>
 
@@ -93,7 +102,7 @@
   </footer>
 
   <script src="../js/thumb-generator.js"></script>
-  <script src="../js/tutoriales-data.js"></script>
+  <script src="../js/tutoriales-data.js?v=2"></script>
   <script>
     const JT_INTRO_HTML = `
       <div class="logo-stage">
@@ -132,6 +141,30 @@
         <div class="intro-bar-fill"></div>
       </div>
     `;
+
+    // Respaldo seguro por si thumb-generator.js aún no cargó
+    function generarMiniaturaSegura(item, opts) {
+      if (typeof window.renderTutorialThumb === "function") {
+        return window.renderTutorialThumb(item, opts);
+      }
+      if (opts && opts.compact) {
+        return `<div class="jt-auto-thumb theme-sae is-compact"><span class="jt-slide-duration">${item.duracion || ""}</span></div>`;
+      }
+      return `
+        <div class="jt-auto-thumb theme-sae is-poster">
+          <div class="jt-at-top">
+            <span class="jt-at-area"><span>${item.area || "SAE"}</span></span>
+            ${item.duracion ? `<span class="jt-at-dur">${item.duracion}</span>` : ""}
+          </div>
+          <div class="jt-at-body">
+            <h4 class="jt-at-title">${item.titulo || ""}</h4>
+          </div>
+          <div class="jt-at-bottom">
+            <span class="jt-at-brand">JUSTUTOR · JUS SUITE</span>
+          </div>
+        </div>
+      `;
+    }
 
     document.addEventListener("DOMContentLoaded", () => {
       const catalogo = typeof TUTORIALES !== "undefined" ? TUTORIALES : {};
@@ -173,7 +206,7 @@
       // Portada inicial automática + botón Play
       const startScreen = document.getElementById("jt-start-screen");
       startScreen.innerHTML = `
-        ${window.renderTutorialThumb(data, { basePath: "../", showPlay: false, showDuration: true, heroPoster: true })}
+        ${generarMiniaturaSegura(data, { basePath: "../", showPlay: false, showDuration: true, heroPoster: true })}
         <button type="button" id="jt-play-btn" class="jt-play-btn" aria-label="Reproducir tutorial">▶</button>
       `;
 
@@ -207,8 +240,8 @@
         card.className = "related-item";
         card.innerHTML = `
           <div class="related-thumb">
-  ${window.renderTutorialThumb(rel, { basePath: "../", showPlay: false, showDuration: true, compact: true })}
-</div>
+            ${generarMiniaturaSegura(rel, { basePath: "../", showPlay: false, showDuration: true, compact: true })}
+          </div>
           <div class="related-meta">
             <h3>${rel.titulo}</h3>
             <span class="related-area">${rel.area}</span>
@@ -217,18 +250,18 @@
         gridRelacionados.appendChild(card);
       });
 
-      // Reproductor con intro animada y transición al video
+      // Reproductor con intro animada y transición al video (1 clic para Google Drive)
       const introContainer = document.getElementById("jt-intro-container");
       const videoContainer = document.getElementById("jt-video-container");
       const playButton = document.getElementById("jt-play-btn");
 
-      playButton.addEventListener("click", () => {
+      const rutaVideo = (data.video || "").trim();
+      const esDrive = rutaVideo.includes("drive.google.com");
+
+      function iniciarReproductor() {
         startScreen.classList.add("hidden");
         introContainer.innerHTML = JT_INTRO_HTML;
         introContainer.classList.remove("hidden");
-
-        const rutaVideo = (data.video || "").trim();
-        const esDrive = rutaVideo.includes("drive.google.com");
 
         if (!rutaVideo) {
           videoContainer.innerHTML = `
@@ -267,7 +300,13 @@
             });
           }
         }, 2350);
-      });
+      }
+
+      if (esDrive) {
+        iniciarReproductor();
+      } else {
+        playButton.addEventListener("click", iniciarReproductor);
+      }
     });
   </script>
 </body>
