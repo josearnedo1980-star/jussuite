@@ -210,5 +210,47 @@ const TUTORIALES = {
       ]
     },
     relacionados: ["derechos-obligaciones", "organizacion-poder-judicial"]
+  },
+
+  "sae-introduccion": {
+    area: "SAE",
+    titulo: "Introducción al SAE: recorrido general por las ventanas",
+    nivel: "Inicial",
+    duracion: "05:24",
+    descripcion: "Recorrido guiado por las pantallas principales del Sistema de Administración de Expedientes (SAE) para usuarios sin experiencia previa: búsqueda de causas, consulta segura, lectura de escritos en Historia, vista previa de Modelos y control de Partes.",
+    imagen: "assets/img/tutorials/sae-introduccion.jpg",
+    video: "assets/videos/sae-introduccion.mp4",
+    pdf: "assets/docs/guia-rapida-sae.pdf",
+    pasos: [
+      {
+        tiempo: 0,
+        texto: "Buscar el expediente: localizá la causa ingresando su número o filtrando por apellido o nombre de la parte actora."
+      },
+      {
+        tiempo: 24,
+        texto: "Ingresar en modo Consulta: diferenciá Modificar (carátula, reserva o acumulación) de Consultar o Enter para trabajar sin alterar datos por error."
+      },
+      {
+        tiempo: 61,
+        texto: "Revisar la pestaña Datos: verificá el resumen general del juicio (juzgado, estado actual, fecha de inicio y monto reclamado)."
+      },
+      {
+        tiempo: 76,
+        texto: "Consultar la Historia y escritos web: recorré los movimientos (de lo último arriba a lo más viejo abajo) y abrí los PDF adjuntos antes de proyectar."
+      },
+      {
+        tiempo: 146,
+        texto: "Agregar actuaciones y previsualizar Modelos: cargá nuevos actos procesales, filtrá plantillas por palabra clave en Modelos y revisá el texto con el botón Ver."
+      },
+      {
+        tiempo: 213,
+        texto: "Recorrer pestañas complementarias: consultá Diligencias, Trámites (recorrido interno), Notificación, Incidencia, Contabilidad, Radicaciones y Registros."
+      },
+      {
+        tiempo: 291,
+        texto: "Verificar y gestionar Partes: revisá actores, demandados y letrados por derecho propio, y hacé doble clic para chequear CUIT y domicilios constituidos."
+      }
+    ],
+    relacionados: ["crear-cedula", "crear-oficio"]
   }
 };

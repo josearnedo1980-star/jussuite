@@ -46,7 +46,7 @@
     <a class="back-link" id="tut-back-link" href="../sae.html">← Volver a SAE</a>
 
     <div class="watch-layout">
-      <!-- COLUMNA IZQUIERDA: VIDEO E INFORMACIÓN -->
+      <!-- COLUMNA IZQUIERDA: VIDEO FIJO E INFORMACIÓN -->
       <div class="watch-primary">
         <article class="video-card">
           <div class="jt-player">
@@ -58,16 +58,23 @@
           <div class="video-info">
             <div class="video-header-row">
               <h1 id="tut-titulo"></h1>
-              <div id="seccion-pdf">
-                <a id="tut-pdf" href="#" target="_blank" rel="noopener" class="pdf-button">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  Guía en PDF
-                </a>
+
+              <div class="video-actions">
+                <button type="button" id="btn-pip" class="pip-button" title="Dejar el video flotando encima del SAE">
+                  ⧉ Fijar sobre el SAE
+                </button>
+
+                <div id="seccion-pdf">
+                  <a id="tut-pdf" href="#" target="_blank" rel="noopener" class="pdf-button">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Guía en PDF
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -82,11 +89,25 @@
         </article>
       </div>
 
-      <!-- COLUMNA DERECHA: PASOS Y RELACIONADOS -->
+      <!-- COLUMNA DERECHA: PASOS ESCROLEABLES, AUTOEVALUACIÓN Y RELACIONADOS -->
       <aside class="watch-sidebar">
         <section class="section-card sidebar-card">
-          <h2>Pasos principales</h2>
+          <div class="sidebar-card-header">
+            <h2>Pasos principales</h2>
+            <span class="steps-counter" id="steps-counter">0 / 0</span>
+          </div>
+          <p class="steps-hint" id="steps-hint">Hacé clic en un paso para saltar a ese momento o tildalo al completarlo.
+          </p>
           <ol id="tut-pasos" class="steps-list"></ol>
+        </section>
+
+        <section class="section-card quiz-card hidden" id="seccion-prueba">
+          <div class="quiz-header">
+            <span class="badge">Ponelo a prueba · 15 seg</span>
+            <h2 id="quiz-pregunta"></h2>
+          </div>
+          <div class="quiz-options" id="quiz-opciones"></div>
+          <div class="quiz-feedback hidden" id="quiz-feedback"></div>
         </section>
 
         <section class="section-card sidebar-card">
@@ -102,7 +123,7 @@
   </footer>
 
   <script src="../js/thumb-generator.js"></script>
-  <script src="../js/tutoriales-data.js?v=2"></script>
+  <script src="../js/tutoriales-data.js?v=3"></script>
   <script>
     const JT_INTRO_HTML = `
       <div class="logo-stage">
@@ -142,7 +163,6 @@
       </div>
     `;
 
-    // Respaldo seguro por si thumb-generator.js aún no cargó
     function generarMiniaturaSegura(item, opts) {
       if (typeof window.renderTutorialThumb === "function") {
         return window.renderTutorialThumb(item, opts);
@@ -175,6 +195,12 @@
 
       if (!data) return;
 
+      const formatearTiempo = (seg) => {
+        const m = Math.floor(seg / 60);
+        const s = Math.floor(seg % 60);
+        return `${m}:${s < 10 ? "0" : ""}${s}`;
+      };
+
       document.title = `${data.titulo} | JusTutor`;
       document.getElementById("tut-titulo").textContent = data.titulo;
       document.getElementById("tut-area").textContent = data.area;
@@ -182,7 +208,7 @@
       document.getElementById("tut-duracion").textContent = data.duracion;
       document.getElementById("tut-descripcion").textContent = data.descripcion;
 
-      // Enlace de retorno y pestaña activa dinámicos según el área del tutorial
+      // Enlace de retorno y pestaña activa dinámicos
       const AREA_MAP = {
         "sae": { label: "SAE", href: "../sae.html", navKey: "sae" },
         "productividad": { label: "Productividad", href: "../productividad.html", navKey: "productividad" },
@@ -203,21 +229,12 @@
         link.classList.toggle("active", link.dataset.area === areaInfo.navKey);
       });
 
-      // Portada inicial automática + botón Play
+      // Portada inicial + botón Play
       const startScreen = document.getElementById("jt-start-screen");
       startScreen.innerHTML = `
         ${generarMiniaturaSegura(data, { basePath: "../", showPlay: false, showDuration: true, heroPoster: true })}
         <button type="button" id="jt-play-btn" class="jt-play-btn" aria-label="Reproducir tutorial">▶</button>
       `;
-
-      // Pasos
-      const listaPasos = document.getElementById("tut-pasos");
-      listaPasos.innerHTML = "";
-      (data.pasos || []).forEach((paso) => {
-        const li = document.createElement("li");
-        li.textContent = typeof paso === "string" ? paso : (paso.texto || "");
-        listaPasos.appendChild(li);
-      });
 
       // PDF opcional
       const seccionPdf = document.getElementById("seccion-pdf");
@@ -226,6 +243,237 @@
         linkPdf.href = `../${data.pdf}`;
       } else {
         seccionPdf.classList.add("hidden");
+      }
+
+      // Configuración del reproductor y PiP
+      const introContainer = document.getElementById("jt-intro-container");
+      const videoContainer = document.getElementById("jt-video-container");
+      const playButton = document.getElementById("jt-play-btn");
+      const btnPip = document.getElementById("btn-pip");
+
+      const rutaVideo = (data.video || "").trim();
+      const esDrive = rutaVideo.includes("drive.google.com");
+      let videoEl = null;
+      let introTimer = null;
+
+      if (!rutaVideo || esDrive || !("pictureInPictureEnabled" in document)) {
+        btnPip.classList.add("hidden");
+      }
+
+      function prepararElementoVideo() {
+        if (videoContainer.dataset.ready === "1") return;
+        videoContainer.dataset.ready = "1";
+
+        if (!rutaVideo) {
+          videoContainer.innerHTML = `
+            <div class="jt-video-empty">
+              <strong style="font-size:1.1rem;">Video en preparación</strong>
+              <p style="max-width:420px; font-size:0.9rem; color:#cbd5e1;">
+                Podés seguir el procedimiento paso a paso en el panel lateral derecho o descargar la guía en PDF si está disponible.
+              </p>
+            </div>
+          `;
+        } else if (esDrive) {
+          videoContainer.innerHTML = `
+            <iframe src="${rutaVideo}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+          `;
+        } else {
+          videoContainer.innerHTML = `
+            <video id="jt-native-video" controls preload="auto" playsinline>
+              <source src="../${rutaVideo}" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          `;
+          videoEl = document.getElementById("jt-native-video");
+          videoEl.load();
+
+          // Sincronización del paso activo y estado del botón PiP
+          videoEl.addEventListener("timeupdate", () => {
+            const t = videoEl.currentTime;
+            const items = Array.from(listaPasos.querySelectorAll(".step-item[data-tiempo]"));
+            let activo = null;
+
+            items.forEach((item) => {
+              if (t >= Number(item.dataset.tiempo)) {
+                activo = item;
+              }
+              item.classList.remove("is-active");
+            });
+
+            if (activo) {
+              activo.classList.add("is-active");
+            }
+          });
+
+          videoEl.addEventListener("enterpictureinpicture", () => {
+            btnPip.classList.add("is-pip-active");
+            btnPip.textContent = "⧉ Video fijado en pantalla";
+          });
+
+          videoEl.addEventListener("leavepictureinpicture", () => {
+            btnPip.classList.remove("is-pip-active");
+            btnPip.textContent = "⧉ Fijar sobre el SAE";
+          });
+        }
+      }
+
+      function reproducirEnSegundo(segundo = 0) {
+        if (!videoEl) return;
+        const aplicarTiempo = () => {
+          if (segundo >= 0) {
+            videoEl.currentTime = segundo;
+          }
+          videoEl.play().catch(() => {
+            videoEl.muted = true;
+            videoEl.play();
+          });
+        };
+
+        if (videoEl.readyState >= 1) {
+          aplicarTiempo();
+        } else {
+          videoEl.addEventListener("loadedmetadata", aplicarTiempo, { once: true });
+        }
+      }
+
+      function iniciarReproductor({ segundo = 0, saltarIntro = false } = {}) {
+        prepararElementoVideo();
+        startScreen.classList.add("hidden");
+
+        // Si ya se estaba viendo el video o se pidió saltar a un paso puntual, ir directo
+        if (saltarIntro || !videoContainer.classList.contains("hidden")) {
+          clearTimeout(introTimer);
+          introContainer.classList.add("hidden");
+          introContainer.innerHTML = "";
+          videoContainer.classList.remove("hidden");
+          reproducirEnSegundo(segundo);
+          return;
+        }
+
+        introContainer.innerHTML = JT_INTRO_HTML;
+        introContainer.classList.remove("hidden");
+
+        introTimer = setTimeout(() => {
+          introContainer.classList.add("hidden");
+          introContainer.innerHTML = "";
+          videoContainer.classList.remove("hidden");
+          reproducirEnSegundo(segundo);
+        }, 2350);
+      }
+
+      // Botón Picture-in-Picture ("Fijar sobre el SAE")
+      btnPip.addEventListener("click", async () => {
+        try {
+          prepararElementoVideo();
+          if (!videoEl) return;
+
+          if (document.pictureInPictureElement) {
+            await document.exitPictureInPicture();
+            return;
+          }
+
+          clearTimeout(introTimer);
+          startScreen.classList.add("hidden");
+          introContainer.classList.add("hidden");
+          introContainer.innerHTML = "";
+          videoContainer.classList.remove("hidden");
+
+          if (videoEl.paused) {
+            await videoEl.play();
+          }
+          await videoEl.requestPictureInPicture();
+        } catch (err) {
+          console.warn("No se pudo activar la ventana flotante:", err);
+        }
+      });
+
+      // Pasos interactivos con checkbox, salto por tiempo y contador
+      const pasosNormalizados = (data.pasos || []).map((p, idx) =>
+        typeof p === "string"
+          ? { tiempo: null, texto: p, index: idx }
+          : { tiempo: typeof p.tiempo === "number" ? p.tiempo : null, texto: p.texto || "", index: idx }
+      );
+
+      const listaPasos = document.getElementById("tut-pasos");
+      const stepsCounter = document.getElementById("steps-counter");
+      const stepsHint = document.getElementById("steps-hint");
+      let completados = 0;
+
+      const tieneSaltos = !esDrive && Boolean(rutaVideo) && pasosNormalizados.some((p) => p.tiempo !== null);
+      if (!tieneSaltos && stepsHint) {
+        stepsHint.textContent = "Tildá cada paso a medida que lo vas completando.";
+      }
+
+      const actualizarContador = () => {
+        stepsCounter.textContent = `${completados} / ${pasosNormalizados.length}`;
+      };
+      actualizarContador();
+
+      listaPasos.innerHTML = "";
+      pasosNormalizados.forEach((paso) => {
+        const li = document.createElement("li");
+        li.className = "step-item";
+        if (paso.tiempo !== null) {
+          li.dataset.tiempo = paso.tiempo;
+        }
+
+        li.innerHTML = `
+          <input type="checkbox" class="step-check" aria-label="Marcar paso ${paso.index + 1} como completado">
+          <div class="step-body">
+            <div class="step-top">
+              <span class="step-number">Paso ${paso.index + 1}</span>
+              ${paso.tiempo !== null ? `<span class="step-time">${formatearTiempo(paso.tiempo)}</span>` : ""}
+            </div>
+            <span class="step-text">${paso.texto}</span>
+          </div>
+        `;
+
+        const checkbox = li.querySelector(".step-check");
+        checkbox.addEventListener("click", (e) => e.stopPropagation());
+        checkbox.addEventListener("change", () => {
+          li.classList.toggle("is-checked", checkbox.checked);
+          completados += checkbox.checked ? 1 : -1;
+          actualizarContador();
+        });
+
+        if (paso.tiempo !== null && !esDrive && rutaVideo) {
+          li.classList.add("is-seekable");
+          li.addEventListener("click", () => {
+            iniciarReproductor({ segundo: paso.tiempo, saltarIntro: true });
+          });
+        }
+
+        listaPasos.appendChild(li);
+      });
+
+      // Micro-comprobación práctica ("Ponelo a prueba")
+      const seccionPrueba = document.getElementById("seccion-prueba");
+      if (data.prueba && Array.isArray(data.prueba.opciones)) {
+        seccionPrueba.classList.remove("hidden");
+        document.getElementById("quiz-pregunta").textContent = data.prueba.pregunta;
+        const opcionesBox = document.getElementById("quiz-opciones");
+        const feedbackBox = document.getElementById("quiz-feedback");
+        opcionesBox.innerHTML = "";
+
+        data.prueba.opciones.forEach((op) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quiz-option-btn";
+          btn.textContent = op.texto;
+
+          btn.addEventListener("click", () => {
+            opcionesBox.querySelectorAll(".quiz-option-btn").forEach((b) => {
+              b.classList.remove("is-correct", "is-wrong");
+            });
+
+            btn.classList.add(op.correcta ? "is-correct" : "is-wrong");
+            feedbackBox.classList.remove("hidden", "feedback-ok", "feedback-warn");
+            feedbackBox.classList.add(op.correcta ? "feedback-ok" : "feedback-warn");
+            feedbackBox.textContent = op.feedback;
+          });
+
+          opcionesBox.appendChild(btn);
+        });
       }
 
       // Tutoriales relacionados
@@ -250,62 +498,10 @@
         gridRelacionados.appendChild(card);
       });
 
-      // Reproductor con intro animada y transición al video (1 clic para Google Drive)
-      const introContainer = document.getElementById("jt-intro-container");
-      const videoContainer = document.getElementById("jt-video-container");
-      const playButton = document.getElementById("jt-play-btn");
-
-      const rutaVideo = (data.video || "").trim();
-      const esDrive = rutaVideo.includes("drive.google.com");
-
-      function iniciarReproductor() {
-        startScreen.classList.add("hidden");
-        introContainer.innerHTML = JT_INTRO_HTML;
-        introContainer.classList.remove("hidden");
-
-        if (!rutaVideo) {
-          videoContainer.innerHTML = `
-            <div class="jt-video-empty">
-              <strong style="font-size:1.1rem;">Video en preparación</strong>
-              <p style="max-width:420px; font-size:0.9rem; color:#cbd5e1;">
-                Podés seguir el procedimiento paso a paso en el panel lateral derecho o descargar la guía en PDF si está disponible.
-              </p>
-            </div>
-          `;
-        } else if (esDrive) {
-          videoContainer.innerHTML = `
-            <iframe src="${rutaVideo}" allow="autoplay; fullscreen" allowfullscreen></iframe>
-          `;
-        } else {
-          videoContainer.innerHTML = `
-            <video id="jt-native-video" controls preload="auto" playsinline>
-              <source src="../${rutaVideo}" type="video/mp4">
-              Tu navegador no soporta la reproducción de video.
-            </video>
-          `;
-          const videoEl = document.getElementById("jt-native-video");
-          videoEl.load();
-        }
-
-        setTimeout(() => {
-          introContainer.classList.add("hidden");
-          introContainer.innerHTML = "";
-          videoContainer.classList.remove("hidden");
-
-          const videoEl = document.getElementById("jt-native-video");
-          if (videoEl) {
-            videoEl.play().catch(() => {
-              videoEl.muted = true;
-              videoEl.play();
-            });
-          }
-        }, 2350);
-      }
-
       if (esDrive) {
-        iniciarReproductor();
+        iniciarReproductor({ segundo: 0, saltarIntro: false });
       } else {
-        playButton.addEventListener("click", iniciarReproductor);
+        playButton.addEventListener("click", () => iniciarReproductor({ segundo: 0, saltarIntro: false }));
       }
     });
   </script>
