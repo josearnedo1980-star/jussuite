@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./css/justutor-pages.css">
 </head>
 
-<body>
+<body data-jt-area="productividad">
 
   <header class="jt-topbar">
     <div class="jt-topbar-inner">
@@ -162,116 +162,114 @@
   <footer class="jt-footer">
     JusTutor · JUS Suite · Poder Judicial de Tucumán
   </footer>
-  <script src="./js/thumb-generator.js"></script>
-  <script src="./js/tutoriales-data.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      /* ==================================================
-         1. GIMNASIO DE ATAJOS INTERACTIVO
-      ================================================== */
-      const ATAJOS = [
-        {
-          id: "ctrl-backspace",
-          cat: "texto",
-          titulo: "Borrar palabra completa hacia atrás",
-          sub: "Ctrl + Retroceso",
-          desc: "Elimina de un solo golpe la última palabra escrita sin tener que borrar letra por letra.",
-          teclas: ["Control", "Backspace"],
-          etiquetas: ["Ctrl", "Retroceso"],
-          consigna: "Hacé clic al final del texto y presioná Ctrl + Retroceso para borrar la palabra «sobrante»:",
-          tipo: "ctrl-backspace"
-        },
-        {
-          id: "shift-tab",
-          cat: "campos",
-          titulo: "Retroceder al campo anterior sin mouse",
-          sub: "Shift + Tab",
-          desc: "Si avanzaste con Tab y te pasaste de casillero en un formulario del SAE, volvés al instante.",
-          teclas: ["Shift", "Tab"],
-          etiquetas: ["Shift", "Tab"],
-          consigna: "El cursor está en «Fojas». Presioná Shift + Tab para volver al campo «Carátula»:",
-          tipo: "shift-tab"
-        },
-        {
-          id: "ctrl-arrows",
-          cat: "texto",
-          titulo: "Saltar palabra por palabra",
-          sub: "Ctrl + Flechas (← / →)",
-          desc: "Desplaza el cursor por bloques de palabras en decretos u oficios largos.",
-          teclas: ["Control", "ArrowLeft", "ArrowRight"],
-          etiquetas: ["Ctrl", "← o →"],
-          consigna: "Hacé clic dentro de la oración y movete usando Ctrl + Flecha izquierda o derecha:",
-          tipo: "ctrl-arrows"
-        },
-        {
-          id: "shift-arrows",
-          cat: "texto",
-          titulo: "Seleccionar texto con precisión",
-          sub: "Shift + Flechas (← / →)",
-          desc: "Permite marcar exactamente las palabras que querés copiar o resaltar sin pasarte con el mouse.",
-          teclas: ["Shift", "ArrowLeft", "ArrowRight"],
-          etiquetas: ["Shift", "← o →"],
-          consigna: "Mantené Shift y usá las flechas para seleccionar parte del texto:",
-          tipo: "shift-arrows"
-        },
-        {
-          id: "sae-f2",
-          cat: "sae",
-          titulo: "Nueva actuación en el SAE",
-          sub: "Tecla F2",
-          desc: "Abre directamente la carga de una nueva actuación dentro del expediente activo.",
-          teclas: ["F2"],
-          etiquetas: ["F2"],
-          consigna: "Con la barra simulada del SAE enfocada, presioná la tecla F2 (o hacé clic en el botón):",
-          tipo: "sae-f2"
-        },
-        {
-          id: "sae-f4",
-          cat: "sae",
-          titulo: "Modificar actuación en el SAE",
-          sub: "Tecla F4",
-          desc: "Habilita la edición inmediata de la actuación seleccionada en estado borrador o para firmar.",
-          teclas: ["F4"],
-          etiquetas: ["F4"],
-          consigna: "Presioná la tecla F4 para abrir la edición rápida de la actuación seleccionada:",
-          tipo: "sae-f4"
-        }
-      ];
-
-      let categoriaActual = "todos";
-      let atajoActivoId = ATAJOS[0].id;
-      const dominados = new Set();
-
-      const listEl = document.getElementById("shortcut-list");
-      const counterEl = document.getElementById("atajos-dominados");
-      const titleEl = document.getElementById("stage-title");
-      const descEl = document.getElementById("stage-desc");
-      const comboEl = document.getElementById("stage-combo");
-      const consignaEl = document.getElementById("sandbox-consigna");
-      const areaEl = document.getElementById("sandbox-area");
-      const feedbackEl = document.getElementById("sandbox-feedback");
-
-      function actualizarContador() {
-        counterEl.textContent = `${dominados.size} / ${ATAJOS.length}`;
+ <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    /* ==================================================
+       1. GIMNASIO DE ATAJOS INTERACTIVO
+    ================================================== */
+    const ATAJOS = [
+      {
+        id: "ctrl-backspace",
+        cat: "texto",
+        titulo: "Borrar palabra completa hacia atrás",
+        sub: "Ctrl + Retroceso",
+        desc: "Elimina de un solo golpe la última palabra escrita sin tener que borrar letra por letra.",
+        teclas: ["Control", "Backspace"],
+        etiquetas: ["Ctrl", "Retroceso"],
+        consigna: "Hacé clic al final del texto y presioná Ctrl + Retroceso para borrar la palabra «sobrante»:",
+        tipo: "ctrl-backspace"
+      },
+      {
+        id: "shift-tab",
+        cat: "campos",
+        titulo: "Retroceder al campo anterior sin mouse",
+        sub: "Shift + Tab",
+        desc: "Si avanzaste con Tab y te pasaste de casillero en un formulario del SAE, volvés al instante.",
+        teclas: ["Shift", "Tab"],
+        etiquetas: ["Shift", "Tab"],
+        consigna: "El cursor está en «Fojas». Presioná Shift + Tab para volver al campo «Carátula»:",
+        tipo: "shift-tab"
+      },
+      {
+        id: "ctrl-arrows",
+        cat: "texto",
+        titulo: "Saltar palabra por palabra",
+        sub: "Ctrl + Flechas (← / →)",
+        desc: "Desplaza el cursor por bloques de palabras en decretos u oficios largos.",
+        teclas: ["Control", "ArrowLeft", "ArrowRight"],
+        etiquetas: ["Ctrl", "← o →"],
+        consigna: "Hacé clic dentro de la oración y movete usando Ctrl + Flecha izquierda o derecha:",
+        tipo: "ctrl-arrows"
+      },
+      {
+        id: "shift-arrows",
+        cat: "texto",
+        titulo: "Seleccionar texto con precisión",
+        sub: "Shift + Flechas (← / →)",
+        desc: "Permite marcar exactamente las palabras que querés copiar o resaltar sin pasarte con el mouse.",
+        teclas: ["Shift", "ArrowLeft", "ArrowRight"],
+        etiquetas: ["Shift", "← o →"],
+        consigna: "Mantené Shift y usá las flechas para seleccionar parte del texto:",
+        tipo: "shift-arrows"
+      },
+      {
+        id: "sae-f2",
+        cat: "sae",
+        titulo: "Nueva actuación en el SAE",
+        sub: "Tecla F2",
+        desc: "Abre directamente la carga de una nueva actuación dentro del expediente activo.",
+        teclas: ["F2"],
+        etiquetas: ["F2"],
+        consigna: "Con la barra simulada del SAE enfocada, presioná la tecla F2 (o hacé clic en el botón):",
+        tipo: "sae-f2"
+      },
+      {
+        id: "sae-f4",
+        cat: "sae",
+        titulo: "Modificar actuación en el SAE",
+        sub: "Tecla F4",
+        desc: "Habilita la edición inmediata de la actuación seleccionada en estado borrador o para firmar.",
+        teclas: ["F4"],
+        etiquetas: ["F4"],
+        consigna: "Presioná la tecla F4 para abrir la edición rápida de la actuación seleccionada:",
+        tipo: "sae-f4"
       }
+    ];
 
-      function marcarDominado(id, mensajeExito) {
-        dominados.add(id);
-        actualizarContador();
-        feedbackEl.classList.add("is-success");
-        feedbackEl.textContent = `✓ ¡Excelente! ${mensajeExito}`;
-        renderListaAtajos();
-      }
+    let categoriaActual = "todos";
+    let atajoActivoId = ATAJOS[0].id;
+    const dominados = new Set();
 
-      function renderListaAtajos() {
-        const filtrados = categoriaActual === "todos"
-          ? ATAJOS
-          : ATAJOS.filter((a) => a.cat === categoriaActual);
+    const listEl = document.getElementById("shortcut-list");
+    const counterEl = document.getElementById("atajos-dominados");
+    const titleEl = document.getElementById("stage-title");
+    const descEl = document.getElementById("stage-desc");
+    const comboEl = document.getElementById("stage-combo");
+    const consignaEl = document.getElementById("sandbox-consigna");
+    const areaEl = document.getElementById("sandbox-area");
+    const feedbackEl = document.getElementById("sandbox-feedback");
 
-        listEl.innerHTML = filtrados.map((a) => {
-          const esActivo = a.id === atajoActivoId;
-          const estaHecho = dominados.has(a.id);
-          return `
+    function actualizarContador() {
+      counterEl.textContent = `${dominados.size} / ${ATAJOS.length}`;
+    }
+
+    function marcarDominado(id, mensajeExito) {
+      dominados.add(id);
+      actualizarContador();
+      feedbackEl.classList.add("is-success");
+      feedbackEl.textContent = `✓ ¡Excelente! ${mensajeExito}`;
+      renderListaAtajos();
+    }
+
+    function renderListaAtajos() {
+      const filtrados = categoriaActual === "todos"
+        ? ATAJOS
+        : ATAJOS.filter((a) => a.cat === categoriaActual);
+
+      listEl.innerHTML = filtrados.map((a) => {
+        const esActivo = a.id === atajoActivoId;
+        const estaHecho = dominados.has(a.id);
+        return `
             <button type="button" class="shortcut-btn ${esActivo ? "active" : ""} ${estaHecho ? "is-done" : ""}" data-id="${a.id}">
               <div class="shortcut-btn-info">
                 <strong>${a.titulo}</strong>
@@ -280,46 +278,46 @@
               <span class="shortcut-status">${estaHecho ? "✓ Listo" : "Probar"}</span>
             </button>
           `;
-        }).join("");
+      }).join("");
 
-        listEl.querySelectorAll(".shortcut-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            atajoActivoId = btn.dataset.id;
-            cargarEscenario();
-          });
+      listEl.querySelectorAll(".shortcut-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          atajoActivoId = btn.dataset.id;
+          cargarEscenario();
         });
-      }
+      });
+    }
 
-      function iluminarTeclasObjetivo(teclas) {
-        document.querySelectorAll(".kb-key").forEach((k) => {
-          k.classList.toggle("is-target", teclas.includes(k.dataset.key));
+    function iluminarTeclasObjetivo(teclas) {
+      document.querySelectorAll(".kb-key").forEach((k) => {
+        k.classList.toggle("is-target", teclas.includes(k.dataset.key));
+      });
+    }
+
+    function cargarEscenario() {
+      const atajo = ATAJOS.find((a) => a.id === atajoActivoId) || ATAJOS[0];
+      renderListaAtajos();
+
+      titleEl.textContent = atajo.titulo;
+      descEl.textContent = atajo.desc;
+      comboEl.innerHTML = "Combinación: " + atajo.etiquetas.map((t) => `<kbd>${t}</kbd>`).join(" + ");
+      consignaEl.textContent = atajo.consigna;
+
+      feedbackEl.classList.remove("is-success");
+      feedbackEl.textContent = "Probá el atajo dentro del recuadro de arriba para comprobar cómo responde.";
+
+      iluminarTeclasObjetivo(atajo.teclas);
+
+      if (atajo.tipo === "ctrl-backspace") {
+        areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="San Miguel de Tucumán, noviembre de 2026 sobrante">`;
+        const inp = document.getElementById("sb-input");
+        inp.addEventListener("input", () => {
+          if (!inp.value.includes("sobrante")) {
+            marcarDominado(atajo.id, "Borraste la palabra entera sin soltar el teclado.");
+          }
         });
-      }
-
-      function cargarEscenario() {
-        const atajo = ATAJOS.find((a) => a.id === atajoActivoId) || ATAJOS[0];
-        renderListaAtajos();
-
-        titleEl.textContent = atajo.titulo;
-        descEl.textContent = atajo.desc;
-        comboEl.innerHTML = "Combinación: " + atajo.etiquetas.map((t) => `<kbd>${t}</kbd>`).join(" + ");
-        consignaEl.textContent = atajo.consigna;
-
-        feedbackEl.classList.remove("is-success");
-        feedbackEl.textContent = "Probá el atajo dentro del recuadro de arriba para comprobar cómo responde.";
-
-        iluminarTeclasObjetivo(atajo.teclas);
-
-        if (atajo.tipo === "ctrl-backspace") {
-          areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="San Miguel de Tucumán, noviembre de 2026 sobrante">`;
-          const inp = document.getElementById("sb-input");
-          inp.addEventListener("input", () => {
-            if (!inp.value.includes("sobrante")) {
-              marcarDominado(atajo.id, "Borraste la palabra entera sin soltar el teclado.");
-            }
-          });
-        } else if (atajo.tipo === "shift-tab") {
-          areaEl.innerHTML = `
+      } else if (atajo.tipo === "shift-tab") {
+        areaEl.innerHTML = `
             <div class="sandbox-dual-grid">
               <div class="sandbox-field">
                 <label for="sb-caratula">1. Carátula del expediente</label>
@@ -331,202 +329,199 @@
               </div>
             </div>
           `;
-          const fojas = document.getElementById("sb-fojas");
-          const caratula = document.getElementById("sb-caratula");
-          fojas.focus();
-          fojas.addEventListener("keydown", (e) => {
-            if (e.shiftKey && e.key === "Tab") {
-              e.preventDefault();
-              caratula.focus();
-              marcarDominado(atajo.id, "Retrocediste directo al campo Carátula.");
-            }
-          });
-        } else if (atajo.tipo === "ctrl-arrows") {
-          areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="Autos y vistos: para resolver el pedido de embargo preventivo.">`;
-          const inp = document.getElementById("sb-input");
-          inp.focus();
-          inp.addEventListener("keydown", (e) => {
-            if (e.ctrlKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
-              marcarDominado(atajo.id, "Saltaste por palabras completas dentro del texto.");
-            }
-          });
-        } else if (atajo.tipo === "shift-arrows") {
-          areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="NOTIFÍQUESE personalmente o por cédula en el domicilio constituido.">`;
-          const inp = document.getElementById("sb-input");
-          inp.focus();
-          inp.setSelectionRange(0, 0);
-          inp.addEventListener("keyup", (e) => {
-            if (e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight") && inp.selectionEnd > inp.selectionStart) {
-              marcarDominado(atajo.id, "Seleccionaste texto con precisión usando solo el teclado.");
-            }
-          });
-        } else if (atajo.tipo === "sae-f2" || atajo.tipo === "sae-f4") {
-          const targetKey = atajo.tipo === "sae-f2" ? "F2" : "F4";
-          areaEl.innerHTML = `
+        const fojas = document.getElementById("sb-fojas");
+        const caratula = document.getElementById("sb-caratula");
+        fojas.focus();
+        fojas.addEventListener("keydown", (e) => {
+          if (e.shiftKey && e.key === "Tab") {
+            e.preventDefault();
+            caratula.focus();
+            marcarDominado(atajo.id, "Retrocediste directo al campo Carátula.");
+          }
+        });
+      } else if (atajo.tipo === "ctrl-arrows") {
+        areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="Autos y vistos: para resolver el pedido de embargo preventivo.">`;
+        const inp = document.getElementById("sb-input");
+        inp.focus();
+        inp.addEventListener("keydown", (e) => {
+          if (e.ctrlKey && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+            marcarDominado(atajo.id, "Saltaste por palabras completas dentro del texto.");
+          }
+        });
+      } else if (atajo.tipo === "shift-arrows") {
+        areaEl.innerHTML = `<input type="text" id="sb-input" class="sandbox-input" value="NOTIFÍQUESE personalmente o por cédula en el domicilio constituido.">`;
+        const inp = document.getElementById("sb-input");
+        inp.focus();
+        inp.setSelectionRange(0, 0);
+        inp.addEventListener("keyup", (e) => {
+          if (e.shiftKey && (e.key === "ArrowLeft" || e.key === "ArrowRight") && inp.selectionEnd > inp.selectionStart) {
+            marcarDominado(atajo.id, "Seleccionaste texto con precisión usando solo el teclado.");
+          }
+        });
+      } else if (atajo.tipo === "sae-f2" || atajo.tipo === "sae-f4") {
+        const targetKey = atajo.tipo === "sae-f2" ? "F2" : "F4";
+        areaEl.innerHTML = `
             <div class="sae-sim-bar" tabindex="0" id="sb-sae-bar">
               <button type="button" class="sae-sim-btn" data-sim="F2">[F2] Nueva Actuación</button>
               <button type="button" class="sae-sim-btn" data-sim="F4">[F4] Modificar</button>
               <span style="font-size: 0.82rem; color: #cbd5e1;">Decreto seleccionado · Estado: Para firmar</span>
             </div>
           `;
-          const bar = document.getElementById("sb-sae-bar");
-          bar.focus();
-          const activar = () => {
-            const msg = targetKey === "F2"
-              ? "F2 activó la ventana de Nueva Actuación en el SAE."
-              : "F4 habilitó la edición rápida de la actuación.";
-            marcarDominado(atajo.id, msg);
-          };
-          bar.addEventListener("keydown", (e) => {
-            if (e.key === targetKey) {
-              e.preventDefault();
-              activar();
-            }
-          });
-          bar.querySelector(`[data-sim="${targetKey}"]`).addEventListener("click", activar);
-        }
-      }
-
-      // Iluminar teclas físicas en tiempo real al presionarlas
-      document.addEventListener("keydown", (e) => {
-        const keyEl = document.querySelector(`.kb-key[data-key="${e.key}"]`);
-        if (keyEl) {
-          keyEl.classList.add("is-pressed");
-          setTimeout(() => keyEl.classList.remove("is-pressed"), 180);
-        }
-      });
-
-      // Filtros de categoría
-      document.querySelectorAll("#shortcut-filters .filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          categoriaActual = pill.dataset.cat;
-          document.querySelectorAll("#shortcut-filters .filter-pill").forEach((p) =>
-            p.classList.toggle("active", p === pill)
-          );
-          const disponibles = categoriaActual === "todos"
-            ? ATAJOS
-            : ATAJOS.filter((a) => a.cat === categoriaActual);
-          if (disponibles.length > 0 && !disponibles.some((a) => a.id === atajoActivoId)) {
-            atajoActivoId = disponibles[0].id;
+        const bar = document.getElementById("sb-sae-bar");
+        bar.focus();
+        const activar = () => {
+          const msg = targetKey === "F2"
+            ? "F2 activó la ventana de Nueva Actuación en el SAE."
+            : "F4 habilitó la edición rápida de la actuación.";
+          marcarDominado(atajo.id, msg);
+        };
+        bar.addEventListener("keydown", (e) => {
+          if (e.key === targetKey) {
+            e.preventDefault();
+            activar();
           }
-          cargarEscenario();
         });
-      });
+        bar.querySelector(`[data-sim="${targetKey}"]`).addEventListener("click", activar);
+      }
+    }
 
-      document.getElementById("btn-reset-sandbox").addEventListener("click", cargarEscenario);
-      document.getElementById("btn-next-shortcut").addEventListener("click", () => {
-        const idx = ATAJOS.findIndex((a) => a.id === atajoActivoId);
-        atajoActivoId = ATAJOS[(idx + 1) % ATAJOS.length].id;
-        categoriaActual = "todos";
+    // Iluminar teclas físicas en tiempo real al presionarlas
+    document.addEventListener("keydown", (e) => {
+      const keyEl = document.querySelector(`.kb-key[data-key="${e.key}"]`);
+      if (keyEl) {
+        keyEl.classList.add("is-pressed");
+        setTimeout(() => keyEl.classList.remove("is-pressed"), 180);
+      }
+    });
+
+    // Filtros de categoría
+    document.querySelectorAll("#shortcut-filters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        categoriaActual = pill.dataset.cat;
         document.querySelectorAll("#shortcut-filters .filter-pill").forEach((p) =>
-          p.classList.toggle("active", p.dataset.cat === "todos")
+          p.classList.toggle("active", p === pill)
         );
+        const disponibles = categoriaActual === "todos"
+          ? ATAJOS
+          : ATAJOS.filter((a) => a.cat === categoriaActual);
+        if (disponibles.length > 0 && !disponibles.some((a) => a.id === atajoActivoId)) {
+          atajoActivoId = disponibles[0].id;
+        }
         cargarEscenario();
       });
+    });
 
+    document.getElementById("btn-reset-sandbox").addEventListener("click", cargarEscenario);
+    document.getElementById("btn-next-shortcut").addEventListener("click", () => {
+      const idx = ATAJOS.findIndex((a) => a.id === atajoActivoId);
+      atajoActivoId = ATAJOS[(idx + 1) % ATAJOS.length].id;
+      categoriaActual = "todos";
+      document.querySelectorAll("#shortcut-filters .filter-pill").forEach((p) =>
+        p.classList.toggle("active", p.dataset.cat === "todos")
+      );
       cargarEscenario();
+    });
 
-      /* ==================================================
-         2. PRÁCTICA RÁPIDA DE ESCRITURA JUDICIAL
-      ================================================== */
-      const FRAGMENTOS = [
-        "San Miguel de Tucumán, noviembre de 2026. Téngase presente lo manifestado y agréguese la constancia adjunta a sus antecedentes.",
-        "Proveyendo la presentación que antecede: líbrese oficio al organismo oficiado haciéndose constar las facultades de ley.",
-        "Notifíquese personalmente o por cédula en el domicilio digital constituido dentro del plazo de cinco días hábiles."
-      ];
+    cargarEscenario();
 
-      let fragIndex = 0;
-      let inicioTiempo = null;
+    /* ==================================================
+       2. PRÁCTICA RÁPIDA DE ESCRITURA JUDICIAL
+    ================================================== */
+    const FRAGMENTOS = [
+      "San Miguel de Tucumán, noviembre de 2026. Téngase presente lo manifestado y agréguese la constancia adjunta a sus antecedentes.",
+      "Proveyendo la presentación que antecede: líbrese oficio al organismo oficiado haciéndose constar las facultades de ley.",
+      "Notifíquese personalmente o por cédula en el domicilio digital constituido dentro del plazo de cinco días hábiles."
+    ];
 
-      const promptEl = document.getElementById("typing-prompt");
-      const typingInput = document.getElementById("typing-input");
-      const wpmEl = document.getElementById("typing-wpm");
-      const accEl = document.getElementById("typing-acc");
+    let fragIndex = 0;
+    let inicioTiempo = null;
 
-      function renderTyping() {
-        const objetivo = FRAGMENTOS[fragIndex];
-        const escrito = typingInput.value;
+    const promptEl = document.getElementById("typing-prompt");
+    const typingInput = document.getElementById("typing-input");
+    const wpmEl = document.getElementById("typing-wpm");
+    const accEl = document.getElementById("typing-acc");
 
-        let html = "";
-        let correctos = 0;
+    function renderTyping() {
+      const objetivo = FRAGMENTOS[fragIndex];
+      const escrito = typingInput.value;
 
-        for (let i = 0; i < objetivo.length; i++) {
-          const ch = objetivo[i];
-          if (i < escrito.length) {
-            if (escrito[i] === ch) {
-              correctos++;
-              html += `<span class="char-ok">${ch}</span>`;
-            } else {
-              html += `<span class="char-err">${ch}</span>`;
-            }
-          } else if (i === escrito.length) {
-            html += `<span class="char-next">${ch}</span>`;
+      let html = "";
+      let correctos = 0;
+
+      for (let i = 0; i < objetivo.length; i++) {
+        const ch = objetivo[i];
+        if (i < escrito.length) {
+          if (escrito[i] === ch) {
+            correctos++;
+            html += `<span class="char-ok">${ch}</span>`;
           } else {
-            html += ch;
+            html += `<span class="char-err">${ch}</span>`;
           }
+        } else if (i === escrito.length) {
+          html += `<span class="char-next">${ch}</span>`;
+        } else {
+          html += ch;
         }
-
-        promptEl.innerHTML = html;
-
-        if (escrito.length === 0) {
-          wpmEl.textContent = "0";
-          accEl.textContent = "100";
-          return;
-        }
-
-        const precision = Math.round((correctos / escrito.length) * 100);
-        accEl.textContent = precision;
-
-        const minutos = (Date.now() - inicioTiempo) / 60000;
-        const palabras = correctoPalabras(escrito);
-        const ppm = minutos > 0.02 ? Math.round(palabras / minutos) : 0;
-        wpmEl.textContent = ppm;
       }
 
-      function correctoPalabras(txt) {
-        return txt.trim().length / 5;
+      promptEl.innerHTML = html;
+
+      if (escrito.length === 0) {
+        wpmEl.textContent = "0";
+        accEl.textContent = "100";
+        return;
       }
 
-      function reiniciarTyping() {
-        typingInput.value = "";
-        inicioTiempo = null;
-        renderTyping();
-      }
+      const precision = Math.round((correctos / escrito.length) * 100);
+      accEl.textContent = precision;
 
-      typingInput.addEventListener("input", () => {
-        if (!inicioTiempo) inicioTiempo = Date.now();
-        renderTyping();
-      });
+      const minutos = (Date.now() - inicioTiempo) / 60000;
+      const palabras = correctoPalabras(escrito);
+      const ppm = minutos > 0.02 ? Math.round(palabras / minutos) : 0;
+      wpmEl.textContent = ppm;
+    }
 
-      document.getElementById("btn-typing-reset").addEventListener("click", () => {
-        reiniciarTyping();
-        typingInput.focus();
-      });
+    function correctoPalabras(txt) {
+      return txt.trim().length / 5;
+    }
 
-      document.getElementById("btn-typing-next").addEventListener("click", () => {
-        fragIndex = (fragIndex + 1) % FRAGMENTOS.length;
-        reiniciarTyping();
-        typingInput.focus();
-      });
-
+    function reiniciarTyping() {
+      typingInput.value = "";
+      inicioTiempo = null;
       renderTyping();
+    }
 
-      /* ==================================================
-         3. TUTORIALES DINÁMICOS DEL ÁREA PRODUCTIVIDAD
-      ================================================== */
-      const prodGrid = document.getElementById("prod-tutorial-grid");
-      const tutorialesProd = Object.entries(TUTORIALES).filter(([, item]) => {
-        const esArea = (item.area || "").toLowerCase() === "productividad";
-        const tieneTag = Array.isArray(item.tags) && item.tags.includes("productividad");
-        return esArea || tieneTag;
-      });
+    typingInput.addEventListener("input", () => {
+      if (!inicioTiempo) inicioTiempo = Date.now();
+      renderTyping();
+    });
 
-      prodGrid.innerHTML = tutorialesProd.map(([id, item]) => `
+    document.getElementById("btn-typing-reset").addEventListener("click", () => {
+      reiniciarTyping();
+      typingInput.focus();
+    });
+
+    document.getElementById("btn-typing-next").addEventListener("click", () => {
+      fragIndex = (fragIndex + 1) % FRAGMENTOS.length;
+      reiniciarTyping();
+      typingInput.focus();
+    });
+
+    renderTyping();
+
+    /* ==================================================
+       3. TUTORIALES DINÁMICOS DEL ÁREA PRODUCTIVIDAD
+    ================================================== */
+    const prodGrid = document.getElementById("prod-tutorial-grid");
+    const catalogo = typeof TUTORIALES !== "undefined" ? TUTORIALES : {};
+    const tutorialesProd = Object.entries(catalogo).filter(([, item]) => {
+      const esArea = (item.area || "").toLowerCase() === "productividad";
+      const tieneTag = Array.isArray(item.tags) && item.tags.includes("productividad");
+      return esArea || tieneTag;
+    });
+
+    prodGrid.innerHTML = tutorialesProd.map(([id, item]) => `
         <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
-          <div class="thumb">
-  ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
-</div>
-          <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
           <div class="thumb">
             ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
           </div>
@@ -534,10 +529,9 @@
             <p>${item.descripcion}</p>
           </div>
         </a>
-        </a>
       `).join("");
-    });
-  </script>
+  });
+</script>
 </body>
 
 </html>

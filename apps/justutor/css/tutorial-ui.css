@@ -1220,3 +1220,73 @@ body {
   object-fit: contain;
   display: block;
 }
+/* ==========================================================================
+   JUSTUTOR — IDENTIDAD DE COLOR POR SECCIÓN / ÁREA
+   ========================================================================== */
+
+body[data-jt-area="sae"],
+.jt-nav a[data-area="sae"] {
+  --jt-area-accent: #38bdf8;
+  /* Celeste: SAE */
+}
+
+body[data-jt-area="productividad"],
+.jt-nav a[data-area="productividad"] {
+  --jt-area-accent: #f59e0b;
+  /* Ámbar: Productividad */
+}
+
+body[data-jt-area="poder-judicial"],
+.jt-nav a[data-area="poder-judicial"] {
+  --jt-area-accent: #10b981;
+  /* Esmeralda: Poder Judicial */
+}
+
+body[data-jt-area="inclusion"],
+.jt-nav a[data-area="inclusion"] {
+  --jt-area-accent: #a78bfa;
+  /* Violeta: Inclusión */
+}
+
+body[data-jt-area] .video-card {
+  border-top: 3px solid var(--jt-area-accent);
+}
+
+body[data-jt-area] #tut-area {
+  border-color: var(--jt-area-accent);
+  color: var(--jt-area-accent);
+}
+
+.jt-nav a[data-area].active {
+  border-bottom: 2px solid var(--jt-area-accent, currentColor);
+  color: var(--jt-area-accent, currentColor);
+}
+body[data-jt-area="sae"] {
+  --jt-area-accent: #38bdf8;
+}
+
+body[data-jt-area="productividad"] {
+  --jt-area-accent: #f59e0b;
+}
+
+body[data-jt-area="poder-judicial"] {
+  --jt-area-accent: #10b981;
+}
+
+body[data-jt-area="inclusion"] {
+  --jt-area-accent: #a78bfa;
+}
+
+body[data-jt-area] .video-card {
+  border-top: 3px solid var(--jt-area-accent) !important;
+}
+
+body[data-jt-area] #tut-area {
+  border-color: var(--jt-area-accent) !important;
+  color: var(--jt-area-accent) !important;
+}
+
+body[data-jt-area] .jt-nav a[data-area].active {
+  border-bottom: 2px solid var(--jt-area-accent) !important;
+  color: var(--jt-area-accent) !important;
+}

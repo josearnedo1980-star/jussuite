@@ -649,3 +649,160 @@ header.hero {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.45), rgba(96, 165, 250, 0.35), transparent);
 }
+/* ==========================================================================
+   JUSFISCAL — IDENTIDAD DE COLOR POR FUERO EN PANTALLAS DE LIQUIDACIÓN
+   ========================================================================== */
+
+body.jf-theme-apremios {
+  --jp-primary: #d97706;
+  --jp-primary-light: #fbbf24;
+  --jp-accent: #f59e0b;
+  /* Ámbar: Cobros y Apremios */
+}
+
+body.jf-theme-documentos {
+  --jp-primary: #0284c7;
+  --jp-primary-light: #7dd3fc;
+  --jp-accent: #38bdf8;
+  /* Celeste: Documentos y Locaciones */
+}
+
+body.jf-theme-trabajo {
+  --jp-primary: #059669;
+  --jp-primary-light: #34d399;
+  --jp-accent: #10b981;
+  /* Esmeralda: Trabajo */
+}
+
+body[class*="jf-theme-"] .jf-header {
+  border-bottom: 3px solid var(--jp-accent);
+}
+
+body[class*="jf-theme-"] .accordion-item.open {
+  border-color: var(--jp-accent) !important;
+}
+
+body[class*="jf-theme-"] .accordion-num,
+body[class*="jf-theme-"] .btn-primary-jf,
+body[class*="jf-theme-"] .resumen-card.total,
+body[class*="jf-theme-"] .sae-summary .summary-row.total {
+  background: linear-gradient(135deg, var(--jp-primary), var(--jp-primary-light)) !important;
+  color: #ffffff !important;
+}
+
+body[class*="jf-theme-"] .accordion-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--jp-primary-light) !important;
+  border: 1px solid var(--jp-accent) !important;
+}
+
+body[class*="jf-theme-"] .sae-card h3,
+body[class*="jf-theme-"] .part-box h4 {
+  color: var(--jp-primary-light) !important;
+}
+/* ==========================================================================
+   COLOR DISTINTIVO POR FUERO EN TARJETAS DE LIQUIDADORES (PORTADA)
+   ========================================================================== */
+
+.modules .module-card[href*="modulos/apremios"] {
+  --jf-card-accent: #f59e0b;
+  /* Ámbar */
+}
+
+.modules .module-card[href*="modulos/trabajo"] {
+  --jf-card-accent: #10b981;
+  /* Esmeralda */
+}
+
+.modules .module-card[href*="modulos/documentos"] {
+  --jf-card-accent: #38bdf8;
+  /* Celeste */
+}
+
+.modules .module-card[href*="modulos/"] {
+  border-top: 3px solid var(--jf-card-accent);
+}
+
+.modules .module-card[href*="modulos/"]:hover {
+  border-color: var(--jf-card-accent);
+}
+
+.modules .module-card[href*="modulos/"] .module-icon {
+  border-color: var(--jf-card-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.modules .module-card[href*="modulos/"] .module-link {
+  color: var(--jf-card-accent);
+}
+/* ==========================================================================
+   COLOR DISTINTIVO POR FUERO EN TARJETAS DE LIQUIDADORES (PORTADA)
+   ========================================================================== */
+
+.modules .module-card[href*="modulos/apremios"] {
+  --jf-card-accent: #f59e0b;
+  /* Ámbar: Cobros y Apremios */
+}
+
+.modules .module-card[href*="modulos/trabajo"] {
+  --jf-card-accent: #10b981;
+  /* Esmeralda: Trabajo */
+}
+
+.modules .module-card[href*="modulos/documentos"] {
+  --jf-card-accent: #38bdf8;
+  /* Celeste: Documentos y Locaciones */
+}
+
+.modules .module-card[href*="modulos/"] {
+  border-top: 3px solid var(--jf-card-accent) !important;
+}
+
+.modules .module-card[href*="modulos/"]:hover {
+  border-color: var(--jf-card-accent) !important;
+}
+
+.modules .module-card[href*="modulos/"] .module-icon {
+  border-color: var(--jf-card-accent) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.modules .module-card[href*="modulos/"] .module-link {
+  color: var(--jf-card-accent) !important;
+}
+/* Colores distintivos para los módulos dentro de #liquidadores en el index de JusFiscal */
+#liquidadores a.module-card[href*="modulos/apremios"] {
+  border-top: 3px solid #f59e0b !important;
+}
+
+#liquidadores a.module-card[href*="modulos/apremios"] .module-icon {
+  border-color: #f59e0b !important;
+}
+
+#liquidadores a.module-card[href*="modulos/apremios"] .module-link {
+  color: #f59e0b !important;
+}
+
+#liquidadores a.module-card[href*="modulos/trabajo"] {
+  border-top: 3px solid #10b981 !important;
+}
+
+#liquidadores a.module-card[href*="modulos/trabajo"] .module-icon {
+  border-color: #10b981 !important;
+}
+
+#liquidadores a.module-card[href*="modulos/trabajo"] .module-link {
+  color: #10b981 !important;
+}
+
+#liquidadores a.module-card[href*="modulos/documentos"] {
+  border-top: 3px solid #38bdf8 !important;
+}
+
+#liquidadores a.module-card[href*="modulos/documentos"] .module-icon {
+  border-color: #38bdf8 !important;
+}
+
+#liquidadores a.module-card[href*="modulos/documentos"] .module-link {
+  color: #38bdf8 !important;
+}

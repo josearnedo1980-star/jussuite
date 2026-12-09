@@ -1118,3 +1118,64 @@ main.container {
     grid-template-columns: 1fr;
   }
 }
+/* ==========================================================================
+   JUSFISCAL — COLOR DISTINTIVO POR MÓDULO (APREMIOS, TRABAJO Y DOCUMENTOS)
+   ========================================================================== */
+
+/* Cobros y Apremios -> Ámbar */
+a[href*="modulos/apremios"],
+#panel-apremios,
+[data-tab="apremios"],
+.jf-modulo-apremios {
+  --jf-accent: #f59e0b;
+}
+
+/* Trabajo -> Esmeralda */
+a[href*="modulos/trabajo"],
+#panel-trabajo,
+[data-tab="trabajo"],
+.jf-modulo-trabajo {
+  --jf-accent: #10b981;
+}
+
+/* Documentos y Locaciones -> Celeste */
+a[href*="modulos/documentos"],
+#panel-documentos,
+[data-tab="documentos"],
+.jf-modulo-documentos {
+  --jf-accent: #38bdf8;
+}
+
+/* Resalte en tarjetas de módulos en portada y liquidar.html */
+.module-card[href*="modulos/"] {
+  border-top: 3px solid var(--jf-accent, rgba(96, 165, 250, 0.35));
+}
+
+.module-card[href*="modulos/"]:hover {
+  border-color: var(--jf-accent, rgba(96, 165, 250, 0.65));
+  box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--jf-accent, #38bdf8) 38%, transparent);
+}
+
+.module-card[href*="modulos/"] .card-icon,
+.module-card[href*="modulos/"] .module-icon {
+  color: var(--jf-accent, #38bdf8);
+  border-color: color-mix(in srgb, var(--jf-accent, #38bdf8) 45%, transparent);
+}
+
+.module-card[href*="modulos/"] .module-link {
+  color: var(--jf-accent, #38bdf8);
+}
+
+/* Resalte en pestañas o vistas internas si se usan */
+.jf-nav-item.active,
+[data-tab].active,
+[aria-selected="true"] {
+  border-left: 3px solid var(--jf-accent, currentColor);
+}
+
+.jf-panel .jk-eyebrow,
+.jf-panel h1,
+.jf-panel h2,
+.jf-eyebrow {
+  color: var(--jf-accent, inherit);
+}

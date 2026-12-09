@@ -228,6 +228,7 @@
       document.querySelectorAll(".jt-nav a[data-area]").forEach((link) => {
         link.classList.toggle("active", link.dataset.area === areaInfo.navKey);
       });
+      document.body.dataset.jtArea = areaInfo.navKey;
 
       // Portada inicial + botón Play
       const startScreen = document.getElementById("jt-start-screen");

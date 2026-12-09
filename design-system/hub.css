@@ -319,8 +319,8 @@
 
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .product-card {
@@ -347,7 +347,7 @@
 .card-content {
   position: relative;
   z-index: 10;
-  padding: 40px;
+  padding: 36px 32px;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -355,15 +355,15 @@
 
 .card-content h3 {
   color: var(--jus-text);
-  font-size: 1.9rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .card-content p {
   color: var(--jus-text-secondary);
-  line-height: 1.75;
-  margin-bottom: 32px;
+  line-height: 1.7;
+  margin-bottom: 28px;
   flex: 1;
 }
 
@@ -427,7 +427,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
   border-radius: var(--jus-radius-lg);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -440,10 +440,18 @@
 }
 
 .product-logo {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   display: block;
+}
+
+.product-card.juskit .product-logo {
+  transform: scale(1.16);
+}
+
+.product-card.juskit:hover .product-logo {
+  transform: scale(1.22);
 }
 
 .product-card:hover .product-logo-wrapper {
@@ -488,9 +496,32 @@
   box-shadow: 0 0 30px rgba(139, 92, 246, 0.35), 0 20px 40px rgba(0, 0, 0, 0.35);
 }
 
+.juskit {
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.12);
+}
+
+.juskit .card-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.45), transparent 70%);
+}
+
+.juskit:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.16), 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.juskit:hover .product-logo-wrapper {
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.35), 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
 /* --------------------------------------------------------------------------
    RESPONSIVE
    -------------------------------------------------------------------------- */
+@media (max-width: 1280px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1100px) {
   .hero-container {
     grid-template-columns: 1fr;
@@ -515,12 +546,6 @@
   .floating-documents {
     transform: perspective(1150px) rotateY(-14deg) rotateX(4deg) scale(0.86);
   }
-
-  .cards-grid {
-    grid-template-columns: 1fr;
-    max-width: 540px;
-    margin: 0 auto;
-  }
 }
 
 @media (max-width: 768px) {
@@ -532,6 +557,15 @@
     transform: perspective(1150px) rotateY(-10deg) rotateX(3deg) scale(0.72);
   }
 }
+
+@media (max-width: 640px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+}
+
 /* Destello viajero lento sobre el haz de luz */
 .hero-beam-pulse {
   stroke-dasharray: 14 86;
@@ -559,6 +593,7 @@
     opacity: 0;
   }
 }
+
 /* --------------------------------------------------------------------------
    SECCIONES INFORMATIVAS DEL HUB (#tecnologia, #documentacion, #contacto)
    -------------------------------------------------------------------------- */
@@ -795,6 +830,7 @@
     padding: 32px 26px;
   }
 }
+
 /* === INICIO: ENTRADA SUTIL HERO (Borrar este bloque para volver atrás) === */
 @keyframes jusFadeUp {
   from {

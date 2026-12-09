@@ -2,13 +2,13 @@ const TUTORIALES = {
   "crear-cedula": {
     area: "SAE",
     nivel: "Nivel Inicial",
-    duracion: "5 min",
+    duracion: "2:20",
     titulo: "Crear Cédulas en SAE",
     descripcion: "Procedimiento completo paso a paso para generar y emitir una cédula desde el expediente en el sistema SAE.",
     tags: ["cedula", "cedulas", "notificacion", "notificaciones", "sae", "expediente"],
     imagen: "img/crear-cedula.jpg",
     video: "https://drive.google.com/file/d/1t0dCYY9B1xgsh_gwzdiCuiq1YqTA-olY/preview",
-    pdf: "assets/pdf/guia-crear-cedula.pdf",
+    pdf: "",
     pasos: [
       { tiempo: 0, texto: "Ingresar al expediente correspondiente." },
       { tiempo: 14, texto: "Seleccionar la opción de generación de cédulas." },
@@ -42,13 +42,13 @@ const TUTORIALES = {
   "crear-oficio": {
     area: "SAE",
     nivel: "Nivel Inicial",
-    duracion: "5 min",
+    duracion: "01:08",
     titulo: "Crear Oficios en SAE",
     descripcion: "Generación, control y emisión de oficios judiciales utilizando las plantillas y circuitos del sistema SAE.",
     tags: ["oficio", "oficios", "comunicacion", "bus federal", "sae", "modelos"],
     imagen: "img/crear-oficio.jpg",
-    video: "videos/crear-oficio.mp4",
-    pdf: "assets/pdf/guia-crear-oficio.pdf",
+    video: "https://drive.google.com/file/d/1Lqhb93tCHwYcj5cOpsXk0quhch1V7KiF/preview",
+    pdf: "",
     pasos: [
       { tiempo: 0, texto: "Ingresar al expediente correspondiente." },
       { tiempo: 12, texto: "Seleccionar la opción de generación de oficios." },
@@ -77,12 +77,12 @@ const TUTORIALES = {
   "atajos-sae": {
     area: "Productividad",
     nivel: "Nivel Inicial",
-    duracion: "3 min",
+    duracion: "00:17",
     titulo: "5 atajos indispensables en SAE",
     descripcion: "Combinaciones rápidas de teclado y trucos prácticos para agilizar la carga diaria sin depender tanto del mouse.",
     tags: ["atajos", "atajos sae", "teclado", "productividad", "rapido", "trucos"],
     imagen: "img/atajos-sae.jpg",
-    video: "videos/atajos-sae.mp4",
+    video: "https://drive.google.com/file/d/1hLW_QOM5dgZqho3QnQ5ZrLMnefbD1yt6/preview",
     pdf: null,
     pasos: [
       { tiempo: 0, texto: "Borrar palabras completas con Ctrl + Retroceso." },
@@ -116,12 +116,12 @@ const TUTORIALES = {
   "ventanas-sae": {
     area: "SAE",
     nivel: "Nivel Inicial",
-    duracion: "2 min",
+    duracion: "06:03",
     titulo: "Recorrido por las ventanas del SAE",
     descripcion: "Qué función cumple cada panel y barra de herramientas al ingresar al sistema.",
     tags: ["ventanas", "interfaz", "basico", "sae", "pantalla", "inicio"],
     imagen: "img/ventanas-sae.jpg",
-    video: "videos/sae_ventanas.mp4",
+    video: "https://drive.google.com/file/d/1ZQ8JsMHrw5CULYU9CcTXA4tW8gY3_bDT/preview",
     pdf: null,
     pasos: [
       "Identificar el panel izquierdo de búsqueda y filtros.",
@@ -134,12 +134,12 @@ const TUTORIALES = {
   "organizacion-poder-judicial": {
     area: "Poder Judicial",
     nivel: "General · Ingresantes",
-    duracion: "2 min",
+    duracion: "06:19",
     titulo: "Así se organiza la Justicia en Tucumán",
     descripcion: "Mapa institucional del Poder Judicial: gobierno de la Corte Suprema, autonomía de los Ministerios Públicos, fueros, Centros Judiciales y acceso.",
     tags: ["poder judicial", "corte suprema", "superintendencia", "fueros", "centros judiciales", "capital", "concepcion", "monteros", "este", "ministerio publico", "acceso"],
     imagen: "img/pj-organizacion.jpg",
-    video: "videos/pjt_organizacion.mp4",
+    video: "https://drive.google.com/file/d/1NcSUjZixnsH6owvGh-oHB9_4ceuJWHJL/preview",
     pdf: null,
     pasos: [
       { tiempo: 0, texto: "Ubicación institucional: uno de los tres poderes del Estado provincial." },
@@ -161,12 +161,12 @@ const TUTORIALES = {
   "derechos-obligaciones": {
     area: "Poder Judicial",
     nivel: "Ingresantes",
-    duracion: "2 min",
+    duracion: "08:32",
     titulo: "Derechos y Obligaciones en el Despacho",
     descripcion: "Reglas esenciales de jornada, avisos de inasistencia, incompatibilidades, estabilidad y licencias (Ley Orgánica N.° 6.238 y Acordada N.° 234/91).",
     tags: ["derechos", "obligaciones", "licencias", "horario", "jornada", "inasistencia", "feria", "ingresantes", "acordada 234", "ley organica"],
     imagen: "img/pj-derechos.jpg",
-    video: "videos/pjt_derechos_obligaciones.mp4",
+    video: "https://drive.google.com/file/d/1SjexgfYN9jssmemrIp_GrL5ssO5qTeFs/preview",
     pdf: null,
     pasos: [
       { tiempo: 15, texto: "Jornada laboral mínima de 6 horas diarias y aviso de inasistencia en las 2 primeras horas hábiles." },
@@ -188,12 +188,12 @@ const TUTORIALES = {
   "capacitacion-ascensos": {
     area: "Poder Judicial",
     nivel: "Ingresantes",
-    duracion: "2 min",
+    duracion: "05:31",
     titulo: "Carrera Judicial, Capacitación y Ascensos",
     descripcion: "Cómo se construyen los 100 puntos del Orden de Mérito en SIGRH (Acordada N.° 917/2013) y qué requisitos exige cada promoción.",
     tags: ["ascensos", "capacitacion", "orden de merito", "sigrh", "puntaje", "cursos", "prosecretario", "acordada 917", "ingresantes"],
     imagen: "img/pj-ascensos.jpg",
-    video: "videos/pjt_ascensos.mp4",
+    video: "https://drive.google.com/file/d/1rMkSYEMvOW1i8WQrM2r1GG55eEFqaQ86/preview",
     pdf: null,
     pasos: [
       { tiempo: 0, texto: "Sistema objetivo de Orden de Mérito en SIGRH por Centro Judicial, fuero y categoría." },
@@ -216,11 +216,11 @@ const TUTORIALES = {
     area: "SAE",
     titulo: "Introducción al SAE: recorrido general por las ventanas",
     nivel: "Inicial",
-    duracion: "05:24",
+    duracion: "05:26",
     descripcion: "Recorrido guiado por las pantallas principales del Sistema de Administración de Expedientes (SAE) para usuarios sin experiencia previa: búsqueda de causas, consulta segura, lectura de escritos en Historia, vista previa de Modelos y control de Partes.",
     imagen: "assets/img/tutorials/sae-introduccion.jpg",
-    video: "assets/videos/sae-introduccion.mp4",
-    pdf: "assets/docs/guia-rapida-sae.pdf",
+    video: "https://drive.google.com/file/d/1CfwPYNZ6xkDI8yYhRfptxHJd_jf3m_Eu/preview",
+    pdf: "",
     pasos: [
       {
         tiempo: 0,

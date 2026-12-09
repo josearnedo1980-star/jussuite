@@ -1327,3 +1327,58 @@ a.jt-video-slide:hover {
   object-fit: contain;
   display: block;
 }
+
+[data-jt-area] .tutorial-card,
+[data-jt-area] .area-card {
+  border-top: 3px solid var(--jt-area-accent);
+}
+
+/* Colores de acento por sección en JusTutor */
+[data-jt-area="sae"],
+.jt-nav a[data-area="sae"] {
+  --jt-area-accent: #38bdf8;
+  /* Celeste: SAE */
+}
+
+[data-jt-area="productividad"],
+.jt-nav a[data-area="productividad"] {
+  --jt-area-accent: #f59e0b;
+  /* Ámbar: Productividad */
+}
+
+[data-jt-area="poder-judicial"],
+.jt-nav a[data-area="poder-judicial"] {
+  --jt-area-accent: #10b981;
+  /* Esmeralda: Poder Judicial */
+}
+
+[data-jt-area="inclusion"],
+.jt-nav a[data-area="inclusion"] {
+  --jt-area-accent: #a78bfa;
+  /* Violeta: Inclusión */
+}
+
+/* Enlace activo en la barra de navegación */
+.jt-nav a[data-area].active {
+  color: var(--jt-area-accent, currentColor) !important;
+  border-bottom: 2px solid var(--jt-area-accent, currentColor) !important;
+}
+
+/* Acentos visuales propios de cada sección */
+[data-jt-area] .section-header,
+[data-jt-area] .page-header,
+[data-jt-area] .area-banner {
+  border-left: 4px solid var(--jt-area-accent);
+}
+
+[data-jt-area] .badge,
+[data-jt-area] .area-badge {
+  border-color: var(--jt-area-accent);
+  color: var(--jt-area-accent);
+}
+
+[data-jt-area] .tutorial-card,
+[data-jt-area] .card,
+[data-jt-area] .section-card {
+  border-top: 3px solid var(--jt-area-accent);
+}

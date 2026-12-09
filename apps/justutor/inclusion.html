@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./css/justutor-pages.css">
 </head>
 
-<body>
+<body data-jt-area="inclusion">
 
   <header class="jt-topbar">
     <div class="jt-topbar-inner">
@@ -283,8 +283,10 @@
       // 3. Cápsulas dinámicas desde tutoriales-data.js
       const incSection = document.getElementById("inc-videos-section");
       const incGrid = document.getElementById("inc-tutorial-grid");
-      const tutorialesInc = Object.entries(TUTORIALES).filter(([, item]) => {
-        const esArea = (item.area || "").toLowerCase() === "inclusión" || (item.area || "").toLowerCase() === "inclusion";
+      const catalogo = typeof TUTORIALES !== "undefined" ? TUTORIALES : {};
+      const tutorialesInc = Object.entries(catalogo).filter(([, item]) => {
+        const area = (item.area || "").toLowerCase();
+        const esArea = area === "inclusión" || area === "inclusion";
         const tieneTag = Array.isArray(item.tags) && (item.tags.includes("inclusion") || item.tags.includes("lsa"));
         return esArea || tieneTag;
       });
@@ -293,20 +295,15 @@
         incSection.style.display = "none";
       } else {
         incGrid.innerHTML = tutorialesInc.map(([id, item]) => `
-          <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
-            <div class="thumb">
-  ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
-</div>
             <a href="./tutoriales/tutorial.html?id=${id}" class="tutorial-card">
-          <div class="thumb">
-            ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
-          </div>
-          <div class="tutorial-content">
-            <p>${item.descripcion}</p>
-          </div>
-        </a>
-          </a>
-        `).join("");
+              <div class="thumb">
+                ${window.renderTutorialThumb(item, { basePath: "./", showPlay: true, showDuration: true })}
+              </div>
+              <div class="tutorial-content">
+                <p>${item.descripcion}</p>
+              </div>
+            </a>
+          `).join("");
       }
     });
   </script>

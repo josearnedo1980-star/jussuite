@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Normativa · JUSFISCAL</title>
-  <link rel="icon" href="./assets/logos/logo-jusfiscal.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/logos/isotipo-jusfiscal.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../../design-system/tokens.css" />
   <link rel="stylesheet" href="./css/jusfiscal.css" />
   <link rel="stylesheet" href="./css/jusfiscal-premium.css" />
@@ -18,7 +18,7 @@
     <!-- CABECERA INSTITUCIONAL -->
     <header class="jf-header">
       <div class="jf-brand">
-        <img src="./assets/logos/logo-jusfiscal.svg" alt="JUSFISCAL" class="jf-logo" />
+        <img src="../../assets/logos/isotipo-jusfiscal.svg" alt="JUSFISCAL" class="jf-logo" />
         <div class="jf-title-group">
           <span class="jf-app">JUSFISCAL · Poder Judicial de Tucumán</span>
           <h1 class="jf-module">Normativa</h1>
@@ -140,31 +140,34 @@
     </div>
 
     <footer class="jf-footer">
-      <div id="autorFirma" class="jf-footer-author">Desarrollado por José Manuel Arnedo</div>
-      <div>OGA de Cobros y Apremios — Poder Judicial de Tucumán</div>
-      <div class="jf-footer-meta">JUSFISCAL · Versión 1.1 · Registro DNDA RL-2026-112495759-APN-DNDA#MJ</div>
+      <div id="autorFirma" class="jf-footer-author">
+        Autoría: José Manuel Arnedo
+      </div>
+      <div class="jf-footer-meta">
+        JUSFISCAL · Registro DNDA RL-2026-112495759-APN-DNDA#MJ
+      </div>
     </footer>
   </div>
 
   <script>
     const LEYES_DRIVE = {
-      impositiva: {
-        id: '1o3cLu7qmXtF2CD_Zi4GvQT5Zf-Wg8NFE',
-        info: 'Ley Impositiva N° 8467 — Referencia rápida: Tasas de Justicia en Arts. 41 a 47'
-      },
-      ctp: {
-        id: '1tsUL1CT8MXylMw0nasKramGxgHdJfSvl',
-        info: 'Código Tributario Provincial (Ley N° 5121) — Referencia rápida: Tasas de Justicia en Arts. 320 a 335'
-      },
-      cpcct: {
-        id: '1oqYbxG72_Op-BePG3QHKvWo5ub9A0uKC',
-        info: 'Código Procesal Civil y Comercial (Ley N° 9531) — Referencia rápida: BPLSG en Arts. 76 a 86'
-      },
-      cpl: {
-        id: '1439a2iIy9kqdl5JwgeJwuQ_Cj9Eo9UI7',
-        info: 'Código Procesal Laboral (Ley N° 6204) — Referencia rápida: Gratuidad en Art. 13'
-      }
-    };
+        impositiva: {
+          id: '1V-8D2leZBR_QfDjtmZ6koi76uSsW1hGm',
+          info: 'Ley Impositiva N° 8467 — Referencia rápida: Tasas de Justicia en Arts. 41 a 47'
+        },
+        ctp: {
+          id: '13_uNiFiCq8q4AObmcP3eX15iLWUQErrT',
+          info: 'Código Tributario Provincial (Ley N° 5121) — Referencia rápida: Tasas de Justicia en Arts. 320 a 335'
+        },
+        cpcct: {
+          id: '1cr7rZ2LmbIWL1bYLnAXl2dSMde2cI2of',
+          info: 'Código Procesal Civil y Comercial (Ley N° 9531) — Referencia rápida: BPLSG en Arts. 76 a 86'
+        },
+        cpl: {
+          id: '12Sp55-qGBelHGzk3kFYf40KPoFL3OYuC',
+          info: 'Código Procesal Laboral (Ley N° 6204) — Referencia rápida: Gratuidad en Art. 13'
+        }
+      };
 
     function cargarLey(clave, btn) {
       document.querySelectorAll('.law-tab').forEach(t => t.classList.remove('active'));
@@ -173,7 +176,7 @@
       const data = LEYES_DRIVE[clave];
       document.getElementById('leyTitulo').textContent = data.info;
       document.getElementById('visorPdf').src = `https://drive.google.com/file/d/${data.id}/preview`;
-      document.getElementById('btnAbrirDrive').href = `https://drive.google.com/file/d/${data.id}/view`;
+      document.getElementById('btnAbrirDrive').href = `https://drive.google.com/file/d/${data.id}/preview`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    
+    <radialGradient id="jkAmbient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35" />
+      <stop offset="65%" stop-color="#2563eb" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#031328" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="jkBodyGrad" x1="10" y1="16" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
+      <stop offset="50%" stop-color="#2563eb" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.46" />
+    </linearGradient>
+
+    
+    <linearGradient id="jkLidGrad" x1="12" y1="16" x2="52" y2="33" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.18" />
+    </linearGradient>
+
+    
+    <linearGradient id="jkRim" x1="10" y1="12" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#c4b5fd" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <linearGradient id="jkCoreGrad" x1="20" y1="24" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071d3a" />
+      <stop offset="100%" stop-color="#031328" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="32" cy="34" r="28" fill="url(#jkAmbient)" />
+
+  
+  <path d="M23.5 18.5V14.5C23.5 12.29 25.29 10.5 27.5 10.5H36.5C38.71 10.5 40.5 12.29 40.5 14.5V18.5" stroke="url(#jkRim)" stroke-width="2.6" stroke-linecap="round" />
+
+  
+  <rect x="9" y="18.5" width="46" height="35" rx="11" fill="url(#jkBodyGrad)" stroke="url(#jkRim)" stroke-width="2" />
+
+  
+  <path d="M10 28.5C10 23.25 14.25 19 19.5 19H44.5C49.75 19 54 23.25 54 28.5V31H10V28.5Z" fill="url(#jkLidGrad)" />
+
+  
+  <rect x="18.5" y="24" width="27" height="22" rx="6.5" fill="url(#jkCoreGrad)" stroke="url(#jkRim)" stroke-width="1.6" />
+
+  
+  <text x="32" y="39.2" text-anchor="middle" fill="#ffffff" font-family="Inter, &#39;Plus Jakarta Sans&#39;, system-ui, sans-serif" font-size="13.5" font-weight="800" letter-spacing="0.4">JK</text>
+</svg>

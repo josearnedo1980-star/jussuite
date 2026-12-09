@@ -7,7 +7,6 @@
   <title>JUS Suite — Ecosistema Jurídico Digital</title>
   <meta name="description" content="Tecnología para una justicia más eficiente.">
   <link rel="icon" href="./assets/logos/isotipo-jussuite.svg" type="image/svg+xml">
-  
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,10 +33,10 @@
         <a href="./apps/jusfiscal/index.html">JusFiscal</a>
         <a href="./apps/jusprocesal/index.html">JusProcesal</a>
         <a href="./apps/justutor/index.html">JusTutor</a>
+        <a href="./apps/juskit/index.html">JusKit</a>
       </nav>
 
       <a href="#herramientas" class="btn-header">Explorar Suite</a>
-
     </div>
   </header>
 
@@ -70,7 +69,6 @@
       </div>
 
       <div class="hero-visual" aria-hidden="true">
-        <!-- Haz de luz curvo que cruza el Hero -->
         <svg class="hero-beam-svg" viewBox="0 0 1400 380" preserveAspectRatio="none">
           <defs>
             <linearGradient id="jusBeamStroke" x1="0%" y1="50%" x2="100%" y2="40%">
@@ -100,12 +98,12 @@
 
           <path d="M 0,255 C 290,325 510,305 760,215 C 965,142 1180,152 1400,175" fill="none"
             stroke="url(#jusBeamStroke)" stroke-width="2.5" />
-          <!-- Destello viajero sutil sobre el filamento -->
-          <path class="hero-beam-pulse" pathLength="100" d="M 0,255 C 290,325 510,305 760,215 C 965,142 1180,152 1400,175"
-            fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round" />
+
+          <path class="hero-beam-pulse" pathLength="100"
+            d="M 0,255 C 290,325 510,305 760,215 C 965,142 1180,152 1400,175" fill="none" stroke="#e0f2fe"
+            stroke-width="3" stroke-linecap="round" />
         </svg>
 
-        <!-- Pila 3D de expedientes translúcidos -->
         <div class="floating-documents">
           <div class="doc doc-back-blue"></div>
           <div class="doc doc-back-teal"></div>
@@ -140,7 +138,7 @@
           <div class="card-shine"></div>
           <div class="card-content">
             <div class="product-logo-wrapper">
-              <img src="./apps/jusfiscal/assets/logos/logo-jusfiscal.svg" alt="JusFiscal" class="product-logo">
+              <img src="./assets/logos/isotipo-jusfiscal.svg" alt="JusFiscal" class="product-logo">
             </div>
             <h3>JusFiscal</h3>
             <p>
@@ -184,6 +182,23 @@
             <a href="./apps/justutor/index.html">Explorar →</a>
           </div>
         </article>
+
+        <!-- JusKit -->
+        <article class="product-card juskit">
+          <div class="card-glow"></div>
+          <div class="card-shine"></div>
+          <div class="card-content">
+            <div class="product-logo-wrapper">
+              <img src="./assets/logos/isotipo-juskit.svg" alt="JusKit" class="product-logo">
+            </div>
+            <h3>JusKit</h3>
+            <p>
+              Calculadoras de acrecidas, honorarios Ley 6059, plazos CPCCT, período de prueba y buscador de Juzgados de
+              Paz.
+            </p>
+            <a href="./apps/juskit/index.html">Explorar →</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -195,11 +210,12 @@
         <span>ARQUITECTURA Y SEGURIDAD</span>
         <h2>Diseñada para el puesto de trabajo judicial</h2>
         <p>
-          Herramientas livianas, auditables y listas para operar desde cualquier terminal sin depender de instalaciones ni
+          Herramientas livianas, auditables y listas para operar desde cualquier terminal sin depender de instalaciones
+          ni
           permisos especiales.
         </p>
       </div>
-  
+
       <div class="hub-info-grid">
         <article class="hub-info-card">
           <div class="hub-info-icon" aria-hidden="true">
@@ -226,7 +242,7 @@
             complementos externos.
           </p>
         </article>
-  
+
         <article class="hub-info-card">
           <div class="hub-info-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -240,8 +256,9 @@
                   <stop offset="100%" stop-color="#818cf8" />
                 </linearGradient>
               </defs>
-              <path d="M14 3.5L22.5 7v6.8c0 5.5-3.6 9.5-8.5 11.2-4.9-1.7-8.5-5.7-8.5-11.2V7L14 3.5Z" fill="url(#techShieldFill)"
-                stroke="url(#techShieldStroke)" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M14 3.5L22.5 7v6.8c0 5.5-3.6 9.5-8.5 11.2-4.9-1.7-8.5-5.7-8.5-11.2V7L14 3.5Z"
+                fill="url(#techShieldFill)" stroke="url(#techShieldStroke)" stroke-width="1.9"
+                stroke-linejoin="round" />
               <path d="M10.5 14.2L13 16.7L18 11.5" stroke="#f0f9ff" stroke-width="2.1" stroke-linecap="round"
                 stroke-linejoin="round" />
             </svg>
@@ -252,7 +269,7 @@
             Expedientes; el operador valida cada texto antes de pegarlo.
           </p>
         </article>
-  
+
         <article class="hub-info-card">
           <div class="hub-info-icon" aria-hidden="true">
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
@@ -263,8 +280,8 @@
                   <stop offset="100%" stop-color="#a78bfa" />
                 </linearGradient>
               </defs>
-              <path d="M15.8 3.5L7.5 15.2H13.6L12.2 24.5L20.5 12.8H14.4L15.8 3.5Z" fill="url(#techBoltFill)" fill-opacity="0.32"
-                stroke="url(#techBoltFill)" stroke-width="1.9" stroke-linejoin="round" />
+              <path d="M15.8 3.5L7.5 15.2H13.6L12.2 24.5L20.5 12.8H14.4L15.8 3.5Z" fill="url(#techBoltFill)"
+                fill-opacity="0.32" stroke="url(#techBoltFill)" stroke-width="1.9" stroke-linejoin="round" />
             </svg>
           </div>
           <h3>Criterios Unificados</h3>
@@ -276,7 +293,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- DOCUMENTACIÓN -->
   <section class="hub-section" id="documentacion">
     <div class="container">
@@ -287,7 +304,7 @@
           Accedé al digesto normativo vigente, expedientes testigo resueltos y guías prácticas de uso.
         </p>
       </div>
-  
+
       <div class="hub-docs-grid">
         <a href="./apps/jusfiscal/normativa.html" class="hub-doc-card">
           <span class="hub-doc-tag">LEGISLACIÓN</span>
@@ -295,21 +312,21 @@
           <p>Ley Impositiva N° 8467, Código Tributario (Ley N° 5121), CPCCT y Código Procesal Laboral.</p>
           <span class="hub-doc-link">Consultar textos →</span>
         </a>
-  
+
         <a href="./apps/jusfiscal/casos.html" class="hub-doc-card">
           <span class="hub-doc-tag">PRÁCTICA</span>
           <h3>Casos Testigo Resueltos</h3>
           <p>Modelos de planillas fiscales y decretos SAE comentados por fuero y supuesto procesal.</p>
           <span class="hub-doc-link">Ver casos →</span>
         </a>
-  
+
         <a href="./apps/justutor/index.html" class="hub-doc-card">
           <span class="hub-doc-tag">CAPACITACIÓN</span>
           <h3>Guías y Tutoriales SAE</h3>
           <p>Cápsulas breves, gimnasio de atajos de teclado y recorridos para ingresantes.</p>
           <span class="hub-doc-link">Abrir JusTutor →</span>
         </a>
-  
+
         <a href="./apps/jusfiscal/acerca.html" class="hub-doc-card">
           <span class="hub-doc-tag">INSTITUCIONAL</span>
           <h3>Ficha Técnica y Registro</h3>
@@ -319,7 +336,7 @@
       </div>
     </div>
   </section>
-  
+
   <!-- CONTACTO Y AUTORÍA -->
   <section class="hub-section hub-contact-section" id="contacto">
     <div class="container">
@@ -335,230 +352,7 @@
             ✔ Obra Registrada — DNDA Legajo N° RL-2026-112495759-APN-DNDA#MJ
           </div>
         </div>
-  
-        <div class="hub-contact-actions">
-          <p>¿Querés proponer mejoras o sumar necesidades de tu oficina o fuero?</p>
-          <a href="./apps/jusprocesal/index.html#relevamiento" class="btn btn-primary">
-            Completar ficha de relevamiento →
-          </a>
-          <a href="./apps/jusfiscal/acerca.html" class="btn btn-secondary">
-            Información institucional
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- TECNOLOGÍA -->
-  <section class="hub-section" id="tecnologia">
-    <div class="container">
-      <div class="hub-section-header">
-        <span>ARQUITECTURA Y SEGURIDAD</span>
-        <h2>Diseñada para el puesto de trabajo judicial</h2>
-        <p>
-          Herramientas livianas, auditables y listas para operar desde cualquier terminal sin depender de instalaciones ni permisos especiales.
-        </p>
-      </div>
 
-      <div class="hub-info-grid">
-        <article class="hub-info-card">
-          <div class="hub-info-icon">🌐</div>
-          <h3>100% Web y Multiplataforma</h3>
-          <p>
-            Funciona directamente en el navegador de cualquier PC de escritorio o notebook, sin instalar programas ni complementos externos.
-          </p>
-        </article>
-
-        <article class="hub-info-card">
-          <div class="hub-info-icon">🛡️</div>
-          <h3>Cero Intrusión en el SAE</h3>
-          <p>
-            Opera de forma independiente sin acceder ni modificar las bases de datos del Sistema de Administración de Expedientes; el operador valida cada texto antes de pegarlo.
-          </p>
-        </article>
-
-        <article class="hub-info-card">
-          <div class="hub-info-icon">⚡</div>
-          <h3>Criterios Unificados</h3>
-          <p>
-            Automatiza alícuotas, mínimos legales, exenciones y modelos de proveídos para reducir errores materiales y acelerar el despacho diario.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOCUMENTACIÓN -->
-  <section class="hub-section" id="documentacion">
-    <div class="container">
-      <div class="hub-section-header">
-        <span>RECURSOS Y RESPALDO LEGAL</span>
-        <h2>Documentación del ecosistema</h2>
-        <p>
-          Accedé al digesto normativo vigente, expedientes testigo resueltos y guías prácticas de uso.
-        </p>
-      </div>
-
-      <div class="hub-docs-grid">
-        <a href="./apps/jusfiscal/normativa.html" class="hub-doc-card">
-          <span class="hub-doc-tag">LEGISLACIÓN</span>
-          <h3>Biblioteca Normativa</h3>
-          <p>Ley Impositiva N° 8467, Código Tributario (Ley N° 5121), CPCCT y Código Procesal Laboral.</p>
-          <span class="hub-doc-link">Consultar textos →</span>
-        </a>
-
-        <a href="./apps/jusfiscal/casos.html" class="hub-doc-card">
-          <span class="hub-doc-tag">PRÁCTICA</span>
-          <h3>Casos Testigo Resueltos</h3>
-          <p>Modelos de planillas fiscales y decretos SAE comentados por fuero y supuesto procesal.</p>
-          <span class="hub-doc-link">Ver casos →</span>
-        </a>
-
-        <a href="./apps/justutor/index.html" class="hub-doc-card">
-          <span class="hub-doc-tag">CAPACITACIÓN</span>
-          <h3>Guías y Tutoriales SAE</h3>
-          <p>Cápsulas breves, gimnasio de atajos de teclado y recorridos para ingresantes.</p>
-          <span class="hub-doc-link">Abrir JusTutor →</span>
-        </a>
-
-        <a href="./apps/jusfiscal/acerca.html" class="hub-doc-card">
-          <span class="hub-doc-tag">INSTITUCIONAL</span>
-          <h3>Ficha Técnica y Registro</h3>
-          <p>Alcance de la plataforma, marco normativo implementado y registro de propiedad intelectual.</p>
-          <span class="hub-doc-link">Ver ficha →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACTO Y AUTORÍA -->
-  <section class="hub-section hub-contact-section" id="contacto">
-    <div class="container">
-      <div class="hub-contact-card">
-        <div class="hub-contact-info">
-          <span class="hub-contact-kicker">DESARROLLO Y PROPIEDAD INTELECTUAL</span>
-          <h2>Un aporte técnico para la gestión judicial</h2>
-          <p>
-            Desarrollado por <strong>José Manuel Arnedo</strong> (OGA de Cobros y Apremios — Poder Judicial de Tucumán) como herramienta de apoyo operativo para oficinas y juzgados.
-          </p>
-          <div class="hub-dnda-pill">
-            ✔ Obra Registrada — DNDA Legajo N° RL-2026-112495759-APN-DNDA#MJ
-          </div>
-        </div>
-
-        <div class="hub-contact-actions">
-          <p>¿Querés proponer mejoras o sumar necesidades de tu oficina o fuero?</p>
-          <a href="./apps/jusprocesal/index.html#relevamiento" class="btn btn-primary">
-            Completar ficha de relevamiento →
-          </a>
-          <a href="./apps/jusfiscal/acerca.html" class="btn btn-secondary">
-            Información institucional
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- TECNOLOGÍA -->
-  <section class="hub-section" id="tecnologia">
-    <div class="container">
-      <div class="hub-section-header">
-        <span>ARQUITECTURA Y SEGURIDAD</span>
-        <h2>Diseñada para el puesto de trabajo judicial</h2>
-        <p>
-          Herramientas livianas, auditables y listas para operar desde cualquier terminal sin depender de instalaciones ni
-          permisos especiales.
-        </p>
-      </div>
-  
-      <div class="hub-info-grid">
-        <article class="hub-info-card">
-          <div class="hub-info-icon">🌐</div>
-          <h3>100% Web y Multiplataforma</h3>
-          <p>
-            Funciona directamente en el navegador de cualquier PC de escritorio o notebook, sin instalar programas ni
-            complementos externos.
-          </p>
-        </article>
-  
-        <article class="hub-info-card">
-          <div class="hub-info-icon">🛡️</div>
-          <h3>Cero Intrusión en el SAE</h3>
-          <p>
-            Opera de forma independiente sin acceder ni modificar las bases de datos del Sistema de Administración de
-            Expedientes; el operador valida cada texto antes de pegarlo.
-          </p>
-        </article>
-  
-        <article class="hub-info-card">
-          <div class="hub-info-icon">⚡</div>
-          <h3>Criterios Unificados</h3>
-          <p>
-            Automatiza alícuotas, mínimos legales, exenciones y modelos de proveídos para reducir errores materiales y
-            acelerar el despacho diario.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-  
-  <!-- DOCUMENTACIÓN -->
-  <section class="hub-section" id="documentacion">
-    <div class="container">
-      <div class="hub-section-header">
-        <span>RECURSOS Y RESPALDO LEGAL</span>
-        <h2>Documentación del ecosistema</h2>
-        <p>
-          Accedé al digesto normativo vigente, expedientes testigo resueltos y guías prácticas de uso.
-        </p>
-      </div>
-  
-      <div class="hub-docs-grid">
-        <a href="./apps/jusfiscal/normativa.html" class="hub-doc-card">
-          <span class="hub-doc-tag">LEGISLACIÓN</span>
-          <h3>Biblioteca Normativa</h3>
-          <p>Ley Impositiva N° 8467, Código Tributario (Ley N° 5121), CPCCT y Código Procesal Laboral.</p>
-          <span class="hub-doc-link">Consultar textos →</span>
-        </a>
-  
-        <a href="./apps/jusfiscal/casos.html" class="hub-doc-card">
-          <span class="hub-doc-tag">PRÁCTICA</span>
-          <h3>Casos Testigo Resueltos</h3>
-          <p>Modelos de planillas fiscales y decretos SAE comentados por fuero y supuesto procesal.</p>
-          <span class="hub-doc-link">Ver casos →</span>
-        </a>
-  
-        <a href="./apps/justutor/index.html" class="hub-doc-card">
-          <span class="hub-doc-tag">CAPACITACIÓN</span>
-          <h3>Guías y Tutoriales SAE</h3>
-          <p>Cápsulas breves, gimnasio de atajos de teclado y recorridos para ingresantes.</p>
-          <span class="hub-doc-link">Abrir JusTutor →</span>
-        </a>
-  
-        <a href="./apps/jusfiscal/acerca.html" class="hub-doc-card">
-          <span class="hub-doc-tag">INSTITUCIONAL</span>
-          <h3>Ficha Técnica y Registro</h3>
-          <p>Alcance de la plataforma, marco normativo implementado y registro de propiedad intelectual.</p>
-          <span class="hub-doc-link">Ver ficha →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-  
-  <!-- CONTACTO Y AUTORÍA -->
-  <section class="hub-section hub-contact-section" id="contacto">
-    <div class="container">
-      <div class="hub-contact-card">
-        <div class="hub-contact-info">
-          <span class="hub-contact-kicker">DESARROLLO Y PROPIEDAD INTELECTUAL</span>
-          <h2>Un aporte técnico para la gestión judicial</h2>
-          <p>
-            Desarrollado por <strong>José Manuel Arnedo</strong> (OGA de Cobros y Apremios — Poder Judicial de Tucumán)
-            como herramienta de apoyo operativo para oficinas y juzgados.
-          </p>
-          <div class="hub-dnda-pill">
-            ✔ Obra Registrada — DNDA Legajo N° RL-2026-112495759-APN-DNDA#MJ
-          </div>
-        </div>
-  
         <div class="hub-contact-actions">
           <p>¿Querés proponer mejoras o sumar necesidades de tu oficina o fuero?</p>
           <a href="./apps/jusprocesal/index.html#relevamiento" class="btn btn-primary">

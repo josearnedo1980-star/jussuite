@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JusKit | Herramientas de Gestión Judicial</title>
+
+  <link rel="icon" href="../../assets/logos/isotipo-juskit.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Tokens globales de JUS Suite + estilos propios de JusKit -->
+  <link rel="stylesheet" href="../../design-system/tokens.css">
+  <link rel="stylesheet" href="css/juskit.css">
+</head>
+
+<body class="jk-body">
+
+  <div class="jk-shell">
+
+    <!-- MENÚ LATERAL CONTRAÍBLE A LA IZQUIERDA -->
+    <aside class="jk-sidebar" id="jk-sidebar" aria-label="Herramientas de JusKit">
+      <div class="jk-sidebar-header">
+        <a href="index.html" class="jk-brand">
+          <img src="../../assets/logos/isotipo-juskit.svg" alt="JusKit" class="jk-brand-logo" width="40" height="40">
+          <div class="jk-brand-text">
+            <span class="jk-brand-title">JUSKIT</span>
+            <span class="jk-brand-sub">Caja Judicial</span>
+          </div>
+        </a>
+
+        <button type="button" class="jk-collapse-btn" id="jk-toggle-sidebar" title="Fijar o contraer menú lateral"
+          aria-label="Fijar o contraer menú lateral" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M9 4v16" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="jk-sidebar-nav" role="tablist" aria-label="Calculadoras y consultas">
+        <span class="jk-nav-group-label">Liquidaciones y montos</span>
+
+        <button type="button" class="jk-nav-item active" role="tab" aria-selected="true" data-tab="acrecidas"
+          data-panel="acrecidas" title="Acrecidas y Aportes">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M12 2v20" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Acrecidas y Aportes</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="honorarios"
+          data-panel="honorarios" title="Órdenes de Pago (Honorarios)">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Órdenes de Pago</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="intereses"
+          data-panel="intereses" title="Calculadora de Intereses">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <line x1="19" y1="5" x2="5" y2="19" />
+              <circle cx="6.5" cy="6.5" r="2.5" />
+              <circle cx="17.5" cy="17.5" r="2.5" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Intereses y Tasas</span>
+        </button>
+
+        <span class="jk-nav-group-label">Plazos y caducidad</span>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="plazos" data-panel="plazos"
+          title="Plazos Procesales">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Plazos Procesales</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="prueba" data-panel="prueba"
+          title="Período de Prueba (Laboral)">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polyline points="12 7 12 12 15.5 14" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Período de Prueba</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="apertura"
+          data-panel="apertura" title="Apertura a Prueba (CPCCT)">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="13" x2="15" y2="13" />
+              <line x1="9" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Apertura a Prueba</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="caducidad"
+          data-panel="caducidad" title="Caducidad de Instancia">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Caducidad Instancia</span>
+        </button>
+
+        <span class="jk-nav-group-label">Secretaría y consultas</span>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="informes"
+          data-panel="informes" title="Informes Actuariales">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Informes Actuariales</span>
+        </button>
+
+        <button type="button" class="jk-nav-item" role="tab" aria-selected="false" data-tab="juzgados"
+          data-panel="juzgados" title="Juzgados de Paz">
+          <span class="jk-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </span>
+          <span class="jk-nav-label">Juzgados de Paz</span>
+        </button>
+      </nav>
+
+      <div class="jk-sidebar-footer">
+        <a href="../../index.html" class="jk-suite-btn" title="Volver a JUS Suite">
+          <span class="jk-nav-icon" aria-hidden="true">←</span>
+          <span class="jk-nav-label">JUS Suite</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DE TRABAJO -->
+    <div class="jk-main-area">
+      <main class="jk-container">
+
+        <!-- =================================================================
+             MÓDULO 1: ACRECIDAS Y APORTES DEL DEMANDADO
+        ================================================================== -->
+        <section id="panel-acrecidas" class="jk-panel active" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Acrecidas y Aportes a Cargo del Condenado en Costas</span>
+              <h1>Acrecidas y Aportes</h1>
+              <p>Calculá el porcentaje de acrecidas sobre capital u honorarios regulados (y el 10% de aportes cuando la
+                base es honorarios), con copiado numérico sin signo <code>$</code>.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="acrecidas">Limpiar campos</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Base y porcentajes del cálculo</h2>
+
+              <div class="jk-field">
+                <label>Base de cálculo</label>
+                <div class="jk-segmented" role="radiogroup" aria-label="Base de cálculo">
+                  <label class="jk-seg-option">
+                    <input type="radio" name="acr-base-tipo" value="capital" checked>
+                    <span>Capital</span>
+                  </label>
+                  <label class="jk-seg-option">
+                    <input type="radio" name="acr-base-tipo" value="honorarios">
+                    <span>Honorarios regulados</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label for="acr-capital" id="acr-label-monto">Monto del capital ($)</label>
+                <input type="text" id="acr-capital" inputmode="decimal" placeholder="Ej: 450000,00" autocomplete="off">
+              </div>
+
+              <div class="jk-field">
+                <label for="acr-extra">Adicional / Rubro complementario opcional ($)</label>
+                <input type="text" id="acr-extra" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+              </div>
+
+              <div class="jk-field">
+                <label for="acr-porcentaje">Porcentaje de acrecidas (%)</label>
+                <div class="jk-input-row">
+                  <input type="number" id="acr-porcentaje" value="30" min="0" max="200" step="0.5">
+                  <div class="jk-pills" aria-label="Porcentajes frecuentes">
+                    <button type="button" class="jk-pill" data-acr-pct="20">20%</button>
+                    <button type="button" class="jk-pill active" data-acr-pct="30">30%</button>
+                    <button type="button" class="jk-pill" data-acr-pct="40">40%</button>
+                    <button type="button" class="jk-pill" data-acr-pct="50">50%</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jk-field hidden" id="acr-aportes-campo">
+                <label for="acr-aportes-pct">Aportes a cargo del demandado (%)</label>
+                <div class="jk-input-row">
+                  <input type="number" id="acr-aportes-pct" value="10" min="0" max="100" step="0.5">
+                  <span class="jk-hint">Aplica únicamente cuando la base es Honorarios regulados (10% por
+                    defecto).</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Cifras para el decreto SAE</h2>
+                <span class="jk-status-badge" id="acr-base-badge">Base: Capital</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <div class="jk-kpi-main">
+                    <span>Base de cálculo</span>
+                    <strong id="acr-res-base">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-base"
+                    title="Copiar importe sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row is-highlight">
+                  <div class="jk-kpi-main">
+                    <span>Acrecidas (<span id="acr-res-pct-label">30</span>%)</span>
+                    <strong id="acr-res-acrecidas">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acrecidas"
+                    title="Copiar acrecidas sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row is-highlight hidden" id="acr-row-aportes">
+                  <div class="jk-kpi-main">
+                    <span>Aportes demandado (<span id="acr-res-ap-pct-label">10</span>%)</span>
+                    <strong id="acr-res-aportes">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-aportes"
+                    title="Copiar aportes sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row hidden" id="acr-row-acr-ap">
+                  <div class="jk-kpi-main">
+                    <span>Acrecidas + Aportes</span>
+                    <strong id="acr-res-acr-ap">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acr-ap"
+                    title="Copiar suma de acrecidas y aportes sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row is-total">
+                  <div class="jk-kpi-main">
+                    <span id="acr-res-total-label">Total (Base + Acrecidas)</span>
+                    <strong id="acr-res-total">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-total"
+                    title="Copiar total sin signo $">Copiar</button>
+                </div>
+              </div>
+
+              <p class="jk-hint">Cada botón <strong>Copiar</strong> copia únicamente el número formateado (sin
+                <code>$</code>)
+                para pegarlo directo en tu plantilla del SAE.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 2: CALCULADORA DE ÓRDENES DE PAGO POR HONORARIOS
+        ================================================================== -->
+        <section id="panel-honorarios" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Libramientos y Aportes Ley 6059</span>
+              <h1>Calculadora de Órdenes de Pago por Honorarios</h1>
+              <p>Discriminación automática de honorarios netos (92%), aportes a la Caja de Previsión (18%), IVA (21%) y
+                prorrateo cuando el saldo bancario es menor.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="honorarios">Limpiar campos</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Regulación y fondos disponibles</h2>
+
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="hon-fondo">Honorarios 1.ª Instancia / Fondo ($)</label>
+                  <input type="text" id="hon-fondo" inputmode="decimal" placeholder="Ej: 265056,12" autocomplete="off">
+                </div>
+
+                <div class="jk-field">
+                  <label for="hon-apelacion">Honorarios Apelación / Alzada ($)</label>
+                  <input type="text" id="hon-apelacion" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label for="hon-banco">Dinero disponible en cuenta judicial ($)</label>
+                <input type="text" id="hon-banco" inputmode="decimal"
+                  placeholder="Dejar vacío si cubre el 100% de la orden" autocomplete="off">
+                <small class="jk-hint">Si ingresás un monto menor al total necesario, se prorrateará automáticamente
+                  entre honorarios, Caja e IVA.</small>
+              </div>
+
+              <div class="jk-field">
+                <label>Condición frente al IVA del profesional</label>
+                <div class="jk-segmented" role="radiogroup" aria-label="Condición frente al IVA">
+                  <label class="jk-seg-option">
+                    <input type="radio" name="hon-iva" value="mono" checked>
+                    <span>Monotributista (sin IVA)</span>
+                  </label>
+                  <label class="jk-seg-option">
+                    <input type="radio" name="hon-iva" value="ri">
+                    <span>Responsable Inscripto (+21% IVA)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label for="hon-profesional">Beneficiario / Profesional (opcional para el texto)</label>
+                <input type="text" id="hon-profesional" placeholder="Ej: Dr./Dra. Apellido y Nombre" autocomplete="off">
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Discriminación de la Orden de Pago</h2>
+                <span class="jk-status-badge" id="hon-modo-badge">Pago Total (100%)</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <span>Honorarios regulados totales</span>
+                  <strong id="hon-res-regulado">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Base neta imputada en esta orden</span>
+                  <strong id="hon-res-neto">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row is-highlight">
+                  <span>A transferir al profesional (92%)</span>
+                  <strong id="hon-res-transferir">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Aporte Caja Previsión 18% (10% + 8%)</span>
+                  <strong id="hon-res-caja">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>IVA (21%)</span>
+                  <strong id="hon-res-iva">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row is-total">
+                  <span>Monto Total Orden de Pago</span>
+                  <strong id="hon-res-total">$ 0,00</strong>
+                </div>
+                <div class="jk-kpi-row is-warning hidden" id="hon-row-saldo">
+                  <span>Saldo de honorarios pendiente de cobro</span>
+                  <strong id="hon-res-saldo">$ 0,00</strong>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Texto sugerido para decreto SAE</span>
+                  <button type="button" class="jk-btn-copy" data-copy="hon-texto">Copiar texto</button>
+                </div>
+                <textarea id="hon-texto" rows="5" readonly
+                  placeholder="Completá los honorarios para generar el texto del libramiento..."></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 3: CALCULADORA DE PLAZOS PROCESALES
+        ================================================================== -->
+        <section id="panel-plazos" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Cómputo de Términos · CPCCT Tucumán</span>
+              <h1>Calculadora de Plazos Procesales</h1>
+              <p>Calculá el vencimiento en días hábiles judiciales (descontando fines de semana, feriados y ferias) más
+                las 2 primeras horas de gracia.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="plazos">Hoy</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Parámetros del plazo</h2>
+
+              <div class="jk-field">
+                <label for="plz-fecha">Fecha de notificación</label>
+                <input type="date" id="plz-fecha">
+              </div>
+
+              <div class="jk-field">
+                <label for="plz-dias">Plazo en días hábiles</label>
+                <div class="jk-input-row">
+                  <input type="number" id="plz-dias" value="5" min="1" max="180">
+                  <div class="jk-pills" aria-label="Plazos habituales">
+                    <button type="button" class="jk-pill" data-plz-dias="3">3 días</button>
+                    <button type="button" class="jk-pill active" data-plz-dias="5">5 días</button>
+                    <button type="button" class="jk-pill" data-plz-dias="10">10 días</button>
+                    <button type="button" class="jk-pill" data-plz-dias="15">15 días</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="plz-feria" checked>
+                  <span>Descontar feria judicial de enero y feria de invierno (por acordada)</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <h2>Vencimiento calculado</h2>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <span>Inicio del cómputo (día hábil siguiente)</span>
+                  <strong id="plz-res-inicio">—</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Vencimiento del plazo</span>
+                  <strong id="plz-res-vencimiento">—</strong>
+                </div>
+                <div class="jk-kpi-row is-total">
+                  <span>Vencimiento con cargo extraordinario (2 primeras horas)</span>
+                  <strong id="plz-res-gracia">—</strong>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Constancia de vencimiento</span>
+                  <button type="button" class="jk-btn-copy" data-copy="plz-texto">Copiar constancia</button>
+                </div>
+                <textarea id="plz-texto" rows="3" readonly></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 4: CALCULADORA DE PERÍODO DE PRUEBA (LABORAL)
+        ================================================================== -->
+        <section id="panel-prueba" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Cómputo de Antigüedad Inicial · Régimen Laboral</span>
+              <h1>Calculadora de Período de Prueba</h1>
+              <p>Estimá el vencimiento del período de prueba y los días corridos restantes a la fecha de consulta.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="prueba">Limpiar campos</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Datos de la relación laboral</h2>
+
+              <div class="jk-field">
+                <label for="prb-ingreso">Fecha de ingreso</label>
+                <input type="date" id="prb-ingreso">
+              </div>
+
+              <div class="jk-field">
+                <label for="prb-meses">Plazo del período de prueba (meses)</label>
+                <div class="jk-input-row">
+                  <input type="number" id="prb-meses" value="6" min="1" max="24" step="1">
+                  <div class="jk-pills" aria-label="Plazos frecuentes">
+                    <button type="button" class="jk-pill" data-prb-meses="3">3 meses</button>
+                    <button type="button" class="jk-pill active" data-prb-meses="6">6 meses</button>
+                    <button type="button" class="jk-pill" data-prb-meses="8">8 meses</button>
+                    <button type="button" class="jk-pill" data-prb-meses="12">12 meses</button>
+                  </div>
+                </div>
+                <small class="jk-hint">Verificá el convenio colectivo aplicable y la registración desde el inicio de la
+                  prestación.</small>
+              </div>
+
+              <div class="jk-field">
+                <label for="prb-corte">Fecha de consulta o corte</label>
+                <input type="date" id="prb-corte">
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Estado del período de prueba</h2>
+                <span class="jk-status-badge" id="prb-estado-badge">Pendiente de fecha</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <span>Último día de período de prueba</span>
+                  <strong id="prb-res-fin">—</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Días corridos transcurridos</span>
+                  <strong id="prb-res-transcurridos">—</strong>
+                </div>
+                <div class="jk-kpi-row is-total">
+                  <span>Días corridos restantes al corte</span>
+                  <strong id="prb-res-restantes">—</strong>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Resumen para constancia</span>
+                  <button type="button" class="jk-btn-copy" data-copy="prb-texto">Copiar texto</button>
+                </div>
+                <textarea id="prb-texto" rows="4" readonly
+                  placeholder="Ingresá una fecha de ingreso para calcular el período de prueba..."></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 4B: APERTURA A PRUEBA / PLAZOS PROBATORIOS (CPCCT)
+        ================================================================== -->
+        <section id="panel-apertura" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Apertura a Prueba y Excepciones · CPCCT Tucumán (Ley 9.531 / 9.989)</span>
+              <h1>Apertura a Prueba (Procesal)</h1>
+              <p>Calculá vencimientos en días hábiles judiciales según el tipo de juicio y etapa probatoria, con días
+                editables y descuento de feriados/ferias.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="apertura">Restablecer</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Encuadre procesal y plazo</h2>
+
+              <div class="jk-field">
+                <label for="apr-juicio">Tipo de juicio / trámite</label>
+                <select id="apr-juicio">
+                  <option value="ordinario_ofrec">Juicio ordinario — Ofrecimiento de prueba (Art. 445 inc. 2 · 10 d)
+                  </option>
+                  <option value="ordinario_apertura">Juicio ordinario — Apertura / Plan de trabajo (Arts. 320, 453–457 ·
+                    15 d)</option>
+                  <option value="sumario">Juicio sumario — Plazo fijado / Audiencias (Arts. 469–472 · 10 d)</option>
+                  <option value="ejecutivo_op">Juicio ejecutivo — Oposición y prueba (Arts. 590, 595 y 597 · 5 d)
+                  </option>
+                  <option value="monitorio_op">Proceso monitorio — Oposición / Trámite (Arts. 536–541 · 10 d)</option>
+                  <option value="incidente_liq">Incidentes / Impugnación liquidación o daños (Arts. 236, 621 y 642 · 15
+                    d)</option>
+                  <option value="csjt_originaria">Causa originaria CSJT — Plazo probatorio (Arts. 439 / 468 · 30 d)
+                  </option>
+                </select>
+                <small class="jk-hint" id="apr-nota-norma">Ref. Art. 445 inc. 2 CPCCT: plazo común de 10 días para
+                  ofrecer prueba; ajustá los días si el proveído fija otro término.</small>
+              </div>
+
+              <div class="jk-field">
+                <label for="apr-fecha">Fecha de notificación / perfeccionamiento</label>
+                <input type="date" id="apr-fecha">
+              </div>
+
+              <div class="jk-field">
+                <label for="apr-dias">Plazo a computar (días hábiles judiciales)</label>
+                <div class="jk-input-row">
+                  <input type="number" id="apr-dias" value="10" min="1" max="365" step="1">
+                  <div class="jk-pills" aria-label="Días hábiles frecuentes">
+                    <button type="button" class="jk-pill" data-apr-dias="5">5 d</button>
+                    <button type="button" class="jk-pill active" data-apr-dias="10">10 d</button>
+                    <button type="button" class="jk-pill" data-apr-dias="15">15 d</button>
+                    <button type="button" class="jk-pill" data-apr-dias="20">20 d</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="apr-feria" checked>
+                  <span>Descontar feria judicial de enero y feria de invierno (por acordada)</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Cómputo del plazo probatorio</h2>
+                <span class="jk-status-badge" id="apr-badge-juicio">Ordinario</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <span>Inicio del cómputo (día hábil siguiente)</span>
+                  <strong id="apr-res-inicio">—</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Vencimiento del plazo</span>
+                  <strong id="apr-res-vencimiento">—</strong>
+                </div>
+                <div class="jk-kpi-row is-total">
+                  <span>Vencimiento con cargo extraordinario (2 primeras horas)</span>
+                  <strong id="apr-res-gracia">—</strong>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Constancia para SAE</span>
+                  <button type="button" class="jk-btn-copy" data-copy="apr-texto">Copiar constancia</button>
+                </div>
+                <textarea id="apr-texto" rows="4" readonly></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 5A: CADUCIDAD DE INSTANCIA (ARTS. 239 A 250 CPCCT)
+        ================================================================== -->
+        <section id="panel-caducidad" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Inactividad Procesal · Arts. 239–250 CPCCT Tucumán</span>
+              <h1>Calculadora de Caducidad de Instancia</h1>
+              <p>Computá plazos de caducidad (6 meses en 1.ª/única instancia, 3 meses en incidentes o 2.ª/ulterior
+                instancia) contando días inhábiles y descontando ferias judiciales (Art. 241).</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="caducidad">Restablecer</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Último acto impulsivo y encuadre</h2>
+
+              <div class="jk-field">
+                <label for="cad-supuesto">Instancia o supuesto legal (Art. 240 CPCCT)</label>
+                <select id="cad-supuesto">
+                  <option value="primera_6m">Primera o única instancia — 6 meses (Art. 240 inc. 1)</option>
+                  <option value="incidente_3m">Incidentes o segunda/ulterior instancia — 3 meses (Art. 240 inc. 2)
+                  </option>
+                  <option value="prescripcion_menor">Plazo menor de prescripción — editable (Art. 240 inc. 3)</option>
+                </select>
+              </div>
+
+              <div class="jk-field hidden" id="cad-meses-campo">
+                <label for="cad-meses">Plazo en meses (si aplica término menor de prescripción)</label>
+                <input type="number" id="cad-meses" value="6" min="1" max="120" step="1">
+              </div>
+
+              <div class="jk-field">
+                <label for="cad-ultimo-acto">Fecha del último acto o petición impulsiva</label>
+                <input type="date" id="cad-ultimo-acto">
+              </div>
+
+              <div class="jk-field">
+                <label for="cad-corte">Fecha de consulta / corte</label>
+                <input type="date" id="cad-corte">
+              </div>
+
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="cad-descontar-feria" checked>
+                  <span>Descontar ferias judiciales (enero y receso de invierno, Art. 241)</span>
+                </label>
+              </div>
+
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="cad-improcedencia">
+                  <span>Marcar si concurre supuesto de improcedencia (ej. Primera Audiencia notificada o autos
+                    pendientes de sentencia, Art. 244)</span>
+                </label>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Evaluación de Caducidad</h2>
+                <span class="jk-status-badge" id="cad-estado-badge">Pendiente de fecha</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <span>Vencimiento estimado del plazo</span>
+                  <strong id="cad-res-vencimiento">—</strong>
+                </div>
+                <div class="jk-kpi-row">
+                  <span>Días de feria descontados</span>
+                  <strong id="cad-res-feria">—</strong>
+                </div>
+                <div class="jk-kpi-row is-total">
+                  <span>Situación a la fecha de corte</span>
+                  <strong id="cad-res-estado">—</strong>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Informe / constancia para SAE</span>
+                  <button type="button" class="jk-btn-copy" data-copy="cad-texto">Copiar texto</button>
+                </div>
+                <textarea id="cad-texto" rows="4" readonly
+                  placeholder="Ingresá la fecha del último acto impulsivo para evaluar el plazo..."></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 5B: ACTUALIZACIÓN DE IMPORTES / CALCULADORA DE INTERESES
+        ================================================================== -->
+        <section id="panel-intereses" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Actualización de Importes · Series Históricas 1991–2026</span>
+              <h1>Calculadora de Intereses y Actualización</h1>
+              <p>Calculá actualización e intereses con las series históricas de Tasa Pasiva BCRA, Tasa Activa Promedio
+                BNA, CER
+                o porcentaje anualizado, con copiado limpio sin signo <code>$</code>.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="intereses">Borrar</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Ingresar datos y procedimiento</h2>
+
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="int-capital">Importe ($)</label>
+                  <input type="text" id="int-capital" inputmode="decimal" placeholder="Ej: 1500000,00"
+                    autocomplete="off">
+                </div>
+
+                <div class="jk-field" id="int-anual-campo">
+                  <label for="int-tna">Porcentaje Anual (%)</label>
+                  <input type="number" id="int-tna" value="36" min="0" max="1000" step="0.01" disabled>
+                </div>
+              </div>
+
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="int-desde" id="int-label-desde">Fecha Inicio (Mín. 01/04/1991)</label>
+                  <input type="date" id="int-desde">
+                </div>
+
+                <div class="jk-field">
+                  <label for="int-hasta" id="int-label-hasta">Fecha Final (Máx. 31/07/2026)</label>
+                  <input type="date" id="int-hasta">
+                </div>
+              </div>
+
+              <div class="jk-field">
+                <label>Tipo de procedimiento</label>
+                <div class="jk-radio-list" role="radiogroup" aria-label="Tipo de procedimiento">
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="pasiva_bcra" checked>
+                    <span>Calcular según Tasa Pasiva Banco Central</span>
+                  </label>
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="sistema_resta">
+                    <span>Calcular por Sistema de Resta</span>
+                  </label>
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="procedimiento_mixto">
+                    <span>Calcular por Procedimiento Mixto (corte 06/01/2002)</span>
+                  </label>
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="activa_bna">
+                    <span>Calcular según Tasa Activa Promedio Banco Nación</span>
+                  </label>
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="cer">
+                    <span>Calcular según Coeficiente de Estabilización (CER · hasta 12/2025)</span>
+                  </label>
+                  <label class="jk-checkbox-label">
+                    <input type="radio" name="int-procedimiento" value="anualizado">
+                    <span>Calcular Porcentaje de interés anualizado</span>
+                  </label>
+                </div>
+                <small class="jk-hint" id="int-formula-hint">Fórmula: (((Coef. Fecha Final + 100) / (Coef. Fecha Inicio
+                  + 100))
+                  - 1) × 100 = Porcentaje de Actualización.</small>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Resultado de la Actualización</h2>
+                <span class="jk-status-badge" id="int-dias-badge">0 días</span>
+              </div>
+
+              <div class="jk-kpi-list">
+                <div class="jk-kpi-row">
+                  <div class="jk-kpi-main">
+                    <span>Importe original</span>
+                    <strong id="int-res-capital">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-int="int-capital"
+                    title="Copiar importe original sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row">
+                  <div class="jk-kpi-main">
+                    <span>Coeficientes / referencia del período</span>
+                    <strong id="int-res-coefs">—</strong>
+                  </div>
+                </div>
+
+                <div class="jk-kpi-row is-highlight">
+                  <div class="jk-kpi-main">
+                    <span>Porcentaje de actualización (%)</span>
+                    <strong id="int-res-porcentaje">0,0000 %</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-int="int-porcentaje"
+                    title="Copiar porcentaje sin signo %">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row is-highlight">
+                  <div class="jk-kpi-main">
+                    <span>Intereses / Actualización devengada</span>
+                    <strong id="int-res-interes">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-int="int-interes"
+                    title="Copiar intereses sin signo $">Copiar</button>
+                </div>
+
+                <div class="jk-kpi-row is-total">
+                  <div class="jk-kpi-main">
+                    <span>Importe Actualizado Total</span>
+                    <strong id="int-res-total">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-int="int-total"
+                    title="Copiar total sin signo $">Copiar</button>
+                </div>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Detalle de liquidación</span>
+                  <button type="button" class="jk-btn-copy" data-copy="int-texto">Copiar texto</button>
+                </div>
+                <textarea id="int-texto" rows="4" readonly
+                  placeholder="Ingresá un importe y las fechas de inicio y final para calcular..."></textarea>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 6: BUSCADOR DE JUZGADOS DE PAZ
+        ================================================================== -->
+        <section id="panel-juzgados" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Diligenciamiento de Mandas Judiciales</span>
+              <h1>Buscador de Juzgado de Paz Competente</h1>
+              <p>Consultá por localidad, barrio, calle, ruta o altura exacta qué Juzgado de Paz interviene y la
+                distancia en kilómetros.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="juzgados">Limpiar búsqueda</button>
+          </div>
+
+          <article class="jk-card jk-search-panel">
+            <div class="jk-search-controls">
+              <div class="jk-field jk-grow">
+                <label for="jp-query">Localidad, barrio, calle o ruta</label>
+                <input type="search" id="jp-query"
+                  placeholder="Ej: Alderetes, Juan B. Justo, El Manantial, Raco, Ruta 304..." autocomplete="off">
+              </div>
+
+              <div class="jk-field jk-med">
+                <label for="jp-depto">Departamento</label>
+                <select id="jp-depto">
+                  <option value="">Todos los departamentos</option>
+                </select>
+              </div>
+
+              <div class="jk-field jk-sm">
+                <label for="jp-altura">Altura (opcional)</label>
+                <input type="number" id="jp-altura" min="0" placeholder="Ej: 450">
+              </div>
+            </div>
+
+            <div class="jk-search-meta">
+              <span id="jp-status">Cargando padrón de jurisdicciones...</span>
+            </div>
+
+            <div id="jp-resultados" class="jk-jp-list" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <!-- =================================================================
+             MÓDULO 7: GENERADOR DE INFORMES ACTUARIALES
+        ================================================================== -->
+        <section id="panel-informes" class="jk-panel hidden" role="tabpanel">
+          <div class="jk-panel-header">
+            <div>
+              <span class="jk-eyebrow">Constancias y Elevaciones · Secretaría / SAE</span>
+              <h1>Informes Actuariales</h1>
+              <p>Generá informes rápidos para decretos y pases a despacho (saldo de cuenta judicial, autos paralizados o
+                archivados, errores en mandas) con copiado directo.</p>
+            </div>
+            <button type="button" class="jk-btn-ghost" data-reset="informes">Limpiar campos</button>
+          </div>
+
+          <div class="jk-grid">
+            <article class="jk-card">
+              <h2>Datos del informe</h2>
+
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="inf-destinatario">Destinatario / Tratamiento</label>
+                  <select id="inf-destinatario">
+                    <option value="sra_jueza">Sra. Jueza: (a S.S.)</option>
+                    <option value="sr_juez">Sr. Juez: (a S.S.)</option>
+                    <option value="sr_director">Sr. Director: (a Ud.)</option>
+                    <option value="despacho_ss">A despacho: (a S.S.)</option>
+                  </select>
+                </div>
+
+                <div class="jk-field">
+                  <label for="inf-tipo">Tipo de informe</label>
+                  <select id="inf-tipo">
+                    <option value="saldo_cuenta">Compulsa de saldo de cuenta judicial</option>
+                    <option value="estado_autos">Estado de autos (paralizados / archivados)</option>
+                    <option value="error_manda">Error advertido en manda / instrumento</option>
+                    <option value="pase_despacho">Pase a despacho / informe libre</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="jk-field" id="inf-campo-saldo">
+                <label for="inf-saldo">Saldo de cuenta judicial ($)</label>
+                <input type="text" id="inf-saldo" inputmode="decimal" placeholder="Ej: 1250400,50" autocomplete="off">
+              </div>
+
+              <div class="jk-field hidden" id="inf-campo-estado">
+                <label for="inf-estado-autos">Situación de los autos</label>
+                <select id="inf-estado-autos">
+                  <option value="paralizados">Paralizados</option>
+                  <option value="archivados">Archivados</option>
+                  <option value="casillero">En casillero / paralizados</option>
+                </select>
+              </div>
+
+              <div class="jk-field hidden" id="inf-campo-instrumento">
+                <label for="inf-instrumento">Instrumento / asunto (ej. manda de embargo, oficio, cédula)</label>
+                <input type="text" id="inf-instrumento" placeholder="Ej: la manda de embargo librada en autos"
+                  autocomplete="off">
+              </div>
+
+              <div class="jk-field">
+                <label for="inf-fecha-ref">Fecha de compulsa o última actuación (opcional)</label>
+                <input type="date" id="inf-fecha-ref">
+              </div>
+
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="inf-adjunta-impresion" checked>
+                  <span>Incluir constancia de impresión digital adjunta (en saldo de cuenta)</span>
+                </label>
+              </div>
+
+              <div class="jk-field">
+                <label for="inf-observacion">Observación o detalle adicional (opcional)</label>
+                <textarea id="inf-observacion" rows="2"
+                  placeholder="Ej: se consignó erróneamente el número de cuenta o el domicilio..."></textarea>
+              </div>
+            </article>
+
+            <article class="jk-card jk-result-card">
+              <div class="jk-result-top">
+                <h2>Informe redactado</h2>
+                <span class="jk-status-badge" id="inf-tipo-badge">Compulsa de saldo</span>
+              </div>
+
+              <div class="jk-copy-box">
+                <div class="jk-copy-header">
+                  <span>Texto listo para decreto SAE</span>
+                  <button type="button" class="jk-btn-copy" data-copy="inf-texto">Copiar texto</button>
+                </div>
+                <textarea id="inf-texto" rows="10"
+                  placeholder="El informe se redactará automáticamente aquí..."></textarea>
+              </div>
+
+              <p class="jk-hint">Podés editar directamente el texto generado en el recuadro antes de apretar
+                <strong>Copiar texto</strong>.
+              </p>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="jk-footer">
+        JusKit · JUS Suite · Poder Judicial de Tucumán
+      </footer>
+    </div>
+
+  </div>
+
+  <script src="data/juzgados-paz.js"></script>
+  <script src="data/tasas-interes.js"></script>
+  <script src="js/acrecidas-honorarios.js"></script>
+  <script src="js/plazos-app.js"></script>
+  <script src="js/caducidad-intereses.js"></script>
+  <script src="js/juzgados-paz.js"></script>
+  <script src="js/informes-actuariales.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const sidebar = document.getElementById("jk-sidebar");
+      const toggleBtn = document.getElementById("jk-toggle-sidebar");
+      const STORAGE_PIN = "juskit_sidebar_pinned";
+      const STORAGE_TAB = "juskit_active_tab";
+
+      const tabButtons = Array.from(document.querySelectorAll("[data-tab]"));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"][id^="panel-"]'));
+
+      const activarPestana = (tabName, guardar = true) => {
+        if (!tabName) return;
+        const existeBoton = tabButtons.some((btn) => btn.dataset.tab === tabName);
+        const panelObjetivo = document.getElementById(`panel-${tabName}`);
+        if (!existeBoton || !panelObjetivo) return;
+
+        tabButtons.forEach((btn) => {
+          const esActiva = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", esActiva);
+          btn.setAttribute("aria-selected", esActiva ? "true" : "false");
+        });
+
+        panels.forEach((panel) => {
+          const esActiva = panel.id === `panel-${tabName}`;
+          panel.classList.toggle("active", esActiva);
+          panel.classList.toggle("hidden", !esActiva);
+        });
+
+        if (guardar) {
+          try {
+            localStorage.setItem(STORAGE_TAB, tabName);
+          } catch {
+            // Ignorar si localStorage no está disponible
+          }
+        }
+      };
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activarPestana(btn.dataset.tab, true);
+        });
+      });
+
+      if (sidebar && toggleBtn) {
+        const aplicarPin = (fijado) => {
+          sidebar.classList.toggle("is-pinned", fijado);
+          toggleBtn.setAttribute("aria-expanded", fijado ? "true" : "false");
+          try {
+            localStorage.setItem(STORAGE_PIN, fijado ? "1" : "0");
+          } catch {
+            // Ignorar si localStorage no está disponible
+          }
+        };
+
+        try {
+          if (localStorage.getItem(STORAGE_PIN) === "1") {
+            aplicarPin(true);
+          }
+        } catch {
+          // Ignorar si localStorage no está disponible
+        }
+
+        toggleBtn.addEventListener("click", () => {
+          aplicarPin(!sidebar.classList.contains("is-pinned"));
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          const tabGuardada = localStorage.getItem(STORAGE_TAB);
+          if (tabGuardada) {
+            activarPestana(tabGuardada, false);
+          }
+        } catch {
+          // Ignorar si localStorage no está disponible
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
