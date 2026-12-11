@@ -242,7 +242,7 @@
 </head>
 
 <body class="jf-theme-apremios">
-  
+
   <div class="jf-module-wrap">
 
     <header class="jf-header">
@@ -332,9 +332,17 @@
                 </div>
               </div>
 
-              <div class="grid-2" style="margin-top: 16px;">
+              <div class="grid-3" style="margin-top: 16px;">
                 <label class="check-card">
-                  <input type="checkbox" id="bplsg" onchange="recalcular()" />
+                  <input type="checkbox" id="demandadaExenta" onchange="toggleExencionOpcional('exenta')" />
+                  <div>
+                    <strong>Demandada Exenta (Ente Público / Estado)</strong>
+                    <span>Cuando ambas partes gozan de exención fiscal (ej. Municipio vs. SAT), practica la planilla y
+                      aclara la exención de ambos en el decreto.</span>
+                  </div>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" id="bplsg" onchange="toggleExencionOpcional('bplsg')" />
                   <div>
                     <strong>Beneficio para Litigar sin Gastos (BPLSG)</strong>
                     <span>No altera montos liquidados; adapta el decreto dejando en suspenso la intimación al
@@ -529,16 +537,17 @@
                       $ 0,00</span>
                     <button type="button" class="btn-auxiliar"
                       onclick="abrirModalConteo('actora', 'Bitácora Cronológica — Parte Actora')">
-<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-  stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
-  <rect x="4" y="2" width="16" height="20" rx="2" />
-  <line x1="8" y1="6" x2="16" y2="6" />
-  <line x1="8" y1="11" x2="10" y2="11" />
-  <line x1="14" y1="11" x2="16" y2="11" />
-  <line x1="8" y1="15" x2="10" y2="15" />
-  <line x1="14" y1="15" x2="16" y2="15" />
-  <line x1="8" y1="19" x2="16" y2="19" />
-</svg> Contar</button>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;"
+                        aria-hidden="true">
+                        <rect x="4" y="2" width="16" height="20" rx="2" />
+                        <line x1="8" y1="6" x2="16" y2="6" />
+                        <line x1="8" y1="11" x2="10" y2="11" />
+                        <line x1="14" y1="11" x2="16" y2="11" />
+                        <line x1="8" y1="15" x2="10" y2="15" />
+                        <line x1="14" y1="15" x2="16" y2="15" />
+                        <line x1="8" y1="19" x2="16" y2="19" />
+                      </svg> Contar</button>
                   </div>
                 </div>
 
@@ -584,7 +593,8 @@
                     <button type="button" class="btn-auxiliar"
                       onclick="abrirModalConteo('demandada', 'Bitácora Cronológica — Parte Demandada')">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
+                        stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;"
+                        aria-hidden="true">
                         <rect x="4" y="2" width="16" height="20" rx="2" />
                         <line x1="8" y1="6" x2="16" y2="6" />
                         <line x1="8" y1="11" x2="10" y2="11" />
@@ -595,11 +605,7 @@
                       </svg>Contar</button>
                   </div>
                 </div>
-                </div>
-                <button type="button" class="btn-add-codem" onclick="agregarCodemandado()">
-                  + Agregar Codemandado (otra representación letrada)
-                </button>
-
+              </div>
             </div>
           </div>
 
@@ -619,8 +625,8 @@
               <div class="resumen-strip">
                 <div class="summary-card resumen-card"><span>Gastos Devengados Actora</span><strong id="cardTotActora">$
                     6.400,00</strong></div>
-                <div class="summary-card resumen-card"><span>Gastos Devengados Demandada</span><strong
-                    id="cardTotDemandada">$ 0,00</strong></div>
+                <div class="summary-card resumen-card"><span id="lblCardDemandada">Gastos Devengados
+                    Demandada</span><strong id="cardTotDemandada">$ 0,00</strong></div>
                 <div class="summary-card resumen-card total"><span>TOTAL PLANILLA FISCAL</span><strong
                     id="cardTotGeneral">$
                     6.400,00</strong></div>
@@ -628,14 +634,16 @@
               <div id="salidaSAE" class="sae-output-box" contenteditable="true"></div>
               <div class="sae-actions">
                 <button type="button" class="btn-primary-jf" style="flex:2; justify-content:center;"
-                  onclick="copiarParaSAE()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
+                  onclick="copiarParaSAE()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                   </svg>Copiar para SAE</button>
                 <button type="button" class="btn-secondary-jf" style="flex:1; justify-content:center;"
-                  onclick="nuevaPlanilla()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
+                  onclick="nuevaPlanilla()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="vertical-align:-2px; margin-right:5px;" aria-hidden="true">
                     <polyline points="23 4 23 10 17 10" />
                     <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
                   </svg>Nueva Planilla</button>
@@ -659,7 +667,7 @@
             </div>
 
             <div class="summary-row">
-              <span>Demandada</span>
+              <span id="saeLblDemandada">Demandada</span>
               <strong id="saeDemandada">$ 0,00</strong>
             </div>
 
@@ -689,6 +697,17 @@
     </footer>
 
     <script>
+      function toggleExencionOpcional(origen) {
+        const chkExenta = document.getElementById('demandadaExenta');
+        const chkBplsg = document.getElementById('bplsg');
+        if (origen === 'exenta' && chkExenta.checked && chkBplsg) {
+          chkBplsg.checked = false;
+        } else if (origen === 'bplsg' && chkBplsg.checked && chkExenta) {
+          chkExenta.checked = false;
+        }
+        recalcular();
+      }
+
       function aplicarConteo() {
         const res = window.obtenerDesgloseModal();
         if (window._jfDestinoConteo === 'actora') {
@@ -770,7 +789,8 @@
         const co = document.getElementById('costas').value;
         const di = document.getElementById('diligenciamiento').value;
         const ca = parseFloat(document.getElementById('capitalReclamado').value) || 0;
-        const bp = document.getElementById('bplsg').checked;
+        const de = document.getElementById('demandadaExenta').checked;
+        const bp = !de && document.getElementById('bplsg').checked;
         const am = document.getElementById('adjuntaMovilidad').checked;
 
         const al = (t === 'apremio' || t === 'ejecutivo') ? 0.01 : 0.02;
@@ -784,7 +804,8 @@
           ordinario: 'Ordinario / Cobro de Pesos',
           terceria: 'Tercería'
         };
-        document.getElementById('badge-acc-1').textContent = nj[t] + ' · ' + pl + (ec ? ' · Complementaria' : '');
+        document.getElementById('badge-acc-1').textContent =
+          nj[t] + ' · ' + pl + (ec ? ' · Complementaria' : '') + (de ? ' · Ambas partes exentas' : '');
 
         let tp = 0;
         const it = !ec && document.getElementById('incluirTasaProp').checked;
@@ -900,16 +921,20 @@
         const totG = totA + totD;
 
         document.getElementById('cardTotActora').textContent = window.formatMoney(totA);
+        document.getElementById('lblCardDemandada').textContent = de
+          ? 'Gastos Devengados Demandada (Exenta)'
+          : 'Gastos Devengados Demandada';
         document.getElementById('cardTotDemandada').textContent = window.formatMoney(totD);
         document.getElementById('cardTotGeneral').textContent = window.formatMoney(totG);
         document.getElementById('badge-acc-4').textContent = 'Total: ' + window.formatMoney(totG);
 
         document.getElementById('saeActora').textContent = window.formatMoney(totA);
+        document.getElementById('saeLblDemandada').textContent = de ? 'Demandada (Exenta)' : 'Demandada';
         document.getElementById('saeDemandada').textContent = window.formatMoney(totD);
         document.getElementById('saeGeneral').textContent = window.formatMoney(totG);
 
         renderSalidaSAE({
-          ec, m, co, bp, am, ca, pl, di, tp, it,
+          ec, m, co, de, bp, am, ca, pl, di, tp, it,
           caa, saa, cad, sad, cia, sia, cid, sid,
           cea, sea, ced, sed, cina, sina, cind, sind,
           caca, saca, cacd, sacd, cara, sara, card, sard,
@@ -978,7 +1003,10 @@
         l.push('<p style="margin:6pt 0 14pt 0; text-align:justify;"><b>• TOTAL PLANILLA FISCAL: ' + window.formatMoney(d.totG) + '.-</b></p>');
 
         let dec = '<b><u>San Miguel de Tucumán.-</u></b> Téngase presente la planilla fiscal practicada por Secretaría. ';
-        if (d.bp) {
+        if (d.de) {
+          const prefijoCostas = d.m === 'antes' ? 'No habiendo condena en costas y encontrándose' : 'Encontrándose';
+          dec += prefijoCostas + ' tanto la parte actora como la parte demandada exentas del pago de la liquidación en concepto de planilla fiscal conforme lo establecido por los arts. 41 inc. 3 y 43 inc. 3 de la Ley 8467 y el Código Tributario Provincial, resérvese la presente planilla a los fines que hubiere lugar, sin cargo tributario que intimar.-';
+        } else if (d.bp) {
           dec += 'Atento a que la parte demandada cuenta con Beneficio para Litigar sin Gastos otorgado en autos, déjese en suspenso la intimación al pago de los derechos fiscales a su cargo mientras conserve vigencia dicho beneficio (art. 82 y concordantes del CPCCT).-';
         } else if (d.m === 'antes') {
           if (d.totD > 0) {
@@ -998,7 +1026,7 @@
           }
         }
 
-        if (!d.am) dec += ' Previo a librar cédula, adjunte la movilidad necesaria.-';
+        if (!d.am && !d.de && !d.bp) dec += ' Previo a librar cédula, adjunte la movilidad necesaria.-';
         l.push('<p style="margin:0; text-align:justify;">' + dec + '</p>');
         document.getElementById('salidaSAE').innerHTML = l.join('');
         document.getElementById('saePreviewContent').innerHTML = l.join('');
@@ -1010,6 +1038,7 @@
         document.getElementById('costas').value = 'demandada';
         document.getElementById('diligenciamiento').value = 'oficial_justicia';
         document.getElementById('capitalReclamado').value = '';
+        document.getElementById('demandadaExenta').checked = false;
         document.getElementById('bplsg').checked = false;
         document.getElementById('adjuntaMovilidad').checked = true;
         document.getElementById('incluirTasaProp').checked = true;
