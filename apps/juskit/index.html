@@ -15,7 +15,7 @@
 
   <!-- Tokens globales de JUS Suite + estilos propios de JusKit -->
   <link rel="stylesheet" href="../../design-system/tokens.css">
-  <link rel="stylesheet" href="css/juskit.css">
+  <link rel="stylesheet" href="css/juskit.css?v=3">
 </head>
 
 <body class="jk-body">
@@ -180,20 +180,22 @@
       <main class="jk-container">
 
         <!-- =================================================================
-             MÓDULO 1: ACRECIDAS Y APORTES DEL DEMANDADO
+             MÓDULO 1: ACRECIDAS, APORTES E IVA (CAPITAL U HONORARIOS)
         ================================================================== -->
         <section id="panel-acrecidas" class="jk-panel active" role="tabpanel">
           <div class="jk-panel-header">
             <div>
-              <span class="jk-eyebrow">Acrecidas y Aportes a Cargo del Condenado en Costas</span>
+              <span class="jk-eyebrow">Acrecidas, Aportes Ley 6.059 e IVA</span>
               <h1>Acrecidas y Aportes</h1>
-              <p>Calculá el porcentaje de acrecidas sobre capital u honorarios regulados (y el 10% de aportes cuando la
-                base es honorarios), con copiado numérico sin signo <code>$</code>.</p>
+              <p>Calculá acrecidas sobre capital o acumulá múltiples regulaciones de honorarios con aportes (10%),
+                acrecidas
+                (30%) e IVA (21%), con copiado sin signo <code>$</code>.</p>
             </div>
             <button type="button" class="jk-btn-ghost" data-reset="acrecidas">Limpiar campos</button>
           </div>
 
           <div class="jk-grid">
+            <!-- COLUMNA IZQUIERDA: ENTRADAS -->
             <article class="jk-card">
               <h2>Base y porcentajes del cálculo</h2>
 
@@ -211,16 +213,71 @@
                 </div>
               </div>
 
-              <div class="jk-field">
-                <label for="acr-capital" id="acr-label-monto">Monto del capital ($)</label>
-                <input type="text" id="acr-capital" inputmode="decimal" placeholder="Ej: 450000,00" autocomplete="off">
+              <!-- BLOQUE PARA BASE: CAPITAL -->
+              <div id="acr-capital-group">
+                <div class="jk-field">
+                  <label for="acr-capital" id="acr-label-monto">Monto del capital ($)</label>
+                  <input type="text" id="acr-capital" inputmode="decimal" placeholder="Ej: 450000,00"
+                    autocomplete="off">
+                </div>
+
+                <div class="jk-field">
+                  <label for="acr-extra">Adicional / Rubro complementario opcional ($)</label>
+                  <input type="text" id="acr-extra" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+                </div>
               </div>
 
-              <div class="jk-field">
-                <label for="acr-extra">Adicional / Rubro complementario opcional ($)</label>
-                <input type="text" id="acr-extra" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+              <!-- BLOQUE PARA BASE: HONORARIOS REGULADOS (MULTI-REGULACIÓN + IVA) -->
+              <div id="acr-honorarios-group" class="hidden">
+                <div class="jk-field">
+                  <div class="jk-field-head">
+                    <label>Honorarios regulados ($)</label>
+                    <button type="button" class="jk-btn-add-reg" id="acr-btn-add-reg">+ Agregar regulación</button>
+                  </div>
+
+                  <datalist id="acr-reg-sugerencias">
+                    <option value="Principal / 1.ª Instancia"></option>
+                    <option value="Apelación / Cámara"></option>
+                    <option value="Incidente"></option>
+                    <option value="Ejecución de sentencia"></option>
+                  </datalist>
+
+                  <div id="acr-honorarios-list" class="acr-reg-list">
+                    <div class="acr-reg-row">
+                      <input type="text" class="acr-reg-concepto" list="acr-reg-sugerencias"
+                        value="Principal / 1.ª Instancia" placeholder="Etapa o incidente">
+                      <input type="text" class="acr-reg-monto" inputmode="decimal" placeholder="0,00"
+                        autocomplete="off">
+                      <button type="button" class="jk-btn-remove-reg is-hidden" title="Quitar regulación"
+                        aria-label="Quitar regulación">×</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="jk-field">
+                  <label>Condición frente al IVA del profesional</label>
+                  <div class="jk-segmented" role="radiogroup" aria-label="Condición frente al IVA">
+                    <label class="jk-seg-option">
+                      <input type="radio" name="acr-iva" value="mono" checked>
+                      <span>Monotributista (sin IVA)</span>
+                    </label>
+                    <label class="jk-seg-option">
+                      <input type="radio" name="acr-iva" value="ri">
+                      <span>Responsable Inscripto (+21%)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="jk-field" id="acr-aportes-campo">
+                  <label for="acr-aportes-pct">Aportes a cargo del demandado (%)</label>
+                  <div class="jk-input-row">
+                    <input type="number" id="acr-aportes-pct" value="10" min="0" max="100" step="0.5">
+                    <span class="jk-hint">Ley 6.059 (10% por defecto sobre total regulado).</span>
+                  </div>
+                </div>
               </div>
 
+              <!-- PORCENTAJE DE ACRECIDAS (COMÚN A AMBAS BASES) -->
               <div class="jk-field">
                 <label for="acr-porcentaje">Porcentaje de acrecidas (%)</label>
                 <div class="jk-input-row">
@@ -233,17 +290,9 @@
                   </div>
                 </div>
               </div>
-
-              <div class="jk-field hidden" id="acr-aportes-campo">
-                <label for="acr-aportes-pct">Aportes a cargo del demandado (%)</label>
-                <div class="jk-input-row">
-                  <input type="number" id="acr-aportes-pct" value="10" min="0" max="100" step="0.5">
-                  <span class="jk-hint">Aplica únicamente cuando la base es Honorarios regulados (10% por
-                    defecto).</span>
-                </div>
-              </div>
             </article>
 
+            <!-- COLUMNA DERECHA: RESULTADOS EN ORDEN DE CARGA DE EMBARGO -->
             <article class="jk-card jk-result-card">
               <div class="jk-result-top">
                 <h2>Cifras para el decreto SAE</h2>
@@ -251,24 +300,17 @@
               </div>
 
               <div class="jk-kpi-list">
+                <!-- 1.º MONTO DE CAPITAL U HONORARIOS -->
                 <div class="jk-kpi-row">
                   <div class="jk-kpi-main">
-                    <span>Base de cálculo</span>
+                    <span id="acr-res-base-label">Base de cálculo</span>
                     <strong id="acr-res-base">$ 0,00</strong>
                   </div>
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-base"
                     title="Copiar importe sin signo $">Copiar</button>
                 </div>
 
-                <div class="jk-kpi-row is-highlight">
-                  <div class="jk-kpi-main">
-                    <span>Acrecidas (<span id="acr-res-pct-label">30</span>%)</span>
-                    <strong id="acr-res-acrecidas">$ 0,00</strong>
-                  </div>
-                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acrecidas"
-                    title="Copiar acrecidas sin signo $">Copiar</button>
-                </div>
-
+                <!-- 2.º APORTES (SOLO HONORARIOS) -->
                 <div class="jk-kpi-row is-highlight hidden" id="acr-row-aportes">
                   <div class="jk-kpi-main">
                     <span>Aportes demandado (<span id="acr-res-ap-pct-label">10</span>%)</span>
@@ -278,15 +320,37 @@
                     title="Copiar aportes sin signo $">Copiar</button>
                 </div>
 
-                <div class="jk-kpi-row hidden" id="acr-row-acr-ap">
+                <!-- 3.º ACRECIDAS -->
+                <div class="jk-kpi-row is-highlight">
                   <div class="jk-kpi-main">
-                    <span>Acrecidas + Aportes</span>
-                    <strong id="acr-res-acr-ap">$ 0,00</strong>
+                    <span>Acrecidas (<span id="acr-res-pct-label">30</span>%)</span>
+                    <strong id="acr-res-acrecidas">$ 0,00</strong>
                   </div>
-                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acr-ap"
-                    title="Copiar suma de acrecidas y aportes sin signo $">Copiar</button>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acrecidas"
+                    title="Copiar acrecidas sin signo $">Copiar</button>
                 </div>
 
+                <!-- 4.º IVA 21% (SOLO HONORARIOS + RESPONSABLE INSCRIPTO) -->
+                <div class="jk-kpi-row is-highlight hidden" id="acr-row-iva">
+                  <div class="jk-kpi-main">
+                    <span>IVA (21% s/ honorarios)</span>
+                    <strong id="acr-res-iva">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-iva"
+                    title="Copiar IVA sin signo $">Copiar</button>
+                </div>
+
+                <!-- SUBTOTAL ACCESORIOS (SOLO HONORARIOS) -->
+                <div class="jk-kpi-row hidden" id="acr-row-accesorios">
+                  <div class="jk-kpi-main">
+                    <span id="acr-res-acc-label">Total accesorios (Aportes + Acrecidas)</span>
+                    <strong id="acr-res-accesorios">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-accesorios"
+                    title="Copiar suma de accesorios sin signo $">Copiar</button>
+                </div>
+
+                <!-- TOTAL GENERAL -->
                 <div class="jk-kpi-row is-total">
                   <div class="jk-kpi-main">
                     <span id="acr-res-total-label">Total (Base + Acrecidas)</span>
@@ -299,8 +363,7 @@
 
               <p class="jk-hint">Cada botón <strong>Copiar</strong> copia únicamente el número formateado (sin
                 <code>$</code>)
-                para pegarlo directo en tu plantilla del SAE.
-              </p>
+                para pegarlo directo en tu plantilla del SAE.</p>
             </article>
           </div>
         </section>
@@ -1045,7 +1108,7 @@
 
   <script src="data/juzgados-paz.js"></script>
   <script src="data/tasas-interes.js"></script>
-  <script src="js/acrecidas-honorarios.js"></script>
+  <script src="js/acrecidas-honorarios.js?v=3"></script>
   <script src="js/plazos-app.js"></script>
   <script src="js/caducidad-intereses.js"></script>
   <script src="js/juzgados-paz.js"></script>

@@ -65,11 +65,16 @@
   };
 
   /* ========================================================================
-     1. ACRECIDAS Y APORTES DEL DEMANDADO (CAPITAL U HONORARIOS REGULADOS)
+     1. ACRECIDAS, APORTES E IVA (CAPITAL O MÚLTIPLES REGULACIONES)
      ======================================================================== */
   function inicializarAcrecidas() {
     const radiosTipo = document.querySelectorAll('input[name="acr-base-tipo"]');
-    const labelMonto = document.getElementById("acr-label-monto");
+    const radiosIva = document.querySelectorAll('input[name="acr-iva"]');
+    const grupoCapital = document.getElementById("acr-capital-group");
+    const grupoHonorarios = document.getElementById("acr-honorarios-group");
+    const listaRegulaciones = document.getElementById("acr-honorarios-list");
+    const btnAddReg = document.getElementById("acr-btn-add-reg");
+
     const badgeBase = document.getElementById("acr-base-badge");
     const inpCapital = document.getElementById("acr-capital");
     const inpExtra = document.getElementById("acr-extra");
@@ -77,27 +82,38 @@
     const inpAportesPct = document.getElementById("acr-aportes-pct");
     const pillsPct = document.querySelectorAll(".jk-pill[data-acr-pct]");
 
-    const campoAportes = document.getElementById("acr-aportes-campo");
     const rowAportes = document.getElementById("acr-row-aportes");
-    const rowAcrAp = document.getElementById("acr-row-acr-ap");
+    const rowIva = document.getElementById("acr-row-iva");
+    const rowAccesorios = document.getElementById("acr-row-accesorios");
 
+    const outBaseLabel = document.getElementById("acr-res-base-label");
     const outBase = document.getElementById("acr-res-base");
-    const outPctLabel = document.getElementById("acr-res-pct-label");
-    const outAcrecidas = document.getElementById("acr-res-acrecidas");
     const outApPctLabel = document.getElementById("acr-res-ap-pct-label");
     const outAportes = document.getElementById("acr-res-aportes");
-    const outAcrAp = document.getElementById("acr-res-acr-ap");
+    const outPctLabel = document.getElementById("acr-res-pct-label");
+    const outAcrecidas = document.getElementById("acr-res-acrecidas");
+    const outIva = document.getElementById("acr-res-iva");
+    const outAccLabel = document.getElementById("acr-res-acc-label");
+    const outAccesorios = document.getElementById("acr-res-accesorios");
     const outTotalLabel = document.getElementById("acr-res-total-label");
     const outTotal = document.getElementById("acr-res-total");
     const btnReset = document.querySelector('[data-reset="acrecidas"]');
 
     if (!inpCapital || !inpPct) return;
 
+    const sugerenciasEtapa = [
+      "Principal / 1.ª Instancia",
+      "Apelación / Cámara",
+      "Incidente",
+      "Ejecución de sentencia"
+    ];
+
     const valoresNumericos = {
       "acr-base": 0,
-      "acr-acrecidas": 0,
       "acr-aportes": 0,
-      "acr-acr-ap": 0,
+      "acr-acrecidas": 0,
+      "acr-iva": 0,
+      "acr-accesorios": 0,
       "acr-total": 0
     };
 
@@ -106,21 +122,105 @@
       return checked ? checked.value : "capital";
     };
 
-    const sincronizarEtiquetasBase = (tipo) => {
-      const esHonorarios = tipo === "honorarios";
-      if (labelMonto) {
-        labelMonto.textContent = esHonorarios ? "Honorarios regulados ($)" : "Monto del capital ($)";
-      }
+    const esResponsableInscripto = () => {
+      const checked = document.querySelector('input[name="acr-iva"]:checked');
+      return checked && checked.value === "ri";
+    };
+
+    const sumarRegulaciones = () => {
+      if (!listaRegulaciones) return 0;
+      let suma = 0;
+      listaRegulaciones.querySelectorAll(".acr-reg-monto").forEach((inp) => {
+        suma += parsearMonto(inp.value);
+      });
+      return suma;
+    };
+
+    const actualizarBotonesQuitar = () => {
+      if (!listaRegulaciones) return;
+      const filas = listaRegulaciones.querySelectorAll(".acr-reg-row");
+      filas.forEach((fila, idx) => {
+        const btnRemove = fila.querySelector(".jk-btn-remove-reg");
+        if (btnRemove) {
+          btnRemove.classList.toggle("is-hidden", filas.length === 1 && idx === 0);
+        }
+      });
+    };
+
+    const crearFilaRegulacion = (conceptoDefault = "") => {
+      const fila = document.createElement("div");
+      fila.className = "acr-reg-row";
+
+      const inpConcepto = document.createElement("input");
+      inpConcepto.type = "text";
+      inpConcepto.className = "acr-reg-concepto";
+      inpConcepto.setAttribute("list", "acr-reg-sugerencias");
+      inpConcepto.placeholder = "Etapa o incidente";
+      inpConcepto.value = conceptoDefault;
+
+      const inpMonto = document.createElement("input");
+      inpMonto.type = "text";
+      inpMonto.className = "acr-reg-monto";
+      inpMonto.setAttribute("inputmode", "decimal");
+      inpMonto.placeholder = "0,00";
+      inpMonto.autocomplete = "off";
+
+      const btnRemove = document.createElement("button");
+      btnRemove.type = "button";
+      btnRemove.className = "jk-btn-remove-reg";
+      btnRemove.title = "Quitar regulación";
+      btnRemove.setAttribute("aria-label", "Quitar regulación");
+      btnRemove.textContent = "×";
+
+      inpMonto.addEventListener("input", calcular);
+      btnRemove.addEventListener("click", () => {
+        fila.remove();
+        actualizarBotonesQuitar();
+        calcular();
+      });
+
+      fila.appendChild(inpConcepto);
+      fila.appendChild(inpMonto);
+      fila.appendChild(btnRemove);
+      return fila;
+    };
+
+    const sincronizarVisibilidad = (esHonorarios, esRI) => {
+      if (grupoCapital) grupoCapital.classList.toggle("hidden", esHonorarios);
+      if (grupoHonorarios) grupoHonorarios.classList.toggle("hidden", !esHonorarios);
+
       if (badgeBase) {
-        badgeBase.textContent = esHonorarios ? "Base: Honorarios" : "Base: Capital";
+        if (!esHonorarios) {
+          badgeBase.textContent = "Base: Capital";
+        } else {
+          badgeBase.textContent = esRI ? "Honorarios · Resp. Inscripto" : "Honorarios · Monotributo";
+        }
       }
-      if (campoAportes) campoAportes.classList.toggle("hidden", !esHonorarios);
+
+      if (outBaseLabel) {
+        outBaseLabel.textContent = esHonorarios
+          ? "Honorarios regulados totales"
+          : "Base de cálculo";
+      }
+
       if (rowAportes) rowAportes.classList.toggle("hidden", !esHonorarios);
-      if (rowAcrAp) rowAcrAp.classList.toggle("hidden", !esHonorarios);
+      if (rowIva) rowIva.classList.toggle("hidden", !(esHonorarios && esRI));
+      if (rowAccesorios) rowAccesorios.classList.toggle("hidden", !esHonorarios);
+
+      if (outAccLabel) {
+        outAccLabel.textContent = esRI
+          ? "Total accesorios (Aportes + Acrecidas + IVA)"
+          : "Total accesorios (Aportes + Acrecidas)";
+      }
+
       if (outTotalLabel) {
-        outTotalLabel.textContent = esHonorarios
-          ? "Total (Base + Acrecidas + Aportes)"
-          : "Total (Base + Acrecidas)";
+        if (!esHonorarios) {
+          outTotalLabel.textContent = "Total (Base + Acrecidas)";
+        } else {
+          outTotalLabel.textContent = esRI
+            ? "Total general (Honorarios + Aportes + Acrecidas + IVA)"
+            : "Total general (Honorarios + Aportes + Acrecidas)";
+        }
       }
     };
 
@@ -131,35 +231,57 @@
     };
 
     const calcular = () => {
-      const tipo = obtenerTipoBase();
-      const esHonorarios = tipo === "honorarios";
-      sincronizarEtiquetasBase(tipo);
+      const esHonorarios = obtenerTipoBase() === "honorarios";
+      const esRI = esHonorarios && esResponsableInscripto();
+      sincronizarVisibilidad(esHonorarios, esRI);
 
-      const montoPrincipal = parsearMonto(inpCapital.value);
-      const extra = parsearMonto(inpExtra ? inpExtra.value : 0);
-      const pct = Math.max(0, parseFloat(inpPct.value) || 0);
+      const base = esHonorarios
+        ? sumarRegulaciones()
+        : parsearMonto(inpCapital.value) + parsearMonto(inpExtra ? inpExtra.value : 0);
+
       const pctAportes = Math.max(0, parseFloat(inpAportesPct ? inpAportesPct.value : 10) || 0);
+      const pctAcrecidas = Math.max(0, parseFloat(inpPct.value) || 0);
 
-      const base = montoPrincipal + extra;
-      const acrecidas = base * (pct / 100);
       const aportes = esHonorarios ? base * (pctAportes / 100) : 0;
-      const acrecidasYAportes = acrecidas + aportes;
-      const total = base + acrecidasYAportes;
+      const acrecidas = base * (pctAcrecidas / 100);
+      const iva = esRI ? base * 0.21 : 0;
+      const accesorios = aportes + acrecidas + iva;
+      const total = base + accesorios;
 
       valoresNumericos["acr-base"] = base;
-      valoresNumericos["acr-acrecidas"] = acrecidas;
       valoresNumericos["acr-aportes"] = aportes;
-      valoresNumericos["acr-acr-ap"] = acrecidasYAportes;
+      valoresNumericos["acr-acrecidas"] = acrecidas;
+      valoresNumericos["acr-iva"] = iva;
+      valoresNumericos["acr-accesorios"] = accesorios;
       valoresNumericos["acr-total"] = total;
 
       outBase.textContent = formatearMoneda(base);
-      if (outPctLabel) outPctLabel.textContent = String(pct);
-      outAcrecidas.textContent = formatearMoneda(acrecidas);
       if (outApPctLabel) outApPctLabel.textContent = String(pctAportes);
       if (outAportes) outAportes.textContent = formatearMoneda(aportes);
-      if (outAcrAp) outAcrAp.textContent = formatearMoneda(acrecidasYAportes);
+      if (outPctLabel) outPctLabel.textContent = String(pctAcrecidas);
+      outAcrecidas.textContent = formatearMoneda(acrecidas);
+      if (outIva) outIva.textContent = formatearMoneda(iva);
+      if (outAccesorios) outAccesorios.textContent = formatearMoneda(accesorios);
       outTotal.textContent = formatearMoneda(total);
     };
+
+    if (listaRegulaciones) {
+      listaRegulaciones.querySelectorAll(".acr-reg-monto").forEach((inp) => {
+        inp.addEventListener("input", calcular);
+      });
+    }
+
+    if (btnAddReg && listaRegulaciones) {
+      btnAddReg.addEventListener("click", () => {
+        const cantActual = listaRegulaciones.querySelectorAll(".acr-reg-row").length;
+        const etiqueta = sugerenciasEtapa[cantActual] || `Regulación ${cantActual + 1}`;
+        const nuevaFila = crearFilaRegulacion(etiqueta);
+        listaRegulaciones.appendChild(nuevaFila);
+        actualizarBotonesQuitar();
+        const inputMonto = nuevaFila.querySelector(".acr-reg-monto");
+        if (inputMonto) inputMonto.focus();
+      });
+    }
 
     document.querySelectorAll(".jk-btn-copy[data-copy-num]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -170,6 +292,10 @@
     });
 
     radiosTipo.forEach((radio) => {
+      radio.addEventListener("change", calcular);
+    });
+
+    radiosIva.forEach((radio) => {
       radio.addEventListener("change", calcular);
     });
 
@@ -194,15 +320,27 @@
       btnReset.addEventListener("click", () => {
         const radioCapital = document.querySelector('input[name="acr-base-tipo"][value="capital"]');
         if (radioCapital) radioCapital.checked = true;
+
+        const radioMono = document.querySelector('input[name="acr-iva"][value="mono"]');
+        if (radioMono) radioMono.checked = true;
+
         inpCapital.value = "";
         if (inpExtra) inpExtra.value = "";
         inpPct.value = 30;
         if (inpAportesPct) inpAportesPct.value = 10;
+
+        if (listaRegulaciones) {
+          listaRegulaciones.innerHTML = "";
+          listaRegulaciones.appendChild(crearFilaRegulacion("Principal / 1.ª Instancia"));
+          actualizarBotonesQuitar();
+        }
+
         sincronizarPills(30);
         calcular();
       });
     }
 
+    actualizarBotonesQuitar();
     calcular();
   }
 
