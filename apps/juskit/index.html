@@ -182,23 +182,25 @@
         <!-- =================================================================
              MÓDULO 1: ACRECIDAS, APORTES E IVA (CAPITAL U HONORARIOS)
         ================================================================== -->
+        <!-- =================================================================
+                     MÓDULO 1: ACRECIDAS, APORTES E IVA (CAPITAL U HONORARIOS)
+                ================================================================== -->
         <section id="panel-acrecidas" class="jk-panel active" role="tabpanel">
           <div class="jk-panel-header">
             <div>
               <span class="jk-eyebrow">Acrecidas, Aportes Ley 6.059 e IVA</span>
               <h1>Acrecidas y Aportes</h1>
-              <p>Calculá acrecidas sobre capital o acumulá múltiples regulaciones de honorarios con aportes (10%),
-                acrecidas
-                (30%) e IVA (21%), con copiado sin signo <code>$</code>.</p>
+              <p>Calculá acrecidas sobre capital o acumulá múltiples regulaciones de honorarios con descuento de fondos
+                depositados, aportes (10%), acrecidas (30%) e IVA (21%), con copiado sin signo <code>$</code>.</p>
             </div>
             <button type="button" class="jk-btn-ghost" data-reset="acrecidas">Limpiar campos</button>
           </div>
-
+        
           <div class="jk-grid">
             <!-- COLUMNA IZQUIERDA: ENTRADAS -->
             <article class="jk-card">
               <h2>Base y porcentajes del cálculo</h2>
-
+        
               <div class="jk-field">
                 <label>Base de cálculo</label>
                 <div class="jk-segmented" role="radiogroup" aria-label="Base de cálculo">
@@ -212,48 +214,60 @@
                   </label>
                 </div>
               </div>
-
+        
               <!-- BLOQUE PARA BASE: CAPITAL -->
               <div id="acr-capital-group">
                 <div class="jk-field">
                   <label for="acr-capital" id="acr-label-monto">Monto del capital ($)</label>
-                  <input type="text" id="acr-capital" inputmode="decimal" placeholder="Ej: 450000,00"
-                    autocomplete="off">
+                  <input type="text" id="acr-capital" inputmode="decimal" placeholder="Ej: 450000,00" autocomplete="off">
                 </div>
-
+        
                 <div class="jk-field">
                   <label for="acr-extra">Adicional / Rubro complementario opcional ($)</label>
                   <input type="text" id="acr-extra" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
                 </div>
+        
+                <div class="jk-field">
+                  <label for="acr-cap-depositado">Dinero ya depositado en cuenta judicial (opcional) ($)</label>
+                  <input type="text" id="acr-cap-depositado" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+                  <span class="jk-hint">Si hay fondos depositados, se descuentan del capital y las acrecidas se calculan
+                    sobre el saldo restante.</span>
+                </div>
               </div>
-
-              <!-- BLOQUE PARA BASE: HONORARIOS REGULADOS (MULTI-REGULACIÓN + IVA) -->
+        
+              <!-- BLOQUE PARA BASE: HONORARIOS REGULADOS (MULTI-REGULACIÓN + DEPÓSITO + IVA) -->
               <div id="acr-honorarios-group" class="hidden">
                 <div class="jk-field">
                   <div class="jk-field-head">
                     <label>Honorarios regulados ($)</label>
                     <button type="button" class="jk-btn-add-reg" id="acr-btn-add-reg">+ Agregar regulación</button>
                   </div>
-
+        
                   <datalist id="acr-reg-sugerencias">
                     <option value="Principal / 1.ª Instancia"></option>
                     <option value="Apelación / Cámara"></option>
                     <option value="Incidente"></option>
                     <option value="Ejecución de sentencia"></option>
                   </datalist>
-
+        
                   <div id="acr-honorarios-list" class="acr-reg-list">
                     <div class="acr-reg-row">
-                      <input type="text" class="acr-reg-concepto" list="acr-reg-sugerencias"
-                        value="Principal / 1.ª Instancia" placeholder="Etapa o incidente">
-                      <input type="text" class="acr-reg-monto" inputmode="decimal" placeholder="0,00"
-                        autocomplete="off">
+                      <input type="text" class="acr-reg-concepto" list="acr-reg-sugerencias" value="Principal / 1.ª Instancia"
+                        placeholder="Etapa o incidente">
+                      <input type="text" class="acr-reg-monto" inputmode="decimal" placeholder="0,00" autocomplete="off">
                       <button type="button" class="jk-btn-remove-reg is-hidden" title="Quitar regulación"
                         aria-label="Quitar regulación">×</button>
                     </div>
                   </div>
                 </div>
-
+        
+                <div class="jk-field">
+                  <label for="acr-hon-depositado">Dinero ya depositado / imputado a honorarios (opcional) ($)</label>
+                  <input type="text" id="acr-hon-depositado" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
+                  <span class="jk-hint">Las acrecidas se calculan sobre el saldo restante; los aportes (10%) y el IVA
+                    (21%) sobre el total regulado.</span>
+                </div>
+        
                 <div class="jk-field">
                   <label>Condición frente al IVA del profesional</label>
                   <div class="jk-segmented" role="radiogroup" aria-label="Condición frente al IVA">
@@ -267,7 +281,7 @@
                     </label>
                   </div>
                 </div>
-
+        
                 <div class="jk-field" id="acr-aportes-campo">
                   <label for="acr-aportes-pct">Aportes a cargo del demandado (%)</label>
                   <div class="jk-input-row">
@@ -276,7 +290,7 @@
                   </div>
                 </div>
               </div>
-
+        
               <!-- PORCENTAJE DE ACRECIDAS (COMÚN A AMBAS BASES) -->
               <div class="jk-field">
                 <label for="acr-porcentaje">Porcentaje de acrecidas (%)</label>
@@ -291,17 +305,37 @@
                 </div>
               </div>
             </article>
-
+        
             <!-- COLUMNA DERECHA: RESULTADOS EN ORDEN DE CARGA DE EMBARGO -->
             <article class="jk-card jk-result-card">
               <div class="jk-result-top">
                 <h2>Cifras para el decreto SAE</h2>
                 <span class="jk-status-badge" id="acr-base-badge">Base: Capital</span>
               </div>
-
+        
               <div class="jk-kpi-list">
-                <!-- 1.º MONTO DE CAPITAL U HONORARIOS -->
-                <div class="jk-kpi-row">
+                <!-- TOTAL BRUTO (SOLO VISIBLE SI HAY DINERO DEPOSITADO) -->
+                <div class="jk-kpi-row hidden" id="acr-row-bruto">
+                  <div class="jk-kpi-main">
+                    <span id="acr-res-bruto-label">Total regulado</span>
+                    <strong id="acr-res-bruto">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-bruto"
+                    title="Copiar importe total sin signo $">Copiar</button>
+                </div>
+        
+                <!-- DINERO DEPOSITADO EN CUENTA (SOLO VISIBLE SI > 0) -->
+                <div class="jk-kpi-row hidden" id="acr-row-depositado">
+                  <div class="jk-kpi-main">
+                    <span>Dinero depositado en cuenta judicial</span>
+                    <strong id="acr-res-depositado">- $ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-depositado"
+                    title="Copiar monto depositado sin signo $">Copiar</button>
+                </div>
+        
+                <!-- 1.º MONTO DE CAPITAL / HONORARIOS O SALDO RESTANTE -->
+                <div class="jk-kpi-row" id="acr-row-base">
                   <div class="jk-kpi-main">
                     <span id="acr-res-base-label">Base de cálculo</span>
                     <strong id="acr-res-base">$ 0,00</strong>
@@ -309,37 +343,37 @@
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-base"
                     title="Copiar importe sin signo $">Copiar</button>
                 </div>
-
-                <!-- 2.º APORTES (SOLO HONORARIOS) -->
+        
+                <!-- 2.º APORTES (SOLO HONORARIOS, SIEMPRE SOBRE EL TOTAL REGULADO) -->
                 <div class="jk-kpi-row is-highlight hidden" id="acr-row-aportes">
                   <div class="jk-kpi-main">
-                    <span>Aportes demandado (<span id="acr-res-ap-pct-label">10</span>%)</span>
+                    <span id="acr-res-ap-label">Aportes demandado (10%)</span>
                     <strong id="acr-res-aportes">$ 0,00</strong>
                   </div>
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-aportes"
                     title="Copiar aportes sin signo $">Copiar</button>
                 </div>
-
-                <!-- 3.º ACRECIDAS -->
+        
+                <!-- 3.º ACRECIDAS (SOBRE EL SALDO RESTANTE) -->
                 <div class="jk-kpi-row is-highlight">
                   <div class="jk-kpi-main">
-                    <span>Acrecidas (<span id="acr-res-pct-label">30</span>%)</span>
+                    <span id="acr-res-acr-label">Acrecidas (30%)</span>
                     <strong id="acr-res-acrecidas">$ 0,00</strong>
                   </div>
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-acrecidas"
                     title="Copiar acrecidas sin signo $">Copiar</button>
                 </div>
-
-                <!-- 4.º IVA 21% (SOLO HONORARIOS + RESPONSABLE INSCRIPTO) -->
+        
+                <!-- 4.º IVA 21% (SOLO HONORARIOS + RI, SIEMPRE SOBRE EL TOTAL REGULADO) -->
                 <div class="jk-kpi-row is-highlight hidden" id="acr-row-iva">
                   <div class="jk-kpi-main">
-                    <span>IVA (21% s/ honorarios)</span>
+                    <span id="acr-res-iva-label">IVA (21% s/ honorarios)</span>
                     <strong id="acr-res-iva">$ 0,00</strong>
                   </div>
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-iva"
                     title="Copiar IVA sin signo $">Copiar</button>
                 </div>
-
+        
                 <!-- SUBTOTAL ACCESORIOS (SOLO HONORARIOS) -->
                 <div class="jk-kpi-row hidden" id="acr-row-accesorios">
                   <div class="jk-kpi-main">
@@ -349,7 +383,7 @@
                   <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-num="acr-accesorios"
                     title="Copiar suma de accesorios sin signo $">Copiar</button>
                 </div>
-
+        
                 <!-- TOTAL GENERAL -->
                 <div class="jk-kpi-row is-total">
                   <div class="jk-kpi-main">
@@ -360,9 +394,8 @@
                     title="Copiar total sin signo $">Copiar</button>
                 </div>
               </div>
-
-              <p class="jk-hint">Cada botón <strong>Copiar</strong> copia únicamente el número formateado (sin
-                <code>$</code>)
+        
+              <p class="jk-hint">Cada botón <strong>Copiar</strong> copia únicamente el número formateado (sin <code>$</code>)
                 para pegarlo directo en tu plantilla del SAE.</p>
             </article>
           </div>
@@ -371,105 +404,277 @@
         <!-- =================================================================
              MÓDULO 2: CALCULADORA DE ÓRDENES DE PAGO POR HONORARIOS
         ================================================================== -->
+        <!-- =================================================================
+                     MÓDULO 2: CALCULADORA DE ÓRDENES DE PAGO POR HONORARIOS
+                ================================================================== -->
         <section id="panel-honorarios" class="jk-panel hidden" role="tabpanel">
           <div class="jk-panel-header">
             <div>
-              <span class="jk-eyebrow">Libramientos y Aportes Ley 6059</span>
+              <span class="jk-eyebrow">Libramientos, Macronline / Oficio y Aportes Ley 6.059</span>
               <h1>Calculadora de Órdenes de Pago por Honorarios</h1>
-              <p>Discriminación automática de honorarios netos (92%), aportes a la Caja de Previsión (18%), IVA (21%) y
-                prorrateo cuando el saldo bancario es menor.</p>
+              <p>Discriminación automática de honorarios netos (92%), aportes a la Caja de Previsión (18%), IVA (21%),
+                prorrateo y generación del decreto completo por Macronline o por Oficio.</p>
             </div>
             <button type="button" class="jk-btn-ghost" data-reset="honorarios">Limpiar campos</button>
           </div>
-
+        
           <div class="jk-grid">
+            <!-- COLUMNA IZQUIERDA: ENTRADAS -->
             <article class="jk-card">
-              <h2>Regulación y fondos disponibles</h2>
-
+              <h2>Modalidad, regulación y datos del libramiento</h2>
+        
+              <div class="jk-field">
+                <label>Modalidad de la orden de pago</label>
+                <div class="jk-segmented" role="radiogroup" aria-label="Modalidad de orden de pago">
+                  <label class="jk-seg-option">
+                    <input type="radio" name="hon-modalidad" value="macronline" checked>
+                    <span>Macronline / O.P.J.E.</span>
+                  </label>
+                  <label class="jk-seg-option">
+                    <input type="radio" name="hon-modalidad" value="oficio">
+                    <span>Por Oficio (Banco Macro)</span>
+                  </label>
+                </div>
+              </div>
+        
               <div class="jk-field-pair">
                 <div class="jk-field">
                   <label for="hon-fondo">Honorarios 1.ª Instancia / Fondo ($)</label>
                   <input type="text" id="hon-fondo" inputmode="decimal" placeholder="Ej: 265056,12" autocomplete="off">
                 </div>
-
+        
                 <div class="jk-field">
                   <label for="hon-apelacion">Honorarios Apelación / Alzada ($)</label>
                   <input type="text" id="hon-apelacion" inputmode="decimal" placeholder="Ej: 0,00" autocomplete="off">
                 </div>
               </div>
-
+        
               <div class="jk-field">
                 <label for="hon-banco">Dinero disponible en cuenta judicial ($)</label>
-                <input type="text" id="hon-banco" inputmode="decimal"
-                  placeholder="Dejar vacío si cubre el 100% de la orden" autocomplete="off">
+                <input type="text" id="hon-banco" inputmode="decimal" placeholder="Dejar vacío si cubre el 100% de la orden"
+                  autocomplete="off">
                 <small class="jk-hint">Si ingresás un monto menor al total necesario, se prorrateará automáticamente
                   entre honorarios, Caja e IVA.</small>
               </div>
-
-              <div class="jk-field">
-                <label>Condición frente al IVA del profesional</label>
-                <div class="jk-segmented" role="radiogroup" aria-label="Condición frente al IVA">
-                  <label class="jk-seg-option">
-                    <input type="radio" name="hon-iva" value="mono" checked>
-                    <span>Monotributista (sin IVA)</span>
-                  </label>
-                  <label class="jk-seg-option">
-                    <input type="radio" name="hon-iva" value="ri">
-                    <span>Responsable Inscripto (+21% IVA)</span>
-                  </label>
+        
+              <!-- BUSCADOR EN PADRÓN DE ABOGADOS -->
+              <div class="jk-field jk-padron-wrap">
+                <label for="hon-buscador-padron">Buscar profesional en padrón (apellido, nombre o matrícula)</label>
+                <input type="search" id="hon-buscador-padron" placeholder="Ej: Galvez, Wehbe, Iñigo o número de matrícula..."
+                  autocomplete="off">
+                <div id="hon-padron-resultados" class="jk-padron-dropdown hidden" role="listbox"></div>
+              </div>
+        
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="hon-profesional">Beneficiario / Profesional</label>
+                  <input type="text" id="hon-profesional" placeholder="Apellido y Nombre" autocomplete="off">
+                </div>
+        
+                <div class="jk-field">
+                  <label for="hon-matricula">Matrícula (M.P. N.°)</label>
+                  <input type="text" id="hon-matricula" placeholder="Ej: 7033" autocomplete="off">
                 </div>
               </div>
-
+        
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="hon-cuit">CUIT / CUIL del profesional</label>
+                  <input type="text" id="hon-cuit" inputmode="numeric" maxlength="13" placeholder="Ej: 20-28680314-9"
+                    autocomplete="off">
+                  <small class="jk-hint" id="hon-cuit-status">11 dígitos (se formatea solo).</small>
+                </div>
+        
+                <div class="jk-field">
+                  <label>Condición frente al IVA</label>
+                  <div class="jk-segmented" role="radiogroup" aria-label="Condición frente al IVA">
+                    <label class="jk-seg-option">
+                      <input type="radio" name="hon-iva" value="mono" checked>
+                      <span>Monotributista</span>
+                    </label>
+                    <label class="jk-seg-option">
+                      <input type="radio" name="hon-iva" value="ri">
+                      <span>Resp. Inscripto (+21%)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+        
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="hon-cuenta-judicial">Cuenta Judicial N.° (Banco Macro)</label>
+                  <input type="text" id="hon-cuenta-judicial" inputmode="numeric" placeholder="Ej: 562209592044102"
+                    autocomplete="off">
+                </div>
+        
+                <div class="jk-field">
+                  <label for="hon-cuenta-destino">Cuenta destino N.° (opcional)</label>
+                  <input type="text" id="hon-cuenta-destino" placeholder="Ej: 414009469779131" autocomplete="off">
+                </div>
+              </div>
+        
+              <div class="jk-field-pair">
+                <div class="jk-field">
+                  <label for="hon-cbu">CBU destino (22 dígitos)</label>
+                  <input type="text" id="hon-cbu" inputmode="numeric" maxlength="22" placeholder="Ej: 0170215840000020551250"
+                    autocomplete="off">
+                  <small class="jk-hint" id="hon-cbu-status">Detecta automáticamente el banco al pegar el CBU.</small>
+                </div>
+        
+                <div class="jk-field">
+                  <label for="hon-banco-destino">Banco de la cuenta destino</label>
+                  <select id="hon-banco-destino">
+                    <option value="Banco Macro S.A.">Banco Macro S.A.</option>
+                    <option value="Banco de la Nación Argentina">Banco de la Nación Argentina</option>
+                    <option value="Banco Santander Argentina S.A.">Banco Santander Argentina S.A.</option>
+                    <option value="Banco BBVA Argentina S.A.">Banco BBVA Argentina S.A.</option>
+                    <option value="Banco de Galicia y Buenos Aires S.A.U.">Banco Galicia</option>
+                    <option value="Industrial and Commercial Bank of China (ICBC)">Banco ICBC</option>
+                    <option value="Banco Santiago del Estero S.A.">Banco Santiago del Estero (BSE)</option>
+                    <option value="Banco Hipotecario S.A.">Banco Hipotecario S.A.</option>
+                    <option value="Banco Patagonia S.A.">Banco Patagonia S.A.</option>
+                    <option value="Banco Credicoop Cooperativo Limitado">Banco Credicoop</option>
+                    <option value="Banco Supervielle S.A.">Banco Supervielle S.A.</option>
+                    <option value="Banco Comafi S.A.">Banco Comafi S.A.</option>
+                    <option value="Banco Itaú / Macro BMA">Banco Itaú / Macro BMA</option>
+                    <option value="Banco de la Provincia de Buenos Aires">Banco Provincia (BPBA)</option>
+                    <option value="Banco Ciudad de Buenos Aires">Banco Ciudad</option>
+                    <option value="HSBC / Galicia Más">HSBC / Galicia Más</option>
+                    <option value="Brubank S.A.U.">Brubank</option>
+                    <option value="Mercado Pago (CVU)">Mercado Pago (CVU)</option>
+                    <option value="entidad bancaria denunciada">Otro banco / entidad</option>
+                  </select>
+                </div>
+              </div>
+        
               <div class="jk-field">
-                <label for="hon-profesional">Beneficiario / Profesional (opcional para el texto)</label>
-                <input type="text" id="hon-profesional" placeholder="Ej: Dr./Dra. Apellido y Nombre" autocomplete="off">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="hon-recordar-prof" checked>
+                  <span>Recordar CUIT, condición IVA y cuenta de este letrado en esta PC</span>
+                </label>
+              </div>
+              <div class="jk-field">
+                <label class="jk-checkbox-label">
+                  <input type="checkbox" id="hon-previo-arca">
+                  <span>Incluir previo de facturación ARCA (RESOG-2026-5824 / RG 1415)</span>
+                </label>
               </div>
             </article>
-
+        
+            <!-- COLUMNA DERECHA: RESULTADOS Y DECRETO COMPLETO -->
             <article class="jk-card jk-result-card">
               <div class="jk-result-top">
                 <h2>Discriminación de la Orden de Pago</h2>
                 <span class="jk-status-badge" id="hon-modo-badge">Pago Total (100%)</span>
               </div>
-
+        
               <div class="jk-kpi-list">
                 <div class="jk-kpi-row">
-                  <span>Honorarios regulados totales</span>
-                  <strong id="hon-res-regulado">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span>Honorarios regulados totales</span>
+                    <strong id="hon-res-regulado">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-regulado"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
+        
                 <div class="jk-kpi-row">
-                  <span>Base neta imputada en esta orden</span>
-                  <strong id="hon-res-neto">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span>Base bruta imputada en esta orden</span>
+                    <strong id="hon-res-neto">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-neto"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
+        
+                <div class="jk-kpi-row">
+                  <div class="jk-kpi-main">
+                    <span>Honorarios netos (92% — desc. 8% aporte)</span>
+                    <strong id="hon-res-neto92">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-neto92"
+                    title="Copiar sin signo $">Copiar</button>
+                </div>
+        
+                <div class="jk-kpi-row hidden" id="hon-row-iva">
+                  <div class="jk-kpi-main">
+                    <span>IVA (21%)</span>
+                    <strong id="hon-res-iva">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-iva"
+                    title="Copiar sin signo $">Copiar</button>
+                </div>
+        
                 <div class="jk-kpi-row is-highlight">
-                  <span>A transferir al profesional (92%)</span>
-                  <strong id="hon-res-transferir">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span id="hon-res-transferir-label">A transferir al profesional (92%)</span>
+                    <strong id="hon-res-transferir">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-transferir"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
+        
                 <div class="jk-kpi-row">
-                  <span>Aporte Caja Previsión 18% (10% + 8%)</span>
-                  <strong id="hon-res-caja">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span id="hon-res-caja-label">Aporte Caja Previsión 18% (10% + 8%)</span>
+                    <strong id="hon-res-caja">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-caja"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
-                <div class="jk-kpi-row">
-                  <span>IVA (21%)</span>
-                  <strong id="hon-res-iva">$ 0,00</strong>
-                </div>
+        
                 <div class="jk-kpi-row is-total">
-                  <span>Monto Total Orden de Pago</span>
-                  <strong id="hon-res-total">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span>Monto Total Orden de Pago</span>
+                    <strong id="hon-res-total">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-total"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
+        
                 <div class="jk-kpi-row is-warning hidden" id="hon-row-saldo">
-                  <span>Saldo de honorarios pendiente de cobro</span>
-                  <strong id="hon-res-saldo">$ 0,00</strong>
+                  <div class="jk-kpi-main">
+                    <span>Saldo de honorarios pendiente de cobro</span>
+                    <strong id="hon-res-saldo">$ 0,00</strong>
+                  </div>
+                  <button type="button" class="jk-btn-copy jk-btn-copy-sm" data-copy-hon="hon-saldo"
+                    title="Copiar sin signo $">Copiar</button>
                 </div>
               </div>
-
+        
               <div class="jk-copy-box">
                 <div class="jk-copy-header">
-                  <span>Texto sugerido para decreto SAE</span>
-                  <button type="button" class="jk-btn-copy" data-copy="hon-texto">Copiar texto</button>
+                  <span id="hon-decreto-titulo">Decreto completo (Macronline / O.P.J.E.)</span>
+                  <div class="jk-copy-actions">
+                    <button type="button" class="jk-btn-ghost jk-btn-xs" id="hon-btn-toggle-tpl">Personalizar
+                      plantilla</button>
+                    <button type="button" class="jk-btn-copy" data-copy-sae="hon-texto">Copiar decreto</button>
                 </div>
-                <textarea id="hon-texto" rows="5" readonly
-                  placeholder="Completá los honorarios para generar el texto del libramiento..."></textarea>
+                <textarea id="hon-texto" rows="9"
+                  placeholder="Completá los honorarios para generar el decreto completo..."></textarea>
+              </div>
+        
+              <!-- PANEL OPCIONAL DE PLANTILLA PERSONALIZADA POR JUZGADO -->
+              <div id="hon-tpl-box" class="jk-tpl-panel hidden">
+                <div class="jk-tpl-head">
+                  <strong>Plantilla personalizada del Juzgado (guardada en esta PC)</strong>
+                  <div class="jk-copy-actions">
+                    <button type="button" class="jk-btn-ghost jk-btn-xs" id="hon-btn-reset-tpl">Usar modelo por
+                      defecto</button>
+                    <button type="button" class="jk-btn-copy jk-btn-copy-sm" id="hon-btn-save-tpl">Guardar
+                      plantilla</button>
+                  </div>
+                </div>
+                <p class="jk-hint">Variables disponibles: <code>{FECHA}</code>, <code>{BENEFICIARIO}</code>,
+                  <code>{MATRICULA}</code>, <code>{CUIT}</code>, <code>{CONDICION_IVA}</code>,
+                  <code>{CUENTA_JUDICIAL}</code>, <code>{CUENTA_DESTINO}</code>, <code>{CBU_DESTINO}</code>,
+                  <code>{BANCO_DESTINO}</code>, <code>{TOTAL_ORDEN}</code>, <code>{BASE_IMPUTADA}</code>,
+                  <code>{NETO_92}</code>, <code>{APORTE_10}</code>, <code>{APORTE_8}</code>,
+                  <code>{CAJA_18}</code>, <code>{IVA_21}</code>, <code>{A_TRANSFERIR}</code>,
+                  <code>{SALDO_PENDIENTE}</code>, <code>{PREVIO_ARCA}</code>.
+                </p>
+                <textarea id="hon-tpl-custom" rows="5"
+                  placeholder="Pegá aquí el modelo propio de decreto de tu Secretaría con las variables entre llaves..."></textarea>
               </div>
             </article>
           </div>
@@ -1113,6 +1318,8 @@
   <script src="js/caducidad-intereses.js"></script>
   <script src="js/juzgados-paz.js"></script>
   <script src="js/informes-actuariales.js"></script>
+  <script src="data/padron-abogados.js"></script>
+  <script src="js/acrecidas-honorarios.js?v=4"></script>
   <script>
     (() => {
       "use strict";
