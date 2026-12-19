@@ -1,0 +1,889 @@
+/* ==========================================================================
+   JUSFISCAL — PORTADA (HOME)
+   Consume las variables de ../../design-system/tokens.css
+   ========================================================================== */
+
+body {
+  background: linear-gradient(180deg, var(--jus-bg), var(--jus-bg-2));
+}
+
+/* --------------------------------------------------------------------------
+   BRANDING EN HEADER
+   -------------------------------------------------------------------------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: var(--jus-text);
+}
+
+.brand-logo {
+  width: 52px;
+  height: auto;
+}
+
+.brand-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--jus-text-secondary);
+  font-size: 0.88rem;
+}
+
+.btn-glass {
+  color: var(--jus-text);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: var(--jus-radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.10);
+  border-color: var(--jus-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   HERO
+   -------------------------------------------------------------------------- */
+.jf-hero {
+  position: relative;
+  padding: calc(var(--jus-header-height) + 80px) 0 120px;
+  overflow: hidden;
+}
+
+.jf-hero-glow {
+  position: absolute;
+  width: 850px;
+  height: 850px;
+  right: -220px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.35), transparent 70%);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--jus-accent);
+  letter-spacing: 3px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.jf-hero h2 {
+  font-size: clamp(2.6rem, 4.5vw, 4.4rem);
+  line-height: 0.98;
+  font-weight: 800;
+  max-width: 680px;
+  margin-bottom: 26px;
+  color: var(--jus-text);
+}
+
+.hero-lead {
+  max-width: 580px;
+  color: var(--jus-text-secondary);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 38px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* Flujo visual derecho */
+.jf-hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.flow-card {
+  width: 360px;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px 28px;
+  border-radius: var(--jus-radius-lg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--jus-border);
+  box-shadow: var(--jus-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.flow-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--jus-border-strong);
+}
+
+.flow-card.active {
+  border-color: rgba(96, 165, 250, 0.35);
+  box-shadow: 0 0 50px rgba(37, 99, 235, 0.35), 0 20px 60px rgba(0, 0, 0, 0.30);
+}
+
+.flow-icon {
+  font-size: 1.9rem;
+}
+
+.flow-card strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.flow-card small {
+  color: var(--jus-text-secondary);
+}
+
+.flow-arrow {
+  color: var(--jus-accent);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   ENCABEZADOS DE SECCIÓN
+   -------------------------------------------------------------------------- */
+.section-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-header h3 {
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.section-header p {
+  color: var(--jus-text-secondary);
+  font-size: 1.08rem;
+}
+
+/* --------------------------------------------------------------------------
+   LIQUIDADORES
+   -------------------------------------------------------------------------- */
+.modules {
+  padding: 40px 0 110px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.module-card {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px;
+  border-radius: var(--jus-radius-xl);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  text-decoration: none;
+  color: var(--jus-text);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.module-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--jus-border-strong);
+  box-shadow: var(--jus-shadow);
+}
+
+.module-icon {
+  width: 68px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  font-size: 1.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--jus-border);
+}
+
+.module-card h4 {
+  font-size: 1.65rem;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.module-card p {
+  color: var(--jus-text-secondary);
+  line-height: 1.75;
+}
+
+.module-link {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--jus-accent);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   CONOCIMIENTO Y SOPORTE
+   -------------------------------------------------------------------------- */
+.knowledge {
+  padding: 0 0 110px;
+}
+
+.knowledge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.knowledge-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 30px;
+  text-decoration: none;
+  color: var(--jus-text);
+  border-radius: var(--jus-radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.knowledge-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--jus-border-strong);
+  box-shadow: var(--jus-shadow);
+}
+
+.knowledge-icon {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  border-radius: var(--jus-radius-md);
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--jus-border);
+}
+
+.knowledge-card h4 {
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.knowledge-card p {
+  color: var(--jus-text-secondary);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.knowledge-card span {
+  margin-top: 22px;
+  color: var(--jus-accent);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   ACADEMIA DESTACADA
+   -------------------------------------------------------------------------- */
+.academy-highlight {
+  padding: 0 0 110px;
+}
+
+.academy-card {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 56px;
+  padding: 56px;
+  border-radius: var(--jus-radius-xl);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  position: relative;
+  overflow: hidden;
+}
+
+.academy-card::before {
+  content: "";
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  right: -160px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.academy-content {
+  position: relative;
+  z-index: 2;
+}
+
+.academy-tag {
+  display: inline-block;
+  color: var(--jus-accent);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 0.85rem;
+  margin-bottom: 20px;
+}
+
+.academy-content h3 {
+  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+  line-height: 1.05;
+  margin-bottom: 22px;
+  max-width: 660px;
+}
+
+.academy-content p {
+  color: var(--jus-text-secondary);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin-bottom: 28px;
+}
+
+.academy-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.academy-list li {
+  color: var(--jus-text);
+  font-weight: 500;
+}
+
+.academy-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.academy-module {
+  padding: 24px;
+  border-radius: var(--jus-radius-lg);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.academy-module span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--jus-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.academy-module strong {
+  font-size: 1.18rem;
+}
+
+/* --------------------------------------------------------------------------
+   CASOS TESTIGO
+   -------------------------------------------------------------------------- */
+.cases-highlight {
+  padding: 0 0 120px;
+}
+
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 34px;
+  border-radius: var(--jus-radius-lg);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--jus-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  text-decoration: none;
+  color: var(--jus-text);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.case-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--jus-border-strong);
+  box-shadow: var(--jus-shadow);
+}
+
+.case-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--jus-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.case-card h4 {
+  font-size: 1.45rem;
+  margin-bottom: 12px;
+}
+
+.case-card p {
+  color: var(--jus-text-secondary);
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   -------------------------------------------------------------------------- */
+.jf-home-footer {
+  padding: 72px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(3, 19, 40, 0.5);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-brand img {
+  width: 36px;
+  height: auto;
+}
+
+.footer-brand h4 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.jf-home-footer p {
+  color: var(--jus-text-secondary);
+  margin-bottom: 24px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.footer-links a {
+  color: var(--jus-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.25s ease;
+}
+
+.footer-links a:hover {
+  color: var(--jus-text);
+}
+
+.jf-home-footer small {
+  color: var(--jus-text-muted);
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+
+  .hero-grid,
+  .academy-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-grid {
+    text-align: center;
+    gap: 48px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cards-grid,
+  .cases-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .knowledge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .knowledge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .academy-card {
+    padding: 32px 24px;
+  }
+}
+
+.flow-icon,
+.module-icon,
+.knowledge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-icon svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.module-icon svg,
+.knowledge-icon svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+/* ==========================================================================
+   JUSFISCAL — HERO CON ONDAS DE LUZ (SIN CAJA DE VIDRIO)
+   ========================================================================== */
+.jf-home-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: center;
+  padding: 64px 48px;
+  min-height: 400px;
+  background: transparent;
+  margin: 16px 0 28px 0;
+  border-radius: 24px;
+}
+
+/* Ondas y haces de luz SVG de fondo */
+.jf-hero-waves-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 24px;
+  opacity: 0.95;
+}
+
+.jf-hero-waves-bg svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: waveSubtleFlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes waveSubtleFlow {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translateY(-4px) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(2px) scale(0.99);
+    opacity: 0.92;
+  }
+}
+
+/* Contenido de texto */
+.jf-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.jf-hero-kicker {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jf-hero-kicker::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+  background: #38bdf8;
+}
+.jf-hero-kicker::before,
+.jf-hero-kicker::after {
+  content: none !important;
+  display: none !important;
+}
+
+.jf-hero-content h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  margin: 0;
+}
+
+.jf-hero-content p {
+  font-size: 1.02rem;
+  color: #cbd5e1;
+  line-height: 1.55;
+  max-width: 580px;
+  margin: 0;
+}
+
+.jf-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+/* Gráfico orbital del emblema */
+.jf-hero-graphic {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jf-orbital-glow {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-container {
+  position: relative;
+  z-index: 3;
+  width: 100px;
+  height: 100px;
+  border-radius: 22px;
+  background: rgba(13, 27, 51, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 
+    0 0 30px rgba(37, 99, 235, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: emblemFloat 6s ease-in-out infinite;
+}
+
+.jf-hero-emblem {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+/* Anillos orbitales animados */
+.orbital-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  pointer-events: none;
+}
+
+.ring-1 {
+  width: 150px;
+  height: 150px;
+  border-color: rgba(56, 189, 248, 0.22);
+  animation: orbitPulse 5s ease-in-out infinite;
+}
+
+.ring-2 {
+  width: 200px;
+  height: 200px;
+  border-color: rgba(37, 99, 235, 0.14);
+  animation: orbitPulse 7s ease-in-out infinite 1s;
+}
+
+.ring-3 {
+  width: 260px;
+  height: 260px;
+  border-color: rgba(34, 211, 238, 0.08);
+  animation: orbitPulse 9s ease-in-out infinite 2s;
+}
+
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes orbitPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .jf-home-hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 48px 24px;
+    gap: 32px;
+  }
+  .jf-hero-content {
+    align-items: center;
+  }
+  .jf-hero-kicker::before {
+    display: none;
+  }
+}
+/* ==========================================================================
+   JUSFISCAL INDEX — CABECERA SOBRIA, STREAKS DE LUZ Y ANILLOS PULSANTES
+   ========================================================================== */
+
+/* Cabecera alternativa sin glassmorphism repetitivo: superficie oscura limpia + acento */
+.jf-header {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 50%, rgba(37, 99, 235, 0.20), transparent 40%),
+    linear-gradient(180deg, rgba(11, 23, 46, 0.96), rgba(6, 15, 32, 0.98));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 2px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 12px 32px rgba(2, 8, 23, 0.45);
+}
+
+.jf-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(34, 211, 238, 0.55) 35%,
+      rgba(96, 165, 250, 0.45) 70%,
+      transparent 100%);
+  pointer-events: none;
+}
+
+/* Contenedor del hero con streaks de luz cruzando de fondo */
+.jf-hero-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.jf-hero-streaks {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.jf-hero-streaks svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.jf-hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pulso suave en el núcleo del logo + anillos expansivos */
+.jf-ring-core {
+  animation: jfCoreBreath 4.2s ease-in-out infinite;
+}
+
+@keyframes jfCoreBreath {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 22px rgba(34, 211, 238, 0.20);
+  }
+
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 32px rgba(56, 189, 248, 0.34);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jf-ring-core {
+    animation: none;
+  }
+}

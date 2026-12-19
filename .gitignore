@@ -1,0 +1,25 @@
+# Archivos editables y diseño pesado
+*.ai
+*.eps
+*.psd
+*.fig
+
+# Videos pesados (se alojan en Google Drive / enlaces externos)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Copias de conflicto de sincronización (OneDrive / Windows)
+*-NOTEBOOK-*
+*-DESKTOP-*
+*-LAPTOP-*
+*.tmp
+*.bak
+
+# Archivos del sistema operativo y editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
