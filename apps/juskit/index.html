@@ -1493,7 +1493,6 @@
   <script src="js/juzgados-paz.js"></script>
   <script src="js/informes-actuariales.js"></script>
   <script src="data/padron-abogados.js"></script>
-  <script src="js/acrecidas-honorarios.js?v=4"></script>
   <script src="js/oficios-quiebra.js"></script>
  <script>
   (() => { const _k = ['juskit_active_tab', '[data-tab]', '[role="tabpanel"][id^="panel-"]', 'panel-', 'active', 'aria-selected', 'hidden', 'tab']; const _tb = Array.from(document.querySelectorAll(_k[1])), _pn = Array.from(document.querySelectorAll(_k[2])); if (!_tb.length || !_pn.length) return; const _act = (n, s = true) => { if (!n) return; const ok = _tb.some(b => b.dataset.tab === n), p = document.getElementById(_k[3] + n); if (!ok || !p) return; _tb.forEach(b => { const a = b.dataset.tab === n; b.classList.toggle(_k[4], a); b.setAttribute(_k[5], a ? 'true' : 'false') }); _pn.forEach(x => { const a = x.id === _k[3] + n; x.classList.toggle(_k[4], a); x.classList.toggle(_k[6], !a) }); if (s) { try { localStorage.setItem(_k[0], n) } catch { } } }; const _url = () => { try { const q = new URLSearchParams(window.location.search).get(_k[7]); if (q) return q.trim() } catch { } return (window.location.hash || '').replace(/^#/, '').trim() || null }; _tb.forEach(b => b.addEventListener('click', () => _act(b.dataset.tab, true))); document.addEventListener('DOMContentLoaded', () => { const u = _url(); if (u) { _act(u, true); return } let g = null; try { g = localStorage.getItem(_k[0]) } catch { } if (g) _act(g, false) }) })();
