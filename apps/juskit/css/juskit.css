@@ -1268,96 +1268,6 @@
   color: #fca5a5;
 }
 /* ==========================================================================
-   JUSKIT — MEJORAS RESPONSIVE PARA CELULAR
-   ========================================================================== */
-@media (max-width: 820px) {
-  .jk-sidebar,
-  .jk-sidebar:hover,
-  .jk-sidebar:focus-within,
-  .jk-sidebar.is-pinned {
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: auto;
-    width: 100%;
-    height: auto;
-    flex-direction: row;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 12px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Oculta barra gris en Firefox */
-  }
-
-  .jk-sidebar::-webkit-scrollbar {
-    display: none; /* Oculta barra gris en Chrome / Safari */
-  }
-
-  .jk-sidebar-nav {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 6px;
-    flex: 0 0 auto;
-  }
-
-  .jk-nav-item,
-  .jk-suite-btn {
-    width: auto;
-    min-height: 40px;
-    padding: 8px 12px;
-    font-size: 0.84rem;
-    white-space: nowrap;
-  }
-
-  .jk-main-area,
-  .jk-sidebar.is-pinned ~ .jk-main-area {
-    margin-left: 0;
-    width: 100%;
-  }
-}
-
-@media (max-width: 640px) {
-  .jk-container {
-    padding: 16px 12px 36px;
-  }
-
-  .jk-card {
-    padding: 16px;
-    border-radius: 16px;
-  }
-
-  /* Evita zoom automático en iPhone/Safari al tocar inputs */
-  .jk-field input[type="text"],
-  .jk-field input[type="number"],
-  .jk-field input[type="search"],
-  .jk-field input[type="date"],
-  .jk-field select,
-  .jk-copy-box textarea {
-    font-size: 16px;
-    min-height: 44px;
-  }
-
-  .jk-btn-copy,
-  .jk-btn-ghost,
-  .jk-pill {
-    min-height: 40px;
-    padding: 8px 14px;
-  }
-
-  .jk-kpi-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
-  .jk-kpi-row strong {
-    text-align: left;
-  }
-}
-/* ==========================================================================
    JUSKIT — FIX RESPONSIVE REAL PARA CELULAR
    ========================================================================== */
 @media (max-width: 820px) {
@@ -1441,4 +1351,3 @@
     gap: 16px !important;
   }
 }
-
